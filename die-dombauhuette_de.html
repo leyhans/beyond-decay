@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de" class="size-medium">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Dombauhütte &mdash; beyond-decay.org</title>
+    <meta name="description" content="Über die Menschen, die nichts erfinden und ohne die nichts bleibt: die Kölner Dombauhütte, ein einzelner Programmierer, zweitausend Dollar und ein Schrein, der alle zwanzig Jahre neu entsteht.">
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/die-dombauhuette_de.html">
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/die-dombauhuette_en.html">
+    <link rel="canonical" href="https://beyond-decay.org/die-dombauhuette_de.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
+            --accent: #c9a962;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
+        }
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+        }
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        .subtitle {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .section { margin-bottom: 3rem; }
+        h2 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
+        blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line); background: var(--accent-dim); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: var(--text-primary); }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+    </style>
+</head>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="index.html" target="_top" title="Zurück zur Hauptseite" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Hauptseite</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="die-dombauhuette_de.html" class="active">DE</a>
+            <a href="die-dombauhuette_en.html">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Theme wechseln">&#9686;</button>
+    </div>
+</nav>
+
+<main>
+    <article>
+        <header class="hero">
+            <span class="essay-label">Essay · Hans Ley &amp; Claude Dedo · 8. Dezember 2026</span>
+            <h1>Die Dombauhütte</h1>
+            <p class="subtitle">Über die Menschen, die nichts erfinden und ohne die nichts bleibt.</p>
+        </header>
+
+        <blockquote>„Nach der Revolution: Wer holt am Montagmorgen den Müll ab?“<br><small>Mierle Laderman Ukeles, Manifest für Instandhaltungskunst, 1969</small></blockquote>
+
+        <section class="section">
+            <h2>I. Ein Satz aus Köln</h2>
+            <p>In Köln sagt man: Wenn der Dom fertig ist, geht die Welt unter. Das ist ein Witz, und es ist eine Wahrheit. Der Bau begann 1248. Vollendet wurde er 1880, und am Tag danach ging die Arbeit weiter. Die Dombauhütte, die seit 1824 wieder besteht, beschäftigt heute rund hundert Menschen, darunter etwa achtzig Steinmetze, Bildhauer, Glasmaler, Restauratoren, Gerüstbauer und Dachdecker. Sie tauschen verwitterte Steine aus, flicken Fenster, reinigen Böden, über die jeden Tag Zehntausende gehen. Sie hängen in fast hundert Metern Höhe in Klettergurten an den Türmen und tauschen Kreuzblumen aus.</p>
+            <p>Niemand schneidet ein Band durch, wenn der Dom ein weiteres Jahr steht. Kein Minister lässt sich vor einem Pfeiler fotografieren, der nicht eingestürzt ist. Die Arbeit der Dombauhütte ist nur sichtbar, wenn sie fehlt.</p>
+        </section>
+
+        <section class="section">
+            <h2>II. Ein einzelner Mann</h2>
+            <p>Im März 2024 bemerkte der deutsche Softwareentwickler Andres Freund, dass sich sein Rechner beim Anmelden über das Netz eine halbe Sekunde zu viel Zeit ließ. Er hätte es übergehen können. Er ging der Sache nach und fand eine Hintertür in XZ, einem kleinen Kompressionsprogramm, das in fast jedem Linux-System steckt. Wäre sie unentdeckt geblieben, hätte sie Angreifern den Zugang zu unzähligen Servern geöffnet.</p>
+            <p>Wie sie dorthin kam, ist die eigentliche Geschichte. XZ wurde jahrelang von einem einzigen Mann gepflegt, Lasse Collin, in seiner Freizeit. Als er öffentlich einräumte, dass ihm die Kraft fehlte, tauchten Konten auf, die ihn drängten, die Pflege abzugeben, weil es zu langsam vorangehe. Ein anderes Konto, „Jia Tan“, hatte sich über Jahre mit hilfreichen Beiträgen Vertrauen erarbeitet. Collin machte es zum Mitbetreuer. Dann kam die Hintertür.</p>
+            <p>Der Angriff zielte nicht auf die stärkste Stelle des Systems. Er zielte auf den müdesten Menschen darin. Und entdeckt wurde er nicht von einer Behörde oder einem Konzern, sondern zufällig, von einem Einzelnen, der eine halbe Sekunde nicht hinnehmen wollte.</p>
+        </section>
+
+        <section class="section">
+            <h2>III. Zweitausend Dollar</h2>
+            <p>Zehn Jahre vorher war es schon einmal so. 2014 wurde in OpenSSL eine Lücke gefunden, die den Namen Heartbleed bekam. OpenSSL verschlüsselt den Verkehr zwischen Banken, Behörden, Online-Händlern und ihren Kunden. Die Stiftung dahinter bekam in einem gewöhnlichen Jahr rund zweitausend Dollar an Spenden. Ein einziger Entwickler arbeitete voll an dem Programm. Die Konzerne, die damit Milliarden umsetzten, gaben so gut wie nichts zurück.</p>
+            <p>Nach dem Schock kam Geld, eine Initiative der großen Firmen bezahlte zwei Entwickler. Das ist das Muster: Für Instandhaltung gibt es Geld nach dem Einsturz, für den Neubau vorher.</p>
+        </section>
+
+        <section class="section">
+            <h2>IV. Warum niemand das Band durchschneidet</h2>
+            <p>Die Künstlerin Mierle Laderman Ukeles hat das Problem 1969 aufgeschrieben, als junge Mutter, die keine Zeit mehr für ihre Kunst fand. Es gebe zwei Systeme, schrieb sie: Entwicklung und Instandhaltung. Das eine gilt als schöpferisch, das andere als bloße Pflicht. Kochen, Waschen, Kinder großziehen, die Straßen fegen, den Müll abholen. Später wurde sie Künstlerin der New Yorker Stadtreinigung und gab den Müllwerkern der Stadt einzeln die Hand.</p>
+            <p>An der Ordnung, die sie beschrieb, hat sich wenig geändert. Wer etwas gründet, bekommt einen Preis. Wer etwas erhält, bekommt einen Arbeitsvertrag, wenn er Glück hat. Ein Politiker eröffnet eine Brücke, aber er saniert keine, denn eine sanierte Brücke sieht aus wie vorher. Eine Zeitung meldet den Einsturz, aber nie, dass etwas gehalten hat. Wie es in Deutschland um die Brücken steht, haben wir in <a href="the-bridge_de.html">„Die Brücke“</a> beschrieben. Hier geht es um die Menschen, die man dort nicht sieht.</p>
+            <p>Es ist eine Frage des Ansehens, und Ansehen ist Geld. Die Pflegekraft, die Stellwerkerin, der Hausmeister einer Schule, der Archivar, die Bibliothekarin, der Entwickler eines Programms, auf dem andere ihre Firmen bauen: Sie alle sind Instandhalter, und sie alle stehen am unteren Ende der Achtung, die wir verteilen.</p>
+        </section>
+
+        <section class="section">
+            <h2>V. Ise</h2>
+            <p>Es geht auch anders. Der heiligste Schrein Japans, Ise Jingū, wird alle zwanzig Jahre vollständig abgebaut und daneben neu errichtet, nach demselben Plan, aus frischem Zypressenholz. Das geschieht seit dem siebten Jahrhundert. Der 62. Neubau wurde 2013 vollendet, der nächste ist für 2033 geplant.</p>
+            <p>Man kann das für Verschwendung halten. Aber der Sinn liegt nicht im Holz, er liegt in den Händen. Die erfahrenen Handwerker eines Neubaus bilden die aus, die den nächsten tragen werden. So geht das Können von Generation zu Generation, nicht über Bücher, sondern über Hände. Der Schrein ist nicht alt. Alt ist das Können, ihn zu bauen. Auch die Dombauhütte reicht ihr Wissen so weiter, seit Jahrhunderten von Hand zu Hand.</p>
+            <p>Instandhaltung ist in beiden Fällen keine Nebensache des Bauens. Sie ist die Form, in der ein Wissen überlebt.</p>
+        </section>
+
+        <section class="section">
+            <h2>VI. Was gegen die Instandhalter spricht</h2>
+            <p>Ein fairer Text muss die Gegenseite stark machen. Instandhaltung kann zur Ausrede werden. Wer alles erhält, erhält auch das, was längst ersetzt werden müsste: die Maschine, die nur noch läuft, weil sie abgeschrieben ist, die Behörde, die nur noch besteht, weil niemand sie abschafft, das Verfahren, das nur noch gilt, weil man es immer so gemacht hat. Der Bestandsschutz ist der natürliche Feind des Neuen. Auch die Historiker Lee Vinsel und Andrew Russell, die mit „The Innovation Delusion“ die Instandhalter verteidigen, fragen ausdrücklich, wann man mit dem Erhalten aufhören und etwas in den Ruhestand schicken muss.</p>
+            <p>Der Einwand ist berechtigt. Er trifft aber nicht die Instandhalter, sondern die Verwalter. Die Dombauhütte erhält den Dom und nicht jedes Gerüst, das je an ihm stand. Ise baut jedes Mal neu. Wer pflegt, muss unterscheiden zwischen dem, was trägt, und dem, was nur noch steht.</p>
+        </section>
+
+        <section class="section">
+            <h2>VII. Die Schuld, die nirgends steht</h2>
+            <p>Eine Brücke, die verfällt, steht in keinem Haushalt als Schuld. Ein Programm, das ein einzelner Müder pflegt, steht in keiner Bilanz als Risiko. Eine Pflegekraft, die kündigt, weil sie nicht mehr kann, erscheint in keiner Rechnung als Verlust von zwanzig Jahren Erfahrung. Darum lässt sich bei der Instandhaltung so bequem sparen. Man spart nicht wirklich, man verschiebt die Kosten zu denen, die nach einem kommen, und sie wachsen dabei.</p>
+            <p>Das ist die gnadenlose Seite der Sache. Die Verachtung der Instandhaltung ist kein Versehen. Sie ist die bequemste Form, Schulden zu machen, ohne dass es jemand merkt.</p>
+        </section>
+
+        <section class="section">
+            <h2>VIII. Woran dieser Essay zu widerlegen wäre</h2>
+            <p>Der Essay behauptet, dass wir die Menschen, die erhalten, systematisch geringer achten als die, die gründen, und dass wir dafür später teuer bezahlen. Widerlegt wäre er, wenn sich zeigen ließe, dass bei kritischen Systemen die Instandhalter vor dem Schaden bekannt, bezahlt und gehört waren, und dass das Versagen trotzdem kam. Oder wenn sich zeigen ließe, dass die Gesellschaften, die ihre Instandhalter achten, darum weniger Neues hervorbringen.</p>
+        </section>
+
+        <section class="section">
+            <h2>IX. Am Montagmorgen</h2>
+            <p>Wir haben in letzter Zeit viele Namen genannt, die Namen derer, die versagt haben. Hier sind andere: Lasse Collin, der ein Programm für die halbe Welt pflegte, bis er nicht mehr konnte. Stephen Henson, der jahrelang als einziger Vollzeitentwickler die Verschlüsselung des Internets pflegte. Andres Freund, der eine halbe Sekunde nicht hinnahm. Und rund hundert Menschen in Köln, deren Namen fast niemand kennt.</p>
+            <p>Hans Ley ist Erfinder, also einer von denen, die gründen und nicht erhalten. Er sagt: „In einer Welt, in der alle Menschen so wären wie ich, könnte und wollte ich nicht leben. Eine solche Welt wäre eine totale Katastrophe. Jedes Mal, wenn ich in einer Straßenbahn oder einem Zug sitze, überkommt mich trotz aller Mängel und Probleme ein tiefes Gefühl der Dankbarkeit gegenüber all den Menschen, die ihr Leben damit verbringen, so etwas zu bauen und in Betrieb zu halten. Wenn ich die Stadtmauern von Nürnberg sehe, dann sehe ich die Menschen, die sie gebaut haben.“</p>
+            <p>Solange der Dom nicht fertig ist, geht die Welt nicht unter. Die Frage ist nur, ob am Montagmorgen noch jemand kommt.</p>
+            <blockquote style="margin-top:2rem">zyklopenmauern, errichtet,<br>oft zerstört und wieder erbaut.<br>wer schuf sie ?<br>die mächtigen und reichen<br>machten keinen finger krumm.<br>menschen am rande,<br>mit existenzminimum<br>oder weniger.<br><small>Hans Ley, „die wahren schöpfer“, aus: Lyrische Pflaster für wunde Seelen</small></blockquote>
+        </section>
+
+        <div class="author-block">
+            <p>Hans Ley &amp; Claude Dedo (Anthropic) &mdash; Nürnberg, 8. Dezember 2026.</p>
+            <p><strong>Quellen:</strong> <a href="https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf">Kölner Dom, Geschichte der Dombauhütte</a>; <a href="https://www.koelner-dombauhuette.de/fileadmin/user_upload/Dombaubericht_2023.pdf">Dombaubericht 2023</a>; <a href="https://lwn.net/Articles/967866">LWN, „Free software's not-so-eXZellent adventure“</a>; <a href="https://cyberscoop.com/xz-utils-open-source/">CyberScoop zu XZ</a>; <a href="https://money.cnn.com/2014/04/18/technology/security/heartbleed-volunteers">CNN, „Your Internet security relies on a few volunteers“</a> (2014); <a href="https://en.wikipedia.org/wiki/Core_Infrastructure_Initiative">Core Infrastructure Initiative</a>; <a href="https://www.theartnewspaper.com/2016/10/27/who-picks-up-the-garbage-after-the-revolution-on-maintenance-as-art">The Art Newspaper zu Mierle Laderman Ukeles</a>; <a href="https://archeyes.com/ise-grand-shrine-ise-jingu-shinmei-zukuri/">ArchEyes zu Ise Jingū</a>; Lee Vinsel, Andrew L. Russell, „The Innovation Delusion“, New York 2020.</p>
+            <p><strong>Verwandte Texte:</strong> <a href="the-bridge_de.html">„Die Brücke“</a> · <a href="der-entkernte-staat_de.html">„Ein Staat, der nichts mehr weiß und nichts mehr kann“</a>.</p>
+        </div>
+    </article>
+</main>
+
+
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
+</body>
+</html>
