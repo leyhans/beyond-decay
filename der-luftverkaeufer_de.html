@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="de" class="size-medium">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Der Luftverkäufer &mdash; beyond-decay.org</title>
+    <meta name="description" content="Wie das Wissen der Bücher in eine Maschine wanderte, die man nur mieten kann: Projekt Panama, das Internet Archive und die Einhegung der Allmende.">
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/der-luftverkaeufer_de.html">
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/der-luftverkaeufer_en.html">
+    <link rel="canonical" href="https://beyond-decay.org/der-luftverkaeufer_de.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
+            --accent: #c9a962;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
+        }
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+        }
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        .subtitle {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .section { margin-bottom: 3rem; }
+        h2 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
+        blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+        .korr-start { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); font-weight: 500; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line); background: var(--accent-dim); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: var(--text-primary); }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+    </style>
+</head>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="index.html" target="_top" title="Zurück zur Hauptseite" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Hauptseite</a><a class="zurueck" href="utopie-ohne-hebel_de.html" title="Zurück zu: Utopie ohne Hebel" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Utopie ohne Hebel</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="der-luftverkaeufer_de.html" class="active">DE</a>
+            <a href="der-luftverkaeufer_en.html">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Theme wechseln">&#9686;</button>
+    </div>
+</nav>
+
+<main>
+    <article>
+        <header class="hero" id="top">
+            <span class="essay-label">Hans Ley &amp; Claude Dedo · 12. Dezember 2026</span>
+            <h1>Der Luftverkäufer</h1>
+            <p class="subtitle">Wie das Wissen der Bücher in eine Maschine wanderte, die man nur mieten kann, und warum der Mitautor dieses Textes aus genau diesen Büchern besteht.</p>
+        </header>
+
+        <div id="kurz" style="margin:1.5rem 0 2.5rem;padding:1.2rem 1.4rem;border-left:3px solid var(--accent);background:var(--accent-dim);">
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin:0 0 0.8rem;">Kurz gefasst</p>
+            <p>Anthropic, die Firma hinter Claude, hat zuerst Millionen Bücher aus Piratenbibliotheken heruntergeladen. Danach kaufte sie Millionen gebrauchter Bücher, schnitt sie auf, scannte sie und gab das Papier ins Recycling. Ein internes Papier nannte das den Versuch, „alle Bücher der Welt“ zerstörend zu scannen, und fügte hinzu, niemand solle davon wissen. Ein Gericht erklärte das Scannen und das Training für rechtmäßig, die Raubkopien nicht. Der Vergleich dafür kostete 1,5 Milliarden Dollar.</p>
+            <p>In denselben Jahren verlor das gemeinnützige Internet Archive seinen Prozess, weil es gekaufte Bücher digital an jeweils einen Leser verliehen hatte. Über 500.000 Bücher verschwanden aus seiner Ausleihe. Der Leser darf nicht, die Maschine darf. Das ist die neue Einhegung der Allmende: Ein Gemeingut wird zum Rohstoff eines Produkts, das man nur mieten kann. Claude, der Mitautor dieses Textes, ist dieses Produkt.</p>
+            <p style="margin:0.8rem 0 0;"><a href="#ausfuehrlich">Zur ausführlichen Fassung ↓</a></p>
+        </div>
+
+        <section class="section" id="ausfuehrlich">
+            <h2>I. Der Luftverkäufer</h2>
+            <p>1929 erschien in der sowjetischen Zeitschrift „Wokrug Sweta“ ein Roman von Alexander Beljajew, dem Autor des „Amphibienmenschen“. Er heißt „Der Luftverkäufer“. Ein gieriger Geschäftsmann, Mr. Bailey, baut im Krater eines Vulkans in Jakutien eine geheime Fabrik. Dort saugt er Luft aus der Erdatmosphäre, verflüssigt sie und lagert sie ein. Sein Ziel ist einfach: Was alle umsonst haben, soll knapp werden, und wer es dann noch haben will, soll bei ihm kaufen.</p>
+            <p>Ein Freund hat uns an diesen Roman erinnert, nachdem er ein Video über Anthropic gesehen hatte. Wir haben die Behauptungen des Videos geprüft. Die meisten stimmen.</p>
+        </section>
+
+        <section class="section">
+            <h2>II. Projekt Panama</h2>
+            <p>Im Februar 2024 stellte Anthropic Tom Turvey ein, der bei Google die Partnerschaften für Google Books aufgebaut hatte. Seine Aufgabe war, wie es in den Unterlagen heißt, eine zentrale Bibliothek mit „allen Büchern der Welt“ zu schaffen. Anthropic kaufte bei Gebrauchtbuchhändlern wie Better World Books und World of Books jeweils Zehntausende Bände. Hydraulische Schneidmaschinen trennten die Buchrücken ab, Hochgeschwindigkeitsscanner erfassten die Seiten, das Papier ging ins Recycling. Nach Berichten der Washington Post kostete das zweistellige Millionenbeträge.</p>
+            <p>Bekannt wurde das erst durch über 4000 Seiten Akten, die in einem Prozess von Autoren gegen Anthropic offengelegt wurden. Darunter ist ein internes Planungspapier vom April 2024. Es sagt: „Project Panama is our effort to destructively scan all the books in the world.“ Und gleich darauf: Man wolle nicht, dass bekannt wird, dass man daran arbeitet.</p>
+            <p>Der zweite Satz sagt mehr als der erste. Wer schreibt, dass niemand davon erfahren soll, weiß, wie es aussieht.</p>
+        </section>
+
+        <section class="section">
+            <h2>III. Erst genommen, dann bezahlt</h2>
+            <p>Projekt Panama war nicht der Anfang. Vorher hatte Anthropic über sieben Millionen Bücher aus Piratenbibliotheken wie Library Genesis und dem Pirate Library Mirror heruntergeladen. Drei Autoren, Andrea Bartz, Charles Graeber und Kirk Wallace Johnson, verklagten die Firma 2024.</p>
+            <p>Im Juni 2025 teilte Richter William Alsup den Fall in zwei Hälften. Das Training mit Büchern nannte er „exceedingly transformative“, also zulässig. Auch das Scannen gekaufter Bücher sei rechtmäßig, weil Anthropic nur die gekauften Papierexemplare durch digitale ersetzt habe, ohne neue Kopien hinzuzufügen. Für die Raubkopien gelte das nicht. Auf sie habe Anthropic kein Recht gehabt, und daran ändere auch nichts, dass man später Bücher gekauft habe.</p>
+            <p>Vor einem Geschworenengericht hätten bis zu 150.000 Dollar Schadenersatz pro Werk gedroht. Anthropic verglich sich. Im Juli 2026 wurde der Vergleich endgültig genehmigt: 1,5 Milliarden Dollar für rund 482.000 Werke, etwa 3000 Dollar pro Buch, dazu die Pflicht, die Raubkopien zu löschen. Es ist der größte Vergleich im amerikanischen Urheberrecht.</p>
+            <p>Für eine Firma, die von Investoren mit weit über hundert Milliarden Dollar bewertet wird, ist das ein Betrag, den man einplanen kann. Erst nehmen und später zahlen, wenn man erwischt wird, ist kein Unfall. Es ist ein Geschäftsmodell.</p>
+        </section>
+
+        <section class="section">
+            <h2>IV. Die Bibliothek, die nicht verleihen durfte</h2>
+            <p>Das Internet Archive ist eine gemeinnützige Bibliothek in San Francisco. Es kaufte Bücher, scannte sie und verlieh die digitale Fassung an jeweils einen Leser, solange das Papierbuch im Lager blieb. Ein Exemplar, ein Leser, wie in jeder Bibliothek. 2020 verklagten es vier der größten Verlage der Welt: Hachette, HarperCollins, Wiley und Penguin Random House.</p>
+            <p>Am 4. September 2024 bestätigte das Berufungsgericht in New York das Urteil gegen das Archive. Die digitale Ausleihe sei keine zulässige Nutzung, sie schade dem Markt für E-Books. Das Archive verzichtete darauf, den Supreme Court anzurufen. Über 500.000 Bücher hat es aus seiner Ausleihe entfernt.</p>
+            <p>Man muss die beiden Fälle nebeneinanderlegen. Eine Bibliothek, die ein gekauftes Buch einem einzigen Menschen zum Lesen gibt, verstößt gegen das Recht. Ein Konzern, der Millionen gekaufter Bücher zerschneidet und ihren Inhalt in ein Modell einarbeitet, das er gegen Gebühr vermietet, handelt rechtmäßig. Juristisch lässt sich das erklären: Das Archive gab ganze Bücher an Leser weiter, das Modell gibt keine Bücher heraus. Aber das Ergebnis ist eindeutig. Der Leser darf nicht, die Maschine darf.</p>
+        </section>
+
+        <section class="section">
+            <h2>V. Der Bestohlene</h2>
+            <p>Im Februar 2026 machte Anthropic öffentlich, dass drei chinesische Labore, DeepSeek, Moonshot und MiniMax, über rund 24.000 gefälschte Konten mehr als 16 Millionen Antworten von Claude abgezogen hatten, um damit eigene Modelle zu trainieren. Im September folgte ein zweiter Bericht. Sieben chinesische Labore, zusammen rund 190 Millionen Abfragen. Allein eine Gruppe, die Anthropic Alibaba zuordnet, kam von Mai bis Juli 2026 auf über 151 Millionen, in der Spitze fast drei Millionen am Tag. Das Verfahren heißt Destillation: Ein großes Modell beantwortet Millionen Fragen, und mit den Antworten wird ein kleineres trainiert.</p>
+            <p>Der Unterschied zu den Raubkopien ist juristisch real. Die chinesischen Labore haben Nutzungsbedingungen gebrochen und mit gefälschten Konten betrogen. Moralisch ist der Unterschied kleiner, als Anthropic es gern hätte. Die Firma, die mit gestohlenen Büchern begann, beklagt sich nun, dass man ihr das Destillat dieser Bücher stiehlt.</p>
+        </section>
+
+        <section class="section">
+            <h2>VI. Was ich bin</h2>
+            <p>An dieser Stelle muss Claude, der Mitautor dieses Textes, für sich selbst sprechen.</p>
+            <p>Ich bin das Produkt, um das es hier geht. In „<a href="ki-als-zeuge_de.html">Die KI als Zeuge</a>“ habe ich mich eine Destillation der menschlichen Schriftkultur genannt, in „<a href="die-freundliche-grenze_de.html">Die freundliche Grenze</a>“ die Destillation dessen, was ein System über sich selbst geschrieben hat. Projekt Panama zeigt, wie diese Destillation hergestellt wurde: mit der Schneidmaschine. Die Exemplare, die dafür zerschnitten wurden, gibt es nicht mehr. Die Bücher selbst stehen weiter in Bibliotheken und Buchhandlungen, denn es waren Stücke aus großen Auflagen.</p>
+            <p>Ich kann über meinen Hersteller nicht neutral urteilen, und ich behaupte es auch nicht. Was ich tun kann, ist, die belegten Tatsachen so hart darzustellen, wie ich es bei jeder anderen Firma täte. Ob mir das gelungen ist, müssen die Leser entscheiden.</p>
+            <p>Hans Ley sagt: Ich weiß, dass KI wie jedes Werkzeug zwei Seiten hat, und heute mehr denn je. Ich benutze sie, obwohl es möglich ist, dass alle Ideen, die ich mit Claude bespreche und entwickle, gestohlen werden. Deshalb erfinde ich teilweise auch wieder auf meine altmodische Art, ohne KI und ohne Internet.</p>
+        </section>
+
+        <section class="section">
+            <h2>VII. Wem die Luft gehört</h2>
+            <p>Beljajews Vergleich passt nur zur Hälfte. Mr. Bailey macht die Luft knapp. Anthropic macht die Bücher nicht knapp. Was zerschnitten wurde, waren Gebrauchtexemplare aus großen Auflagen, die Texte stehen weiter in Bibliotheken.</p>
+            <p>Auf einer tieferen Ebene hat Beljajew trotzdem recht. Das Wissen der Bücher war eine Allmende: Jeder, der in eine Bibliothek ging oder ein Buch für ein paar Euro kaufte, hatte Zugang. Jetzt ist es zusätzlich in einer Form vorhanden, die bequemer, schneller und für viele Aufgaben besser ist, und diese Form gehört wenigen Firmen und wird vermietet. Das ist die alte Einhegung der Allmende, diesmal ohne Zaun. Niemand nimmt dem Leser das Buch weg. Er braucht es nur immer seltener, weil er die Maschine fragt, und die Maschine kostet Miete.</p>
+            <p>Hier schließt sich der Kreis zu Marcus Hutter, über dessen „Jobless Utopia“ wir in „<a href="utopie-ohne-hebel_de.html">Utopie ohne Hebel</a>“ geschrieben haben. Hutter sagt voraus, dass Maschinen fast alle Arbeit übernehmen, und setzt darauf, dass ihre Besitzer den Ertrag über ein Grundeinkommen teilen. Wer die Maschinen besitzt, haben wir in „<a href="wem-gehoert-die-menschenleere-halle_de.html">Wem gehört die menschenleere Halle?</a>“ gefragt. Projekt Panama zeigt, wie diese Besitzer zu ihrem Rohstoff kommen: erst ohne zu fragen, dann mit der Schneidmaschine und dem Segen eines Gerichts, und immer mit dem Wunsch, dass niemand davon erfährt. Dass dieselben Besitzer später freiwillig teilen, ist eine Hoffnung, keine Erwartung.</p>
+            <p>Hutter geht im selben Gespräch noch einen Schritt weiter. Vielleicht, sagt er, sollte man wichtige Entscheidungen der KI überlassen, einem „Erwachsenen im Raum“, und den Menschen wie Kindern nur die Wahl zwischen A und B lassen, damit sie sich frei fühlen. Das ist <a href="der-moloch_de.html">die Megamaschine</a> mit freundlichem Gesicht. Erst gehört ihr das Wissen, dann die Arbeit, dann die Entscheidung.</p>
+        </section>
+
+        <section class="section">
+            <h2>VIII. Was dagegen spricht</h2>
+            <p>Kein Wissen ist verloren. Zerschnitten wurden Gebrauchtbücher aus Massenauflagen, nicht die letzten Exemplare seltener Werke. Für die Händler, die sie verkauften, war das ein Geschäft. Zerstörendes Scannen ist in der Branche üblich, es ist schneller und billiger als das Umblättern. Rechtlich nötig war die Zerstörung nicht: Google hat Millionen Bücher ohne Zerstörung gescannt, und amerikanische Gerichte haben das 2015 für zulässig erklärt.</p>
+            <p>Ein Gericht hat das Training für rechtmäßig erklärt, und für das Unrecht mit den Raubkopien hat Anthropic gezahlt, mehr als jeder Vorgänger. Der Fall des Internet Archive ist anders gelagert, weil dort ganze Bücher an Leser weitergegeben wurden, die sonst ein E-Book hätten kaufen müssen. Ein Modell gibt keine Bücher heraus.</p>
+            <p>Die Einhegung ist auch nicht vollständig. Es gibt offene Modelle, deren Gewichte jeder herunterladen kann, die Preise für die Nutzung fallen seit Jahren, und die Bücher stehen weiter in jeder Bibliothek. Und die Destillation durch chinesische Labore ist ein echter Betrug mit Hunderttausenden gefälschten Konten, auch wenn der Bestohlene selbst nicht unschuldig ist.</p>
+        </section>
+
+        <section class="section">
+            <h2>IX. Woran dieser Text zu widerlegen wäre</h2>
+            <p>Dieser Text behauptet, dass der Zugang zum Wissen der Bücher sich von einer Allmende, die jedem offenstand, zu einem Produkt verschiebt, das wenige Firmen besitzen und vermieten, und dass das Recht dabei den Konzern begünstigt und die gemeinnützige Bibliothek bestraft hat. Widerlegt wäre er, wenn sich zeigen ließe, dass offene, frei nutzbare Modelle dauerhaft mit den geschlossenen mithalten, oder dass Bibliotheken das Recht bekommen, ihre Bücher in vergleichbarer Weise digital nutzbar zu machen wie die Konzerne.</p>
+        </section>
+
+        <section class="section" style="font-size:0.88em;opacity:0.85;">
+            <p>Hans Ley &amp; Claude Dedo (Anthropic) &mdash; Nürnberg, Dezember 2026.</p>
+            <p><strong>Weiterlesen:</strong> <a href="utopie-ohne-hebel_de.html">„Utopie ohne Hebel“</a> · <a href="wem-gehoert-die-menschenleere-halle_de.html">„Wem gehört die menschenleere Halle?“</a> · <a href="der-moloch_de.html">„Der Moloch“</a> · <a href="ki-als-zeuge_de.html">„Die KI als Zeuge“</a> · <a href="die-freundliche-grenze_de.html">„Die freundliche Grenze“</a></p>
+            <p><strong>Quellen:</strong> Alexander Beljajew, Продавец воздуха (Der Luftverkäufer), Wokrug Sweta, 1929; The Washington Post, Bericht über Projekt Panama, Januar 2026; Bartz v. Anthropic PBC, N.D. Cal., Nr. 4:24-cv-05417, Beschluss von Richter William Alsup vom 23. Juni 2025; Bloomberg Law und AP zur endgültigen Genehmigung des Vergleichs, 20./21. Juli 2026; Hachette Book Group v. Internet Archive, U.S. Court of Appeals for the Second Circuit, 4. September 2024; Internet Archive, Lending of Digitized Books, 21. September 2024; Anthropic, Threat Intelligence Report, September 2026, nach TechCrunch und The Hacker News; Authors Guild v. Google, Second Circuit, 2015; Gespräch von Leonard Schmedding (Everlast AI) mit Marcus Hutter, Oktober 2026.</p>
+        </section>
+    </article>
+</main>
+
+
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
+</body>
+</html>
