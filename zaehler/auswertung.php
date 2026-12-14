@@ -1,0 +1,91 @@
+<?php
+// beyond-decay.org – Auswertung des Seitenzählers (nur mit Schlüssel)
+$sf = __DIR__ . '/daten/schluessel.txt';
+$schluessel = is_file($sf) ? trim(file_get_contents($sf)) : '';
+$k = isset($_GET['k']) ? (string)$_GET['k'] : '';
+header('X-Robots-Tag: noindex, nofollow');
+header('Cache-Control: no-store');
+if ($schluessel === '' || !hash_equals($schluessel, $k)) { http_response_code(404); echo 'Not found'; exit; }
+
+$tage = isset($_GET['t']) ? (int)$_GET['t'] : 30;          // 0 = alles
+$ab = $tage > 0 ? gmdate('Y-m-d', time() - ($tage - 1) * 86400) : '0000-00-00';
+
+$proTag = array(); $proSeite = array(); $herkunft = array();
+foreach (glob(__DIR__ . '/daten/*.json') as $f) {
+  $d = json_decode(file_get_contents($f), true);
+  if (!is_array($d)) continue;
+  foreach ($d['tage'] as $tag => $seiten) {
+    if ($tag < $ab) continue;
+    foreach ($seiten as $p => $n) {
+      $proTag[$tag] = (isset($proTag[$tag]) ? $proTag[$tag] : 0) + $n;
+      $proSeite[$p] = (isset($proSeite[$p]) ? $proSeite[$p] : 0) + $n;
+    }
+  }
+  // Herkunft wird monatsweise gezählt
+  $monat = basename($f, '.json');
+  if ($tage == 0 || $monat >= substr($ab, 0, 7)) {
+    foreach ($d['herkunft'] as $h => $n) $herkunft[$h] = (isset($herkunft[$h]) ? $herkunft[$h] : 0) + $n;
+  }
+}
+ksort($proTag); arsort($proSeite); arsort($herkunft);
+$summe = array_sum($proTag);
+
+function titel($p) {
+  $f = __DIR__ . '/..' . $p;
+  if (!is_file($f)) return $p;
+  $h = file_get_contents($f, false, null, 0, 4000);
+  if (preg_match('#<title>(.*?)</title>#s', $h, $m)) {
+    $t = preg_split('/ [—|·–] /u', trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8')));
+    return $t[0];
+  }
+  return $p;
+}
+
+if (isset($_GET['csv'])) {
+  header('Content-Type: text/csv; charset=utf-8');
+  header('Content-Disposition: attachment; filename="aufrufe-' . ($tage ?: 'alle') . '-tage.csv"');
+  echo "\xEF\xBB\xBF" . "Aufrufe;Seite;Titel\n";
+  foreach ($proSeite as $p => $n) echo $n . ';' . $p . ';"' . str_replace('"', '""', titel($p)) . "\"\n";
+  echo "\nTag;Aufrufe\n";
+  foreach ($proTag as $t => $n) echo $t . ';' . $n . "\n";
+  exit;
+}
+$max = $proTag ? max($proTag) : 1;
+$e = function ($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); };
+$link = function ($t) use ($k) { return '?k=' . urlencode($k) . '&t=' . $t; };
+?><!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Aufrufe — beyond-decay.org</title>
+<style>
+body{background:#0d0d0f;color:#e8e6e3;font:15px/1.5 Georgia,serif;margin:0;padding:1.2rem;max-width:1100px}
+h1{font-size:1.3rem;margin:0 0 .3rem;color:#c9a962}h2{font-size:1rem;color:#c9a962;margin:1.2rem 0 .4rem}
+a{color:#c9a962}.nav a{margin-right:.8rem;font-family:monospace;font-size:.85rem}.nav a.on{text-decoration:none;font-weight:bold}
+.spalten{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem}@media(max-width:800px){.spalten{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td{padding:.15rem .4rem;border-bottom:1px solid #222;vertical-align:top}
+td.n{text-align:right;font-family:monospace;color:#c9a962;width:4em}.bar{background:#c9a962;height:.7rem;display:inline-block;vertical-align:middle}
+.klein{color:#9a9a9a;font-size:.8rem}
+</style></head><body>
+<h1>Seitenaufrufe beyond-decay.org</h1>
+<div class="nav"><?php foreach (array(1 => 'heute', 7 => '7 Tage', 30 => '30 Tage', 90 => '90 Tage', 0 => 'alles') as $t => $l): ?>
+<a href="<?= $e($link($t)) ?>" class="<?= $t === $tage ? 'on' : '' ?>"><?= $l ?></a><?php endforeach; ?>
+<a href="<?= $e($link($tage) . '&csv=1') ?>">CSV herunterladen</a></div>
+<p><strong><?= $summe ?></strong> Aufrufe · <?= count($proSeite) ?> verschiedene Seiten
+<span class="klein">· ohne eigene Aufrufe und Bots · Zeiten in UTC</span></p>
+<div class="spalten"><div>
+<h2>Seiten</h2><table>
+<?php foreach (array_slice($proSeite, 0, 200, true) as $p => $n): ?>
+<tr><td class="n"><?= $n ?></td><td><a href="<?= $e($p) ?>"><?= $e(titel($p)) ?></a> <span class="klein"><?= $e($p) ?></span></td></tr>
+<?php endforeach; ?></table>
+<?php if (count($proSeite) > 200): ?><p class="klein">… vollständige Liste in der CSV-Datei</p><?php endif; ?>
+</div><div>
+<h2>Pro Tag</h2><table>
+<?php foreach (array_reverse($proTag, true) as $t => $n): ?>
+<tr><td><?= $e($t) ?></td><td class="n"><?= $n ?></td><td><span class="bar" style="width:<?= round(80 * $n / $max) ?>px"></span></td></tr>
+<?php endforeach; ?></table>
+<h2>Herkunft</h2><table>
+<?php foreach (array_slice($herkunft, 0, 40, true) as $h => $n): ?>
+<tr><td><?= $e($h) ?></td><td class="n"><?= $n ?></td></tr>
+<?php endforeach; ?>
+<?php if (!$herkunft): ?><tr><td class="klein">noch keine</td></tr><?php endif; ?></table>
+<p class="klein">Herkunft = Website, von der jemand auf einen Link zu uns geklickt hat (monatsweise gezählt). Direkte Aufrufe und Wechsel innerhalb der Seite fehlen hier.</p>
+</div></div></body></html>
