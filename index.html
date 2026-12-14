@@ -337,8 +337,12 @@
   .reg-term > button { display:flex; justify-content:space-between; width:100%; background:transparent; border:none; color: var(--text); font-family: var(--serif); font-size: 0.95rem; text-align:left; padding: 0.45rem 1.4rem; cursor:pointer; }
   .reg-term > button:hover, .reg-term.open > button { color: var(--gold); background:#141414; }
   .reg-term .n { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); padding-left: 1rem; }
-  .reg-term ul { list-style:none; margin:0; padding: 0.2rem 1.4rem 0.8rem 2.4rem; display:none; }
-  .reg-term.open ul { display:block; }
+  .reg-term > ul { list-style:none; margin:0; padding: 0.2rem 1.4rem 0.8rem 2.4rem; display:none; }
+  .reg-term.open > ul { display:block; }
+  .reg-term li.reg-sub { padding:0; }
+  .reg-sub .reg-term { border-bottom:none; }
+  .reg-sub .reg-term > button { padding: 0.25rem 0; font-size: 0.9rem; }
+  .reg-sub .reg-term > ul { padding-left: 1.2rem; padding-right: 0; }
   .reg-term li { padding: 0.22rem 0; font-size: 0.85rem; line-height: 1.45; }
   .reg-term li a { color: var(--text); text-decoration:none; border-bottom: 1px solid var(--border); }
   .reg-term li a:hover { color: var(--gold); }
@@ -2457,12 +2461,14 @@
       bar.innerHTML = '<span class="bl">' + L + '</span><button type="button">Schließen ✕</button>';
       bar.lastChild.addEventListener('click', function() { var y = document.getElementById('register').getBoundingClientRect().top; close(); if (y < 0) document.getElementById('register').scrollIntoView(); });
       panel.appendChild(bar);
-      by[L].sort(function(a, b) { return a[0].localeCompare(b[0], 'de'); }).forEach(function(t) {
+      var cnt = function(t) { var n = t[1].length; (t[2] || []).forEach(function(c) { n += cnt(c); }); return n; };
+      var mk = function(t) {
         var d = document.createElement('div'); d.className = 'reg-term';
         var b = document.createElement('button'); b.type = 'button';
-        b.innerHTML = '<span></span><span class="n">' + t[1].length + '</span>';
+        b.innerHTML = '<span></span><span class="n">' + cnt(t) + '</span>';
         b.firstChild.textContent = t[0];
         var ul = document.createElement('ul');
+        (t[2] || []).forEach(function(c) { var li = document.createElement('li'); li.className = 'reg-sub'; li.appendChild(mk(c)); ul.appendChild(li); });
         t[1].forEach(function(i) {
           var e = R.e[i], li = document.createElement('li'), a = document.createElement('a');
           a.href = e[0]; a.textContent = e[1]; li.appendChild(a);
@@ -2470,8 +2476,9 @@
           ul.appendChild(li);
         });
         b.addEventListener('click', function() { d.classList.toggle('open'); });
-        d.appendChild(b); d.appendChild(ul); panel.appendChild(d);
-      });
+        d.appendChild(b); d.appendChild(ul); return d;
+      };
+      by[L].sort(function(a, b) { return a[0].localeCompare(b[0], 'de'); }).forEach(function(t) { panel.appendChild(mk(t)); });
       panel.hidden = false; panel.scrollTop = 0;
     }
   })();
