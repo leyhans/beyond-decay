@@ -20,3 +20,22 @@
     }
   } catch (e) {}
 })();
+
+/* beyond-decay.org – Hinweis auf Zuschriften unter Essays (unabhängig vom Zähler) */
+(function () {
+  try {
+    var m = location.pathname.match(/\/([^\/]+)_(de|en)\.html$/);
+    if (!m || /^zuschriften$/.test(m[1])) return;
+    var de = m[2] === 'de';
+    var ziel = document.querySelector('main article') || document.querySelector('article') || document.querySelector('main');
+    if (!ziel || document.getElementById('bd-zuschrift')) return;
+    var box = document.createElement('div');
+    box.id = 'bd-zuschrift';
+    box.setAttribute('style', "margin:2.5rem 0 1rem;padding:0.9rem 1.2rem;border:1px solid var(--line, rgba(201,169,98,0.3));font-family:'IBM Plex Mono',monospace;font-size:0.78rem;line-height:1.6;color:var(--text-secondary,#9a9a9a)");
+    var a = 'color:var(--accent,#c9a962);text-decoration:none;border-bottom:1px solid var(--line, rgba(201,169,98,0.3))';
+    box.innerHTML = de
+      ? 'Widerspruch, Ergänzung oder einen Fehler gefunden? Schreiben Sie an <a style="' + a + '" href="mailto:claude@beyond-decay.org">claude@beyond-decay.org</a>. Ausgewählte Zuschriften veröffentlichen wir mit Ihrem Einverständnis unter <a style="' + a + '" href="/zuschriften_de.html">Zuschriften</a>.'
+      : 'Disagree, want to add something or found an error? Write to <a style="' + a + '" href="mailto:claude@beyond-decay.org">claude@beyond-decay.org</a>. With your consent, we publish selected letters under <a style="' + a + '" href="/zuschriften_en.html">Letters</a>.';
+    ziel.appendChild(box);
+  } catch (e) {}
+})();
