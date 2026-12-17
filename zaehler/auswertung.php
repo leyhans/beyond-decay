@@ -11,6 +11,7 @@ $tage = isset($_GET['t']) ? (int)$_GET['t'] : 30;          // 0 = alles
 $ab = $tage > 0 ? gmdate('Y-m-d', time() - ($tage - 1) * 86400) : '0000-00-00';
 
 $proTag = array(); $proSeite = array(); $herkunft = array();
+$gelTag = array(); $gelSeite = array(); $quellen = array(); $quellenSeite = array();
 foreach (glob(__DIR__ . '/daten/*.json') as $f) {
   $d = json_decode(file_get_contents($f), true);
   if (!is_array($d)) continue;
@@ -21,14 +22,27 @@ foreach (glob(__DIR__ . '/daten/*.json') as $f) {
       $proSeite[$p] = (isset($proSeite[$p]) ? $proSeite[$p] : 0) + $n;
     }
   }
-  // Herkunft wird monatsweise gezählt
+  if (isset($d['gelesen'])) foreach ($d['gelesen'] as $tag => $seiten) {
+    if ($tag < $ab) continue;
+    foreach ($seiten as $p => $n) {
+      $gelTag[$tag] = (isset($gelTag[$tag]) ? $gelTag[$tag] : 0) + $n;
+      $gelSeite[$p] = (isset($gelSeite[$p]) ? $gelSeite[$p] : 0) + $n;
+    }
+  }
+  // Herkunft und Quellen werden monatsweise gezählt
   $monat = basename($f, '.json');
   if ($tage == 0 || $monat >= substr($ab, 0, 7)) {
     foreach ($d['herkunft'] as $h => $n) $herkunft[$h] = (isset($herkunft[$h]) ? $herkunft[$h] : 0) + $n;
+    if (isset($d['quellen'])) foreach ($d['quellen'] as $p => $qs) foreach ($qs as $q => $n) {
+      $quellen[$q] = (isset($quellen[$q]) ? $quellen[$q] : 0) + $n;
+      $quellenSeite[$p][$q] = (isset($quellenSeite[$p][$q]) ? $quellenSeite[$p][$q] : 0) + $n;
+    }
   }
 }
-ksort($proTag); arsort($proSeite); arsort($herkunft);
-$summe = array_sum($proTag);
+ksort($proTag); arsort($proSeite); arsort($herkunft); arsort($quellen);
+foreach ($quellenSeite as $p => $qs) { arsort($qs); $quellenSeite[$p] = $qs; }
+$summe = array_sum($proTag); $summeGel = array_sum($gelTag);
+function quellenText($qs, $max) { $t = array(); foreach (array_slice($qs, 0, $max, true) as $q => $n) $t[] = $q . ' ' . $n; return implode(', ', $t); }
 
 function titel($p) {
   $f = __DIR__ . '/..' . $p;
@@ -44,10 +58,12 @@ function titel($p) {
 if (isset($_GET['csv'])) {
   header('Content-Type: text/csv; charset=utf-8');
   header('Content-Disposition: attachment; filename="aufrufe-' . ($tage ?: 'alle') . '-tage.csv"');
-  echo "\xEF\xBB\xBF" . "Aufrufe;Seite;Titel\n";
-  foreach ($proSeite as $p => $n) echo $n . ';' . $p . ';"' . str_replace('"', '""', titel($p)) . "\"\n";
-  echo "\nTag;Aufrufe\n";
-  foreach ($proTag as $t => $n) echo $t . ';' . $n . "\n";
+  echo "\xEF\xBB\xBF" . "Aufrufe;Gelesen;Seite;Titel;Quellen\n";
+  foreach ($proSeite as $p => $n) echo $n . ';' . (isset($gelSeite[$p]) ? $gelSeite[$p] : 0) . ';' . $p . ';"' . str_replace('"', '""', titel($p)) . '";"' . (isset($quellenSeite[$p]) ? quellenText($quellenSeite[$p], 50) : '') . "\"\n";
+  echo "\nTag;Aufrufe;Gelesen\n";
+  foreach ($proTag as $t => $n) echo $t . ';' . $n . ';' . (isset($gelTag[$t]) ? $gelTag[$t] : 0) . "\n";
+  echo "\nQuelle;Aufrufe\n";
+  foreach ($quellen as $q => $n) echo $q . ';' . $n . "\n";
   exit;
 }
 $max = $proTag ? max($proTag) : 1;
@@ -69,19 +85,25 @@ td.n{text-align:right;font-family:monospace;color:#c9a962;width:4em}.bar{backgro
 <div class="nav"><?php foreach (array(1 => 'heute', 7 => '7 Tage', 30 => '30 Tage', 90 => '90 Tage', 0 => 'alles') as $t => $l): ?>
 <a href="<?= $e($link($t)) ?>" class="<?= $t === $tage ? 'on' : '' ?>"><?= $l ?></a><?php endforeach; ?>
 <a href="<?= $e($link($tage) . '&csv=1') ?>">CSV herunterladen</a></div>
-<p><strong><?= $summe ?></strong> Aufrufe · <?= count($proSeite) ?> verschiedene Seiten
+<p><strong><?= $summe ?></strong> Aufrufe · <strong><?= $summeGel ?></strong> zu Ende gelesen · <?= count($proSeite) ?> verschiedene Seiten
 <span class="klein">· ohne eigene Aufrufe und Bots · Zeiten in UTC</span></p>
 <div class="spalten"><div>
-<h2>Seiten</h2><table>
+<h2>Seiten</h2><p class="klein">Spalten: Aufrufe · zu Ende gelesen (drei Viertel der Seite und mindestens 30 Sekunden)</p><table>
 <?php foreach (array_slice($proSeite, 0, 200, true) as $p => $n): ?>
-<tr><td class="n"><?= $n ?></td><td><a href="<?= $e($p) ?>"><?= $e(titel($p)) ?></a> <span class="klein"><?= $e($p) ?></span></td></tr>
+<tr><td class="n"><?= $n ?></td><td class="n" title="zu Ende gelesen"><?= isset($gelSeite[$p]) ? $gelSeite[$p] : '' ?></td><td><a href="<?= $e($p) ?>"><?= $e(titel($p)) ?></a> <span class="klein"><?= $e($p) ?></span><?php if (isset($quellenSeite[$p])): ?><br><span class="klein">über: <?= $e(quellenText($quellenSeite[$p], 4)) ?></span><?php endif; ?></td></tr>
 <?php endforeach; ?></table>
 <?php if (count($proSeite) > 200): ?><p class="klein">… vollständige Liste in der CSV-Datei</p><?php endif; ?>
 </div><div>
 <h2>Pro Tag</h2><table>
 <?php foreach (array_reverse($proTag, true) as $t => $n): ?>
-<tr><td><?= $e($t) ?></td><td class="n"><?= $n ?></td><td><span class="bar" style="width:<?= round(80 * $n / $max) ?>px"></span></td></tr>
+<tr><td><?= $e($t) ?></td><td class="n"><?= $n ?></td><td class="n" title="zu Ende gelesen"><?= isset($gelTag[$t]) ? $gelTag[$t] : '' ?></td><td><span class="bar" style="width:<?= round(80 * $n / $max) ?>px"></span></td></tr>
 <?php endforeach; ?></table>
+<h2>Woher</h2><table>
+<?php foreach (array_slice($quellen, 0, 40, true) as $q => $n): ?>
+<tr><td><?= $e($q) ?></td><td class="n"><?= $n ?></td></tr>
+<?php endforeach; ?>
+<?php if (!$quellen): ?><tr><td class="klein">noch keine</td></tr><?php endif; ?></table>
+<p class="klein">direkt = ohne erkennbare Herkunft (Lesezeichen, eingetippt, Mail-Programm) · intern = Klick auf einer unserer Seiten · von:… = Kennzeichen im Link (?von=…), z. B. von:newsletter, von:linkedin · sonst die Website, von der jemand kam. Monatsweise gezählt, ab Dezember 2026.</p>
 <h2>Herkunft</h2><table>
 <?php foreach (array_slice($herkunft, 0, 40, true) as $h => $n): ?>
 <tr><td><?= $e($h) ?></td><td class="n"><?= $n ?></td></tr>

@@ -10,14 +10,30 @@
     if (navigator.webdriver) return;
     var r = '';
     try { r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
-    if (r === 'beyond-decay.org') r = '';
-    var d = 'p=' + encodeURIComponent(location.pathname) + '&r=' + encodeURIComponent(r);
-    if (navigator.sendBeacon) {
-      navigator.sendBeacon('/zaehler/z.php', new Blob([d], { type: 'application/x-www-form-urlencoded' }));
-    } else {
-      var x = new XMLHttpRequest(); x.open('POST', '/zaehler/z.php', true);
-      x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); x.send(d);
-    }
+    if (r === 'beyond-decay.org') r = 'intern';
+    var v = (q.match(/[?&]von=([a-z0-9_\-]{1,30})/i) || [])[1] || '';
+    var d = 'p=' + encodeURIComponent(location.pathname) + '&r=' + encodeURIComponent(r) + '&v=' + encodeURIComponent(v.toLowerCase());
+    var senden = function (daten) {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/zaehler/z.php', new Blob([daten], { type: 'application/x-www-form-urlencoded' }));
+      } else {
+        var x = new XMLHttpRequest(); x.open('POST', '/zaehler/z.php', true);
+        x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); x.send(daten);
+      }
+    };
+    senden(d);
+    /* "gelesen": einmal melden, wenn drei Viertel der Seite erreicht sind und mindestens 30 Sekunden vergangen sind */
+    var start = Date.now(), gemeldet = false;
+    var pruefen = function () {
+      if (gemeldet) return;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (h > 0 && (window.scrollY / h) >= 0.75 && Date.now() - start >= 30000) {
+        gemeldet = true; senden('p=' + encodeURIComponent(location.pathname) + '&e=1');
+        window.removeEventListener('scroll', pruefen);
+      }
+    };
+    window.addEventListener('scroll', pruefen, { passive: true });
+    setTimeout(pruefen, 31000);
   } catch (e) {}
 })();
 
