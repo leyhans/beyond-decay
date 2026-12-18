@@ -41,7 +41,7 @@
 (function () {
   try {
     var m = location.pathname.match(/\/([^\/]+)_(de|en)\.html$/);
-    if (!m || /^zuschriften$/.test(m[1])) return;
+    if (!m || /^(zuschriften|suche)$/.test(m[1])) return;
     var de = m[2] === 'de';
     var ziel = document.querySelector('main article') || document.querySelector('article') || document.querySelector('main');
     if (!ziel || document.getElementById('bd-zuschrift')) return;
