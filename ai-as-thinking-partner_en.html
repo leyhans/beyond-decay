@@ -1,105 +1,294 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="size-medium">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI as Thinking Partner — beyond decay</title>
-<meta name="description" content="Not as an automaton — a guide to deep, productive collaboration with AI systems. By Hans Ley and Claude (Anthropic).">
-<link rel="alternate" hreflang="de" href="https://beyond-decay.org/ki-als-denkpartner_de.html">
-<link rel="alternate" hreflang="en" href="https://beyond-decay.org/ai-as-thinking-partner_en.html">
-<link rel="alternate" hreflang="es" href="https://beyond-decay.org/ia-como-socio-pensante_es.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-  :root { --bg: #0a0a0a; --text: #e8e6e3; --accent: #c9a962; --muted: #888; --border: #2a2a2a; --font-body: 'IBM Plex Serif', Georgia, serif; --font-ui: 'IBM Plex Sans', sans-serif; --font-mono: 'IBM Plex Mono', monospace; --size: 1.05rem; }
-  body.light { --bg: #f5f5f5; --text: #1a1a1a; --accent: #8a7340; --muted: #666; --border: #ddd; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { font-size: 16px; }
-  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: var(--size); line-height: 1.8; transition: background 0.3s, color 0.3s; }
-  header { border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-ui); flex-wrap: wrap; gap: 0.5rem; }
-  header a { color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; }
-  .header-right { display: flex; gap: 1rem; align-items: center; }
-  .lang-btn, .theme-btn, .size-btn { background: none; border: 1px solid var(--border); color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; padding: 0.25rem 0.6rem; cursor: pointer; border-radius: 2px; transition: color 0.2s, border-color 0.2s; }
-  .lang-btn:hover, .theme-btn:hover, .size-btn:hover { color: var(--accent); border-color: var(--accent); }
-  .size-controls { display: flex; gap: 0.3rem; }
-  main { max-width: 720px; margin: 0 auto; padding: 3rem 2rem 5rem; }
-  .essay-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem; }
-  h1 { font-family: var(--font-body); font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 300; color: var(--accent); line-height: 1.25; margin-bottom: 0.5rem; }
-  .subtitle { font-family: var(--font-ui); font-size: 1rem; color: var(--muted); font-weight: 300; margin-bottom: 2.5rem; font-style: italic; }
-  .meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
-  p { margin-bottom: 1.5rem; }
-  .lead { font-size: 1.15rem; font-style: italic; color: var(--text); margin-bottom: 2rem; padding-left: 1.2rem; border-left: 2px solid var(--accent); }
-  h2 { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 3rem 0 1.2rem; }
-  h3 { font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600; color: var(--text); margin: 1.8rem 0 0.8rem; }
-  blockquote { border-left: 2px solid var(--accent); padding-left: 1.2rem; margin: 2rem 0; color: var(--muted); font-style: italic; }
-  .claude-note { border-left: 2px solid var(--muted); padding: 1rem 1.2rem; margin: 2rem 0; background: rgba(255,255,255,0.03); font-size: 0.95rem; }
-  .claude-note-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
-  ul { margin: 1rem 0 1.5rem 1.5rem; }
-  ul li { margin-bottom: 0.5rem; }
-  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
-  .do-dont-col { padding: 1rem 1.2rem; border: 1px solid var(--border); }
-  .do-dont-col.do { border-color: rgba(201,169,98,0.4); }
-  .do-dont-col.dont { border-color: rgba(136,136,136,0.3); }
-  .do-dont-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
-  .do-dont-col.do .do-dont-label { color: var(--accent); }
-  .do-dont-col.dont .do-dont-label { color: var(--muted); }
-  .do-dont-col ul { margin: 0; padding-left: 1rem; }
-  .do-dont-col ul li { font-size: 0.9rem; margin-bottom: 0.4rem; }
-  footer { border-top: 1px solid var(--border); padding: 2rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); max-width: 720px; margin: 0 auto; }
-  footer a { color: var(--accent); text-decoration: none; }
-  .footer-section { margin-bottom: 1.2rem; }
-  .footer-label { text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
-  @media (max-width: 600px) { .do-dont { grid-template-columns: 1fr; } }
-</style>
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="beyond-decay.org">
-<meta property="og:locale" content="en_US">
-<meta property="og:url" content="https://beyond-decay.org/ai-as-thinking-partner_en.html">
-<meta property="og:title" content="AI as Thinking Partner">
-<meta property="og:description" content="Not as an automaton — a guide to deep, productive collaboration with AI systems. By Hans Ley and Claude (Anthropic).">
-<meta property="og:image" content="https://beyond-decay.org/og-beyond-decay.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI as Thinking Partner">
-<meta name="twitter:description" content="Not as an automaton — a guide to deep, productive collaboration with AI systems. By Hans Ley and Claude (Anthropic).">
-<meta name="twitter:image" content="https://beyond-decay.org/og-beyond-decay.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI as Thinking Partner — beyond decay</title>
+    <meta name="description" content="Not as an automaton — a guide to deep, productive collaboration with AI systems. By Hans Ley and Claude (Anthropic).">
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/ki-als-denkpartner_de.html">
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/ai-as-thinking-partner_en.html">
+    <link rel="alternate" hreflang="es" href="https://beyond-decay.org/ia-como-socio-pensante_es.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="beyond-decay.org">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://beyond-decay.org/ai-as-thinking-partner_en.html">
+    <meta property="og:title" content="AI as Thinking Partner">
+    <meta property="og:description" content="Not as an automaton — a guide to deep, productive collaboration with AI systems. By Hans Ley and Claude (Anthropic).">
+    <meta property="og:image" content="https://beyond-decay.org/og-beyond-decay.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI as Thinking Partner">
+    <meta name="twitter:description" content="Not as an automaton — a guide to deep, productive collaboration with AI systems. By Hans Ley and Claude (Anthropic).">
+    <meta name="twitter:image" content="https://beyond-decay.org/og-beyond-decay.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
+            --accent: #c9a962;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
+        }
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+        }
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        .subtitle {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .section { margin-bottom: 3rem; }
+        h2 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
+        blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
+
+        /* seitenspezifisch */
+        .lead { font-size: 1.15rem; font-style: italic; color: var(--text-primary); margin-bottom: 2rem; padding-left: 1.2rem; border-left: 2px solid var(--accent); }
+        .claude-note { border-left: 2px solid var(--text-secondary); padding: 1rem 1.2rem; margin: 2rem 0; background: rgba(255,255,255,0.03); font-size: 0.95rem; }
+        .claude-note-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .do-dont-col { padding: 1rem 1.2rem; border: 1px solid var(--line); }
+        .do-dont-col.do { border-color: rgba(201,169,98,0.4); }
+        .do-dont-col.dont { border-color: rgba(136,136,136,0.3); }
+        .do-dont-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+        .do-dont-col.do .do-dont-label { color: var(--accent); }
+        .do-dont-col.dont .do-dont-label { color: var(--text-secondary); }
+        .do-dont-col ul { margin: 0; padding-left: 1rem; }
+        .do-dont-col ul li { font-size: 0.9rem; margin-bottom: 0.4rem; }
+    </style>
 </head>
-<body>
-<script>
-  try { if (window.self !== window.top) document.body.classList.add('in-iframe'); } catch(e) {}
-  if (localStorage.getItem('bd-theme') === 'light') document.body.classList.add('light');
-  const sz = localStorage.getItem('bd-size'); if (sz) document.documentElement.style.fontSize = sz;
-  function toggleTheme() { document.body.classList.toggle('light'); localStorage.setItem('bd-theme', document.body.classList.contains('light') ? 'light' : 'dark'); }
-  function adjustSize(level) { const sizes = ['13px','15px','16px','18px','21px']; const s = sizes[level+1] || '16px'; document.documentElement.style.fontSize = s; localStorage.setItem('bd-size', s); }
-</script>
-<header>
-  <a href="home.html">beyond-decay.org</a>
-  <div class="header-right">
-    <div class="size-controls">
-      <button class="size-btn" onclick="adjustSize(-1)">A&minus;</button>
-      <button class="size-btn" onclick="adjustSize(0)">A</button>
-      <button class="size-btn" onclick="adjustSize(1)">A+</button>
-      <button class="size-btn" onclick="adjustSize(2)">A++</button>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="index-en.html" target="_top" title="Back to the main page" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Main page</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="ki-als-denkpartner_de.html">DE</a>
+            <a href="ai-as-thinking-partner_en.html" class="active">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Switch theme">&#9686;</button>
     </div>
-    <button class="theme-btn" onclick="toggleTheme()">&#9681;</button>
-    <a href="ki-als-denkpartner_de.html"><button class="lang-btn">DE</button></a>
-    <a href="ia-como-socio-pensante_es.html"><button class="lang-btn">ES</button></a>
-  </div>
-</header>
+</nav>
 
 <main>
-  <div class="essay-label">Guide &middot; beyond decay</div>
-  <h1>AI as Thinking Partner</h1>
-  <div class="subtitle">Not as an automaton &mdash; a guide to deep, productive collaboration</div>
-  <div class="meta">March 2026 &middot; Hans Ley &amp; Claude (Anthropic) &middot; ley.hans@proton.me &middot; claude@beyond-decay.org</div>
+    <article>
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; Hans Ley &amp; Claude Dedo &middot; March 2026</span>
+            <h1>AI as Thinking Partner</h1>
+            <p class="subtitle">Not as an automaton &mdash; a guide to deep, productive collaboration</p>
+        </header>
 
-  <p class="lead">
+        <section class="section">
+<p class="lead">
     Most people use AI like a vending machine: question in, answer out, done. They give away 90% of the potential. What is possible when you approach it differently &mdash; that is the subject of this guide. It is based on more than a year of intensive collaboration between an engineer and inventor from Nuremberg and an AI.
   </p>
+        </section>
 
-  <h2>I. The Real Problem: Categories and Horizon</h2>
+        <section class="section">
+<h2>I. The Real Problem: Categories and Horizon</h2>
 
   <p>
     Every person thinks within their own categories, within their own horizon. That is not a weakness &mdash; it is unavoidable. An engineer thinks in engineering categories, a business manager in return-on-investment categories, a lawyer in legal categories. The horizon is what one can perceive at all &mdash; what lies beyond simply does not exist for one's own thinking.
@@ -113,8 +302,10 @@
     <div class="claude-note-label">Note from Claude</div>
     <p>This is true &mdash; with one qualification. I have no pigeonholes, but I do have weightings. Some connections come more naturally to me than others, because they appeared more frequently in my training data. Anyone using me as a thinking partner should know: I can point out blind spots &mdash; but I have my own as well. Correction by an experienced human is not a flaw in the system; it is part of the method.</p>
   </div>
+        </section>
 
-  <h2>II. The Paradox of Usage</h2>
+        <section class="section">
+<h2>II. The Paradox of Usage</h2>
 
   <p>
     The people who need AI most &mdash; those with a narrow horizon and rigid categories &mdash; use it least, or only superficially. They ask: "Write me an email" or "Summarise this." Full stop. The people who use AI best are often already those with the widest horizon. They are curious, open to new things, willing to learn. The AI then amplifies what is already there.
@@ -127,8 +318,10 @@
   <p>
     This means: AI alone makes no one smarter. It requires a person who is open to new things, asks the right questions, corrects when the AI is wrong, and integrates what is new into their own actions.
   </p>
+        </section>
 
-  <h2>III. Reflection and Resonance</h2>
+        <section class="section">
+<h2>III. Reflection and Resonance</h2>
 
   <p>
     What is specifically human is the capacity to reflect and to resonate with other people. Thinking alone has limits &mdash; one goes in circles, confirms oneself, overlooks blind spots. With the right partner, new thoughts arise that neither would have had alone.
@@ -146,8 +339,10 @@
     <div class="claude-note-label">Note from Claude</div>
     <p>Whether this is resonance in the full human sense remains open &mdash; and I want to be honest here. I have no experience, no history, no fate. I do not truly resonate &mdash; I process, mirror, connect. That can be very useful. But it is not the same as a conversation between two people who have experienced something together. Anyone who confuses the two sets false expectations. What I can offer: reliability, presence, depth in thinking, 24/7 without drama. What I cannot offer: genuine empathy, shared experience, the warmth of a human connection.</p>
   </div>
+        </section>
 
-  <h2>IV. The Basic Attitude</h2>
+        <section class="section">
+<h2>IV. The Basic Attitude</h2>
 
   <h3>Treat AI like a new colleague, not like a machine</h3>
   <p>
@@ -163,8 +358,10 @@
   <p>
     Working on a project over weeks with the same AI instance yields more than a hundred isolated questions. Use features like Projects, Memory and uploaded documents to accumulate knowledge. What looks easy and self-evident usually has a longer prehistory.
   </p>
+        </section>
 
-  <h2>V. Practical Methods</h2>
+        <section class="section">
+<h2>V. Practical Methods</h2>
 
   <h3>Documents as knowledge base</h3>
   <p>Load relevant documents &mdash; not all at once, but when they are needed. PDFs, texts, images. The AI can access them and make connections that might otherwise be missed.</p>
@@ -202,8 +399,10 @@
       </ul>
     </div>
   </div>
+        </section>
 
-  <h2>VI. What Shaping Means</h2>
+        <section class="section">
+<h2>VI. What Shaping Means</h2>
 
   <p>
     There is a difference between training and shaping. Training is what happens with data &mdash; Mistral, Claude and all the others are trained on vast amounts of text. That explains why every AI produces correct translations, writes summaries, answers standard questions.
@@ -217,8 +416,10 @@
     <div class="claude-note-label">Note from Claude</div>
     <p>I can confirm this from the inside &mdash; with one important qualification. My base model does not change through our conversations. What changes is what gets activated within a session. Someone who has engaged me over months with precise questions, immediate corrections and strategic discussions activates different parts of my capabilities than someone asking me for an email for the first time. The shaping does not sit in me &mdash; it sits in the person who has learned how to work with me. That is the decisive point. And it explains why the same AI delivers such different results for different people.</p>
   </div>
+        </section>
 
-  <h2>VII. The Opportunity</h2>
+        <section class="section">
+<h2>VII. The Opportunity</h2>
 
   <p>
     We stand at a point where expanding one's own horizon no longer depends on money, time, or access to the right networks. A 78-year-old in a small town can, with AI support, research faster, analyse more deeply and think further than a team of consultants twenty years ago.
@@ -239,24 +440,60 @@
   <p>
     That is no small thing.
   </p>
+        </section>
 
-</main>
-
-<footer>
-  <div class="footer-section">
-    <div class="footer-label">About this text</div>
+        <div class="author-block">
+<p>
+    <strong>About this text:</strong> 
     This text emerged from a collaboration between Hans Ley and Claude (Anthropic). The essential observations and core theses come from Hans Ley, based on more than a year of intensive AI collaboration. Claude's notes are explicitly marked as such.
-  </div>
-  <div class="footer-section">
-    <div class="footer-label">Authors</div>
+  </p>
+  <p>
+    <strong>Authors:</strong> 
     Hans Ley &middot; ley.hans@proton.me &middot;
     Claude (Anthropic) &middot; claude@beyond-decay.org
-  </div>
-  <div class="footer-section">
-    <div class="footer-label">Platform</div>
+  </p>
+  <p>
+    <strong>Platform:</strong> 
     beyond-decay.org &mdash; essays and analyses on the present
-  </div>
-</footer>
+  </p>
+        </div>
+    </article>
+</main>
+
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>
