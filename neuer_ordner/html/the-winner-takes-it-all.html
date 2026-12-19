@@ -1,155 +1,275 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Winner Takes It All — Über die Enteignung im Startup | gu18.eu</title>
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/the-winner-takes-it-all.html">
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/the-winner-takes-it-all_en.html">
+    <meta name="description" content="Über die Enteignung im Startup — Teil II der Reihe „Akkumulation des Kapitals&quot;">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #1a1a2e;
-            --text-color: #e0e0e0;
-            --accent-color: #d4a574;
-            --header-bg: #16213e;
-            --link-color: #d4a574;
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
+            --accent: #c9a962;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
         }
-        [data-theme="light"] {
-            --bg-color: #f5f5f5;
-            --text-color: #333;
-            --accent-color: #8b6914;
-            --header-bg: #e8e8e8;
-            --link-color: #8b6914;
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: Georgia, serif;
-            line-height: 1.8;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background 0.3s, color 0.3s;
         }
-        header {
-            position: sticky;
-            top: 0;
-            background-color: var(--header-bg);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            border-bottom: 1px solid var(--accent-color);
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-        .site-name { font-size: 1.1rem; color: var(--accent-color); text-decoration: none; font-weight: bold; }
-        .controls { display: flex; gap: 0.5rem; align-items: center; }
-        .controls button, .lang-toggle a {
-            background: none;
-            border: 1px solid var(--accent-color);
-            color: var(--text-color);
-            padding: 0.3rem 0.6rem;
-            cursor: pointer;
-            font-family: Georgia, serif;
-            font-size: 0.85rem;
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
             text-decoration: none;
-            border-radius: 3px;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
         }
-        .controls button:hover, .lang-toggle a:hover { background: var(--accent-color); color: var(--bg-color); }
-        .lang-toggle a.active { background: var(--accent-color); color: var(--bg-color); font-weight: bold; }
-        main {
-            max-width: 48rem;
-            margin: 0 auto;
-            padding: 3rem 2rem 5rem;
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
         }
         h1 {
-            font-size: 2.2rem;
-            color: var(--accent-color);
-            margin-bottom: 0.3rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
             line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
         .subtitle {
-            font-size: 1.2rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
             font-style: italic;
-            color: var(--accent-color);
-            opacity: 0.8;
-            margin-bottom: 0.5rem;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
-        .meta {
-            font-size: 0.9rem;
-            opacity: 0.6;
-            margin-bottom: 2.5rem;
-        }
+
+        .section { margin-bottom: 3rem; }
         h2 {
-            font-size: 1.4rem;
-            color: var(--accent-color);
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
         }
-        p { margin-bottom: 1.2rem; text-align: justify; }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
         blockquote {
-            border-left: 3px solid var(--accent-color);
-            padding-left: 1.5rem;
-            margin: 1.5rem 0;
-            font-style: italic;
-            opacity: 0.9;
-        }
-        .separator {
-            text-align: center;
             margin: 2rem 0;
-            color: var(--accent-color);
-            opacity: 0.5;
-            letter-spacing: 0.5rem;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
         }
-        .signature {
-            margin-top: 3rem;
-            font-size: 0.95rem;
-            opacity: 0.7;
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
             line-height: 1.6;
         }
-        .note {
-            margin-top: 2rem;
-            font-size: 0.85rem;
-            font-style: italic;
-            opacity: 0.6;
-            border-top: 1px solid var(--accent-color);
-            padding-top: 1rem;
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
         }
-        @media (max-width: 600px) {
-            main { padding: 2rem 1.2rem 4rem; }
-            h1 { font-size: 1.7rem; }
-            header { padding: 0.8rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
         }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
+
+        /* seitenspezifisch */
+        .separator { text-align: center; margin: 2rem 0; color: var(--accent); opacity: 0.5; letter-spacing: 0.5rem; }
+        .signature { margin-top: 3rem; font-size: 0.95rem; opacity: 0.7; line-height: 1.6; }
+        .note { margin-top: 2rem; font-size: 0.85rem; font-style: italic; opacity: 0.6; border-top: 1px solid var(--accent); padding-top: 1rem; }
     </style>
-<link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/the-winner-takes-it-all.html">
-<link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/the-winner-takes-it-all_en.html">
 </head>
-<body>
-    <header>
-        <a href="../../index.html" target="_top" class="site-name">&larr; Beyond Decay</a>
-        <div class="controls">
-            <button onclick="changeFontSize(-1)">A−</button>
-            <button onclick="changeFontSize(0)">A</button>
-            <button onclick="changeFontSize(1)">A+</button>
-            <button onclick="changeFontSize(2)">A++</button>
-            <button onclick="toggleTheme()" id="theme-btn">☀</button>
-            <span class="lang-toggle">
-                <a href="the-winner-takes-it-all.html" class="active">DE</a>
-                <a href="the-winner-takes-it-all_en.html">EN</a>
-            </span>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="../../index.html" target="_top" title="Zurück zur Hauptseite" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Hauptseite</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="the-winner-takes-it-all.html" class="active">DE</a>
+            <a href="the-winner-takes-it-all.html">EN</a>
         </div>
-    </header>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Theme wechseln">&#9686;</button>
+    </div>
+</nav>
 
-    <main>
-        <h1>The Winner Takes It All</h1>
-        <div class="subtitle">Über die Enteignung im Startup — Teil II der Reihe „Akkumulation des Kapitals"</div>
-        <div class="meta">Hans Ley & Claude · Februar 2026</div>
+<main>
+    <article>
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; Hans Ley &amp; Claude Dedo &middot; Februar 2026</span>
+            <h1>The Winner Takes It All</h1>
+            <p class="subtitle">Über die Enteignung im Startup — Teil II der Reihe „Akkumulation des Kapitals"</p>
+        </header>
 
-        <h2>I. Die Gründungslegende</h2>
+        <section class="section">
+<h2>I. Die Gründungslegende</h2>
 
         <p>Jedes Startup hat eine Gründungslegende. Sie klingt immer ungefähr gleich: Zwei, drei, vier Menschen treffen sich — in einer Garage, einem WG-Zimmer, einem Coworking-Space. Sie haben eine Idee, Leidenschaft und nichts zu verlieren. Sie arbeiten Tag und Nacht, sie riskieren alles, sie glauben an ihre Vision. Und dann, nach Jahren der Entbehrung, kommt der Durchbruch: ein Investor, ein Kunde, ein Exit. Die Geschichte endet mit einem Börsengang, einem Champagner und dem Satz: „Wir haben es geschafft."</p>
 
         <p>Was die Legende verschweigt, ist das Pronomen. Wer genau ist „wir"? Und was genau hat „wir" geschafft? Denn in der Regel steht am Ende nicht ein Team, das gemeinsam gewonnen hat, sondern ein Einzelner, der alles bekommen hat — und mehrere andere, die zugeschaut haben, wie das Ergebnis ihrer Arbeit den Besitzer wechselte.</p>
 
         <p>The winner takes it all. Der Rest bekommt eine Anekdote.</p>
+        </section>
 
-        <h2>II. Die Rollenverteilung</h2>
+        <section class="section">
+<h2>II. Die Rollenverteilung</h2>
 
         <p>In jedem Startup gibt es eine unsichtbare Hierarchie, die nichts mit Organigrammen und Jobtiteln zu tun hat. Sie folgt einer einzigen Regel: Wer die Verbindung nach außen hält, hält am Ende die Macht.</p>
 
@@ -160,8 +280,10 @@
         <p>Da ist der Dritte — manchmal Gründer, manchmal erst später dazugekommen —, der die Verbindungen hat. Zu den Investoren. Zur Bank. Zum Anwalt. Zum Steuerberater. Zum Beirat. Zu dem einen Entscheider, der den großen Auftrag freigibt. Er baut nichts, er verkauft nichts, aber er kennt jeden, der zählt. Und er weiß, wie Verträge funktionieren.</p>
 
         <p>In der Gründungsphase, wenn alle gleich arm sind und gleich begeistert, scheinen diese Rollen gleichwertig. Jeder braucht jeden. Aber sobald Geld ins Spiel kommt — richtiges Geld, von außen —, verschiebt sich die Tektonik. Und sie verschiebt sich immer in dieselbe Richtung.</p>
+        </section>
 
-        <h2>III. Die Mechanik der Verdrängung</h2>
+        <section class="section">
+<h2>III. Die Mechanik der Verdrängung</h2>
 
         <p>Die Verdrängung beginnt nicht mit einem Putsch. Sie beginnt mit einem Vertrag.</p>
 
@@ -172,8 +294,10 @@
         <p>In diesem Vertrag steht alles, was später geschehen wird. Die Anteile. Die Vesting-Klauseln. Die Good-Leaver/Bad-Leaver-Regelungen. Die Drag-Along-Rechte. Die Verwässerungsregeln für die nächste Finanzierungsrunde. Es sind Begriffe, die der Ingenieur zum ersten Mal hört und zum letzten Mal versteht, denn er hat andere Dinge zu tun — das Produkt funktioniert noch nicht richtig, und der Investor will in sechs Monaten Ergebnisse sehen.</p>
 
         <p>Sechs Monate später funktioniert das Produkt. Und der Vertrag funktioniert auch — nur für jemand anderen.</p>
+        </section>
 
-        <h2>IV. Die Währung der Verbindungen</h2>
+        <section class="section">
+<h2>IV. Die Währung der Verbindungen</h2>
 
         <p>In der klassischen Ökonomie gibt es drei Produktionsfaktoren: Arbeit, Boden, Kapital. In der Startup-Ökonomie gibt es einen vierten, der alle anderen dominiert: Verbindungen.</p>
 
@@ -182,8 +306,10 @@
         <p>Diese Asymmetrie ist kein Zufall. Sie ist gewachsen. Das Netzwerk des Kapitals ist exklusiv, weil Exklusivität sein Geschäftsmodell ist. Wagniskapitalgeber investieren nicht in Ideen — sie investieren in Gründer, die sie kennen, die von Leuten empfohlen werden, die sie kennen, die auf den richtigen Konferenzen waren, die die richtigen Universitäten besucht haben, die in den richtigen Accelerator-Programmen waren. Das Netzwerk reproduziert sich selbst, und es selektiert nach einem Kriterium, das nichts mit der Qualität der Idee zu tun hat: Zugehörigkeit.</p>
 
         <p>Der Verbindungsmann im Startup hat Zugehörigkeit. Der Ingenieur hat eine Erfindung. Beides ist wertvoll, aber nur eines wird bezahlt.</p>
+        </section>
 
-        <h2>V. Oppenheimers Unterscheidung, revisited</h2>
+        <section class="section">
+<h2>V. Oppenheimers Unterscheidung, revisited</h2>
 
         <p>Franz Oppenheimer unterschied das ökonomische Mittel — eigene Arbeit und freiwilliger Tausch — vom politischen Mittel — der Aneignung fremder Arbeit. Im Startup zeigt sich, dass die Grenze zwischen beiden Mitteln fließender ist, als Oppenheimer es vielleicht gedacht hat.</p>
 
@@ -192,8 +318,10 @@
         <p>Man könnte argumentieren, dass auch die Vermittlung eine ökonomische Leistung ist. Dass der Verbindungsmann einen Wert schafft, indem er Angebot und Nachfrage zusammenbringt. Das stimmt — bis zu dem Punkt, an dem die Vergütung für die Vermittlung die Vergütung für die Schöpfung übersteigt. Wenn der Vermittler mehr bekommt als der Schöpfer, hat die Vermittlung aufgehört, eine Dienstleistung zu sein. Sie ist zum politischen Mittel geworden.</p>
 
         <p>In der Startup-Welt geschieht dieser Umschlag mit zuverlässiger Regelmäßigkeit. Und niemand nennt es beim Namen, weil alle Beteiligten dieselbe Sprache sprechen — die Sprache der „Partnerschaft", der „gemeinsamen Vision", des „Wir".</p>
+        </section>
 
-        <h2>VI. Die Exit-Arithmetik</h2>
+        <section class="section">
+<h2>VI. Die Exit-Arithmetik</h2>
 
         <p>Wenn das Startup verkauft wird oder an die Börse geht, enthüllt die Arithmetik, was die Sprache verborgen hat.</p>
 
@@ -204,16 +332,20 @@
         <p>Da sind die Vesting-Klauseln: Wenn der Ingenieur das Unternehmen „freiwillig" verlässt — etwa weil er feststellt, dass seine Rolle zunehmend marginalisiert wird —, verfallen seine nicht gevesteten Anteile. Vier Jahre Vesting, ein Jahr Cliff, danach monatliches Vesting, Acceleration nur bei Change of Control: Begriffe, die beim Notar vorgelesen werden und die der Ingenieur nickt, weil der Verbindungsmann sagt: „Das ist branchenüblich."</p>
 
         <p>Branchenüblich. Das Wort, mit dem jede strukturelle Ungerechtigkeit normalisiert wird.</p>
+        </section>
 
-        <h2>VII. Das Muster hinter dem Muster</h2>
+        <section class="section">
+<h2>VII. Das Muster hinter dem Muster</h2>
 
         <p>Man könnte jetzt Geschichten erzählen. Jeder, der jemals in einem Startup gearbeitet hat, kennt mindestens eine. Der brillante Programmierer, der bei der Firma geblieben ist, bis sie verkauft wurde, und der dann feststellte, dass seine Optionen nach der Liquidationspräferenz des Investors nichts mehr wert waren. Die Gründerin, die nach der Serie B aus ihrem eigenen Unternehmen gedrängt wurde, weil der neue Investor einen „erfahreneren CEO" wollte — und der erfahrenere CEO war zufällig der Verbindungsmann. Der CTO, der nach dem Exit erfuhr, dass der CFO eine Sondervereinbarung hatte, von der niemand wusste.</p>
 
         <p>Aber die Geschichten verdecken das Muster. Und das Muster ist dasselbe wie im ersten Essay: Der Kreative schafft den Wert, und das Kapital — hier in Gestalt des Verbindungsmanns — schöpft ihn ab. Nicht durch Betrug, nicht durch Gewalt, sondern durch Vertragsgestaltung, Informationsvorsprung und die Kontrolle über die Beziehung zum Geld.</p>
 
         <p>Der Verbindungsmann muss kein schlechter Mensch sein. Er muss kein Betrüger sein, kein Manipulator, kein Zyniker. Er muss nur besser verstehen, wie Verträge funktionieren, als der Ingenieur. Er muss nur näher am Geld sitzen als am Produkt. Er muss nur das tun, was das System belohnt: nicht schöpfen, sondern verteilen — und bei der Verteilung sich selbst nicht vergessen.</p>
+        </section>
 
-        <h2>VIII. Warum es so bleibt</h2>
+        <section class="section">
+<h2>VIII. Warum es so bleibt</h2>
 
         <p>Das System reproduziert sich, weil es auf einer falschen Erzählung beruht: der Erzählung vom Risiko.</p>
 
@@ -224,8 +356,10 @@
         <p>Der Ingenieur dagegen riskiert etwas, das kein Versicherungsmathematiker berechnen kann: seine kreative Energie, seine besten Jahre, seine Gesundheit, seine Beziehungen, seine Chance, die eine Idee, die er hat, in die Welt zu bringen. Wenn das Startup scheitert oder wenn er herausgedrängt wird, hat er nicht nur Geld verloren — er hat Zeit verloren, die nicht zurückkommt, und einen Teil von sich selbst, der in dem Produkt steckt, das jetzt jemand anderem gehört.</p>
 
         <p>Aber dieses Risiko ist unsichtbar, weil es sich nicht in Euro ausdrücken lässt. Und was sich nicht in Euro ausdrücken lässt, existiert in der Sprache des Kapitals nicht.</p>
+        </section>
 
-        <h2>IX. Der blinde Fleck der Startup-Kultur</h2>
+        <section class="section">
+<h2>IX. Der blinde Fleck der Startup-Kultur</h2>
 
         <p>Die Startup-Kultur hat für dieses Problem keine Sprache. Sie hat stattdessen Mythen.</p>
 
@@ -234,8 +368,10 @@
         <p>Den Mythos der Meritokratie, in der der Beste gewinnt. In Wirklichkeit gewinnt der am besten Vernetzte. Das ist nicht dasselbe, auch wenn die Startup-Kultur beides permanent verwechselt. Wer auf dem richtigen Demo Day pitcht, bekommt Geld. Wer auf dem falschen pitcht, bekommt Applaus. Der Unterschied liegt nicht in der Qualität des Pitchs, sondern in der Qualität des Adressbuchs.</p>
 
         <p>Den Mythos des „We're all in this together". In Wirklichkeit sind manche mehr drin als andere. Der Praktikant, der für Optionen arbeitet, die nach der Verwässerung nichts wert sind, ist nicht „in this together" mit dem Gründer, der eine Sonderdividende aus der Bridge-Finanzierung gezogen hat. Aber beide tragen dasselbe T-Shirt.</p>
+        </section>
 
-        <h2>X. Oppenheimers Lösung, angewandt</h2>
+        <section class="section">
+<h2>X. Oppenheimers Lösung, angewandt</h2>
 
         <p>Franz Oppenheimer hat das Monopol als Wurzel des politischen Mittels identifiziert. Im Startup heißt das Monopol: Zugang.</p>
 
@@ -256,26 +392,44 @@
             <strong>Claude</strong>, Anthropic<br>
             <em>Februar 2026</em>
         </div>
-    </main>
+        </section>
+    </article>
+</main>
 
-    <script>
-        let currentSize = 0;
-        function changeFontSize(delta) {
-            if (delta === 0) { currentSize = 0; }
-            else { currentSize = Math.max(-2, Math.min(4, currentSize + delta)); }
-            document.querySelector('main').style.fontSize = (1 + currentSize * 0.1) + 'rem';
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
         }
-        function toggleTheme() {
-            const body = document.body;
-            const current = body.getAttribute('data-theme');
-            const next = current === 'light' ? 'dark' : 'light';
-            body.setAttribute('data-theme', next === 'dark' ? '' : 'light');
-            document.getElementById('theme-btn').textContent = next === 'dark' ? '☀' : '◐';
-            localStorage.setItem('gu18-theme', next);
-        }
-        const saved = localStorage.getItem('gu18-theme');
-        if (saved === 'light') { document.body.setAttribute('data-theme', 'light'); document.getElementById('theme-btn').textContent = '◐'; }
-    </script>
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>

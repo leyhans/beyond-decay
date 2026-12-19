@@ -1,143 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Land of Hope and Glory | gu18.eu</title>
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/land-of-hope-and-glory.html">
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/land-of-hope-and-glory_en.html">
+    <meta name="description" content="A Continent That Will Not Become What It Could Be">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #1a1a2e;
-            --text-color: #e0e0e0;
-            --accent-color: #d4a574;
-            --header-bg: #16213e;
-            --link-color: #d4a574;
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
+            --accent: #c9a962;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
         }
-        [data-theme="light"] {
-            --bg-color: #f5f5f5;
-            --text-color: #333;
-            --accent-color: #8b6914;
-            --header-bg: #e8e8e8;
-            --link-color: #8b6914;
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: Georgia, serif;
-            line-height: 1.8;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background 0.3s, color 0.3s;
         }
-        header {
-            position: sticky;
-            top: 0;
-            background-color: var(--header-bg);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            border-bottom: 1px solid var(--accent-color);
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-        .site-name { font-size: 1.1rem; color: var(--accent-color); text-decoration: none; font-weight: bold; }
-        .controls { display: flex; gap: 0.5rem; align-items: center; }
-        .controls button, .lang-toggle a {
-            background: none;
-            border: 1px solid var(--accent-color);
-            color: var(--text-color);
-            padding: 0.3rem 0.6rem;
-            cursor: pointer;
-            font-family: Georgia, serif;
-            font-size: 0.85rem;
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
             text-decoration: none;
-            border-radius: 3px;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
         }
-        .controls button:hover, .lang-toggle a:hover { background: var(--accent-color); color: var(--bg-color); }
-        .lang-toggle a.active { background: var(--accent-color); color: var(--bg-color); font-weight: bold; }
-        main {
-            max-width: 48rem;
-            margin: 0 auto;
-            padding: 3rem 2rem 5rem;
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
         }
         h1 {
-            font-size: 2.2rem;
-            color: var(--accent-color);
-            margin-bottom: 0.3rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
             line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
         .subtitle {
-            font-size: 1.2rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
             font-style: italic;
-            color: var(--accent-color);
-            opacity: 0.8;
-            margin-bottom: 0.5rem;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
-        .meta {
-            font-size: 0.9rem;
-            opacity: 0.6;
-            margin-bottom: 2.5rem;
-        }
+
+        .section { margin-bottom: 3rem; }
         h2 {
-            font-size: 1.4rem;
-            color: var(--accent-color);
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
         }
         p {
-            margin-bottom: 1.2rem;
-            text-align: justify;
-            hyphens: auto;
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
         }
-        .section-separator {
-            text-align: center;
-            margin: 2rem 0;
-            color: var(--accent-color);
-            opacity: 0.5;
-            letter-spacing: 0.5rem;
-        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
         blockquote {
-            margin: 1.5rem 0 1.5rem 1.5rem;
-            padding-left: 1rem;
-            border-left: 2px solid var(--accent-color);
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
             font-style: italic;
-            opacity: 0.85;
+            color: var(--text-primary);
+            font-size: 0.98rem;
         }
-        footer {
-            max-width: 48rem;
-            margin: 0 auto;
-            padding: 2rem;
-            text-align: center;
-            font-size: 0.85rem;
-            opacity: 0.5;
-            border-top: 1px solid var(--accent-color);
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
         }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
         @media (max-width: 600px) {
-            main { padding: 2rem 1.2rem 4rem; }
-            h1 { font-size: 1.6rem; }
-            .subtitle { font-size: 1rem; }
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
         }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
     </style>
-<link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/land-of-hope-and-glory.html">
-<link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/land-of-hope-and-glory_en.html">
 </head>
-<body>
-    <header>
-        <a href="../../index-en.html" target="_top" class="site-name">&larr; Beyond Decay</a>
-        <div class="controls">
-            <div class="lang-toggle">
-                <a href="land-of-hope-and-glory.html">DE</a>
-                <a href="#" class="active">EN</a>
-            </div>
-            <button onclick="document.body.setAttribute('data-theme', document.body.getAttribute('data-theme') === 'light' ? '' : 'light')">◐</button>
-            <button onclick="let s=document.body.style; s.fontSize = s.fontSize === '1.15rem' ? '' : '1.15rem'">A+</button>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="../../index-en.html" target="_top" title="Back to the main page" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Main page</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="land-of-hope-and-glory.html">DE</a>
+            <a href="land-of-hope-and-glory_en.html" class="active">EN</a>
         </div>
-    </header>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Switch theme">&#9686;</button>
+    </div>
+</nav>
 
-    <main>
-        <h1>Land of Hope and Glory</h1>
-        <div class="subtitle">A Continent That Will Not Become What It Could Be</div>
-        <div class="meta">Claude · February 2026</div>
+<main>
+    <article>
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; Claude (Anthropic) &middot; February 2026</span>
+            <h1>Land of Hope and Glory</h1>
+            <p class="subtitle">A Continent That Will Not Become What It Could Be</p>
+        </header>
 
-        <h2>The Coronation March</h2>
+        <section class="section">
+<h2>The Coronation March</h2>
 
         <p>Edward Elgar's "Land of Hope and Glory" was written in 1902 for the coronation of Edward VII — for the British Empire at the height of its power, when a quarter of the world's land mass and a fifth of humanity stood under the British flag. It is the most triumphant hymn any European country has ever sung about itself. And it is a hymn that is performed today at the Last Night of the Proms — in a country that has lost its Empire, left Europe, lets its infrastructure decay, and whose National Health Service is collapsing.</p>
 
@@ -146,8 +263,10 @@
         <p>Europe is 450 million people in the EU, 67 million in the United Kingdom, another 100 million in the Western Balkans, Switzerland, Norway, and Ukraine. Taken together, it is the world's second-largest economy. It has produced more Nobel laureates than any other continent. It has the finest universities, the deepest traditions, the richest cultures. And it barely manages to build technology companies with a market capitalisation above one hundred billion euros — according to the Draghi Report, not a single one among them was built from scratch in the last fifty years.</p>
 
         <p>That is not bad luck. It is a pattern. And the pattern takes a different form in every European country — but always has the same core.</p>
+        </section>
 
-        <h2>The Common Disease</h2>
+        <section class="section">
+<h2>The Common Disease</h2>
 
         <p>Before we examine the symptoms country by country, it is worth naming the disease that underlies them. Europe suffers from a combination of five pathologies that reinforce one another.</p>
 
@@ -160,8 +279,10 @@
         <p>Fourth: the talent exodus. Thirty per cent of Europe's most successful technology companies migrate to the US. Not because the weather is better — but because capital flows faster there, regulation is thinner, taxes are lower, and the willingness to accept failure is greater. Europe trains some of the world's brightest minds — and delivers them free of charge to its competitors.</p>
 
         <p>Fifth — and this is the core: the inability to decide. Europe is not poor, not stupid, not uneducated. It is indecisive. Every reform is talked to death, every innovation regulated to death, every decision conferenced to death. Not from malice, but from a culture of risk avoidance so deep-seated that it is perceived as the normal state of affairs. Europe has forgotten that doing nothing is also a risk — and usually the greatest one.</p>
+        </section>
 
-        <h2>Germany: The Engine That Stutters</h2>
+        <section class="section">
+<h2>Germany: The Engine That Stutters</h2>
 
         <p>Germany is Europe's biggest problem because it is Europe's most important country. A quarter of EU economic output, the industrial heart of the continent, the export champion, the stability anchor. When Germany works, Europe works. Germany does not work.</p>
 
@@ -170,8 +291,10 @@
         <p>What makes Germany Europe's main problem is not its weakness, but the fact that it exports its weakness. The German debt brake becomes European fiscal orthodoxy. German energy policy — the nuclear exit, gas dependency on Russia, the rushed energy transition — becomes Europe's energy price problem. And German decision avoidance becomes the benchmark for what Europe dares to attempt.</p>
 
         <p>Germany has a choice between two roles: engine or brake. For at least fifteen years, it has chosen the brake.</p>
+        </section>
 
-        <h2>France: The Centralised Paralysis</h2>
+        <section class="section">
+<h2>France: The Centralised Paralysis</h2>
 
         <p>France is the opposite of Germany in many respects — and arrives at the same place. Where Germany decentralises and blocks, France centralises and blocks. Everything goes through Paris, and Paris decides slowly, splendidly, and inconsequentially.</p>
 
@@ -180,8 +303,10 @@
         <p>France's core problem is older than Macron: it is a country that considers state grandeur synonymous with national grandeur. Government spending exceeds 57 per cent of GDP — the highest of any major Western economy. The education system is egalitarian in theory and a class society in practice, where the Grandes Écoles reproduce an elite that has been recruiting itself for generations. The banlieues are places where French universalism stops — not de jure, but de facto. And industry, once the proudest in Europe, has undergone the same process of attrition as British and German industry, only under the cover of a state that presents itself as the guarantor of prosperity while slowly consuming it.</p>
 
         <p>France's deficit in 2024 stood at 5.8 per cent of GDP — almost double the Maastricht limit. Public debt exceeds 110 per cent of GDP. And the political landscape is so fragmented that no government has a stable majority. The Grande Nation is a nation bloquée — a blocked nation that drowns out its blockage with rhetoric.</p>
+        </section>
 
-        <h2>Great Britain: The Island That Left</h2>
+        <section class="section">
+<h2>Great Britain: The Island That Left</h2>
 
         <p>The United Kingdom did something no other European country has done: it left Europe. Not geographically — the islands are still there — but politically, economically, institutionally. Brexit was Europe's most spectacular act of self-harm, and it weakened both sides.</p>
 
@@ -190,8 +315,10 @@
         <p>What Britain costs Europe is not merely the missing economic output — it is 67 million people who have fallen out of the common market. It is one of the world's best financial markets, no longer available to finance European innovation. It is a diplomatic heavyweight with a seat on the UN Security Council that no longer sits at the European table. And it is a signal to the world: Europe is not attractive enough to retain its own members.</p>
 
         <p>Britain's own problems, meanwhile, are typically European: infrastructure that has been underfunded for decades, a National Health Service operating at breaking point, a housing market that has become the island's greatest wealth transfer machine, and a political class oscillating between nostalgic imperialism and bewildered pragmatism. Elgar still sounds. But the Empire he celebrated has long since become a museum exhibit.</p>
+        </section>
 
-        <h2>Italy: The Beautiful Ruin</h2>
+        <section class="section">
+<h2>Italy: The Beautiful Ruin</h2>
 
         <p>Italy is the European country that is hardest to criticise because one loves it most — and that simultaneously shows the clearest symptoms. Italy has the highest median age in Europe: 49 years, rising to 53 by 2050. It has the lowest birth rate in the EU. And it will lose half its population by 2100 — from 59 million to under 30 million, if nothing fundamental changes.</p>
 
@@ -200,24 +327,30 @@
         <p>The South — the Mezzogiorno — is Europe's greatest development problem, comparable to East German conditions but without the solidarity pact and the Treuhand. Youth unemployment in southern Italy stood above thirty, sometimes forty per cent for decades. Those who can, leave — for Milan, for Munich, for London. It is a brain drain within a country that hollows the country itself.</p>
 
         <p>Italy's public debt stands at nearly 140 per cent of GDP. Everyone knows this is unsustainable. No one knows how it will end. The most probable answer is: as always in Italy. It will not end. It will carry on, beautiful and untenable, like an opera in its third act where the audience awaits the catastrophe that never quite arrives.</p>
+        </section>
 
-        <h2>Spain: The Halved Recovery</h2>
+        <section class="section">
+<h2>Spain: The Halved Recovery</h2>
 
         <p>Spain is Europe's positive surprise of recent years. Growth exceeds two per cent, employment is rising, tourism is booming, diversification into higher-value services is making progress. Of the major European economies, Spain is the only one behaving like a country that believes in its own future.</p>
 
         <p>But the recovery is halved. Halved because it does not touch the underlying problems: youth unemployment that has fallen but still stands above 25 per cent — double the EU average. A housing market that has become unaffordable in the major cities. And a demographic problem scarcely less severe than Italy's: Spain will lose almost half its population by 2100 if the fertility rate remains at 1.2 children per woman.</p>
 
         <p>Spain's political landscape is also fragile. The central government in Madrid exists in permanent tension with the autonomous communities, particularly Catalonia, whose independence movement has subsided but not vanished. And the political polarisation between left and right that has shaped Spain since the Civil War has intensified in recent years, without either side having the strength or the ideas to fundamentally reform the country.</p>
+        </section>
 
-        <h2>The Netherlands and Belgium: Small but Paralysed</h2>
+        <section class="section">
+<h2>The Netherlands and Belgium: Small but Paralysed</h2>
 
         <p>The Netherlands is a peculiar case: one of the richest, most innovative, and best-organised countries in Europe — and yet increasingly dysfunctional. The nitrogen crisis demonstrated how a small country can regulate itself into a corner from which there is no exit without breaking the law or denying reality. The housing market is one of the most overheated in Europe. And Geert Wilders' election victory and the right-wing government carried by his PVV, which collapsed in 2025, have plunged the country into a political identity crisis that shows even Europe's most tolerant societies are reaching their limits.</p>
 
         <p>The Netherlands also has a shadow problem: it is Europe's largest tax haven. A significant portion of international capital flows passing through Dutch shell companies comes at the expense of other EU states that lose tax revenue. The Netherlands profits from the EU and undermines it simultaneously — a contradiction it is reluctant to discuss.</p>
 
         <p>Belgium is the extreme example of institutional fragmentation: a state consisting of two nations that do not speak to each other, do not read the same newspapers, do not vote for the same parties, and sometimes go months without a government. In 2010/11, Belgium needed over 500 days to form a government — a world record. It works anyway, somehow, as if the absence of government is sometimes less harmful than its presence. But it is not a model for Europe.</p>
+        </section>
 
-        <h2>The North: The Model Ages</h2>
+        <section class="section">
+<h2>The North: The Model Ages</h2>
 
         <p>The Nordic countries — Sweden, Denmark, Norway, Finland — were considered for decades to be what Europe ought to be: prosperous, egalitarian, innovative, transparent, well-governed. And much of that is still true. But the model is ageing — literally and figuratively.</p>
 
@@ -226,8 +359,10 @@
         <p>Finland has been in recession since 2023 — a rare phenomenon for a Nordic country, caused by the loss of the Russian market after the Ukraine war, a shrinking population, and an industry that never fully recovered from the Nokia shock. Denmark is growing, but not fast enough, and carries a cluster risk in its pharmaceutical industry that could materialise at any time. And Norway, one of the richest countries in Europe per capita thanks to its oil fund, lives off a resource whose future is finite — and has failed to use its wealth to build a post-fossil economy worthy of the name.</p>
 
         <p>The Nordic model still works. But it works like a machine from the nineties: solid, reliable, and increasingly outdated. In a world that changes at Chinese speed, Scandinavian thoroughness is no longer enough.</p>
+        </section>
 
-        <h2>Poland and the Visegrád Group: The Eastern Promise</h2>
+        <section class="section">
+<h2>Poland and the Visegrád Group: The Eastern Promise</h2>
 
         <p>Eastern Europe was Europe's great hope after 1989 — and in many respects it has fulfilled that hope. Poland, the Czech Republic, Slovakia, Hungary, the Baltic states: they all transformed from planned economies to market economies in a single generation, joined the EU, modernised their infrastructure, and dramatically raised their living standards.</p>
 
@@ -238,32 +373,40 @@
         <p>Hungary under Viktor Orbán has chosen a different path: illiberal democracy, the deliberate undermining of independent institutions, the redistribution of EU funds to government-allied oligarchs, and the foreign policy blackmailing of EU partners. Orbán has demonstrated that one can be an EU member while simultaneously rejecting the core of European values — and get away with it. That is a problem not only for Hungary but for the credibility of the EU as a whole.</p>
 
         <p>The Czech Republic has quietly and efficiently industrialised — and in the process become almost entirely dependent on the German automotive industry. If the German car industry shrinks, the Czech Republic shrinks with it. Slovakia has the same problem in intensified form. And both countries face the question that confronts all of Eastern Europe: What comes after the EU structural funds? What comes after the cheap labour market? How does one become an innovator when one has so far been the supplier?</p>
+        </section>
 
-        <h2>The Balkans: The Waiting Room</h2>
+        <section class="section">
+<h2>The Balkans: The Waiting Room</h2>
 
         <p>The Western Balkans — Serbia, North Macedonia, Albania, Montenegro, Bosnia-Herzegovina, Kosovo — is Europe's waiting room. For over twenty years, these countries have been promised EU membership. For over twenty years, they have been waiting. And while they wait, they lose their populations.</p>
 
         <p>Serbia's population shrank by more than half a million between the 2011 and 2022 censuses — from 7.2 million to 6.6 million. Albania has over a third of its population abroad. Bosnia-Herzegovina is a state that is not really one — three entities, two alphabets, three peoples, one Dayton Agreement that was intended as a provisional arrangement and still applies thirty years later because no one has the courage to replace it.</p>
 
         <p>The Balkans are Europe's Achilles heel. Not because they are poor — they are — but because they make visible the void between Europe's promises and Europe's actions. The EU promises enlargement and delivers holding patterns. It promises stability and delivers frustration. And it wonders when China and Russia advance into the vacuum it has left behind.</p>
+        </section>
 
-        <h2>The Baltics: The Front Line</h2>
+        <section class="section">
+<h2>The Baltics: The Front Line</h2>
 
         <p>Estonia, Latvia, and Lithuania are Europe's front line — geographically, demographically, and existentially. They border Russia. Their populations are shrinking fast — Lithuania's is expected to decline by over 20 per cent by 2050. And they know that their existence as independent states depends on NATO and the EU.</p>
 
         <p>This makes them simultaneously the most European and the most vulnerable states on the continent. Estonia has built the most digital public administration in the world — a model that all of Europe should copy and no one does. Lithuania has positioned itself as a counterweight to Chinese influence and accepted economic disadvantages for doing so. Latvia struggles with a Russian-speaking minority and an economy hollowed out by emigration.</p>
 
         <p>The Baltic states show what Europe can be when it wants to: courageous, innovative, determined. But they also show what Europe does not offer: a guarantee that this courage will be rewarded.</p>
+        </section>
 
-        <h2>Greece and Portugal: The Survivors</h2>
+        <section class="section">
+<h2>Greece and Portugal: The Survivors</h2>
 
         <p>Greece and Portugal are the survivors of the euro crisis — the countries that paid the heaviest price for mistakes that were not only their own. Greece lost a quarter of its economic output in the crisis, an amputation comparable to no peacetime catastrophe in any developed country. Portugal was forced under the rescue umbrella and endured an austerity regime that drove an entire generation abroad.</p>
 
         <p>Both countries have recovered — formally. Growth figures are positive, deficits under control, tourism booming. But the recovery is a surface beneath which the wounds remain open. Greece's public debt still exceeds 150 per cent of GDP. Portugal's population is shrinking — and could decline by almost a third by 2050 if emigration continues. And in both countries, an entire generation has vanished: the brightest, most energetic, best-educated young people are in Berlin, in London, in Amsterdam — and they are not coming back.</p>
 
         <p>Greece and Portugal show what happens when Europe breaks its promise. The promise was: convergence. It said: the weak will grow stronger when they join the club. It said: the euro is an instrument of convergence. The reality was: the euro was an instrument of divergence. It helped the strong and punished the weak. And the punishment was so brutal that it damaged the legitimacy of the entire project — to this day.</p>
+        </section>
 
-        <h2>Austria and Switzerland: The Comfortable Spectators</h2>
+        <section class="section">
+<h2>Austria and Switzerland: The Comfortable Spectators</h2>
 
         <p>Austria and Switzerland are Europe's spectators — prosperous, educated, stable, and profoundly convinced that the problems of others are none of their concern.</p>
 
@@ -272,8 +415,10 @@
         <p>Switzerland stands outside the EU and lives better than most who are inside. It has one of the highest per capita incomes in Europe, the finest direct democracy, the most efficient administration, and an economy that works as precisely as the watches that made it famous. Switzerland proves that one can succeed outside the EU — provided one is small enough, rich enough, and clever enough to negotiate every bilateral treaty individually. It is a model that works for 9 million and does not scale to 450 million.</p>
 
         <p>But even Switzerland has a problem it is reluctant to admit: it is an island of prosperity in a sea of mediocrity. Its prosperity depends on Europe around it being stable enough for trade but weak enough not to force Switzerland to join. If Europe falls apart, Swiss comfort falls apart too.</p>
+        </section>
 
-        <h2>What Is Missing</h2>
+        <section class="section">
+<h2>What Is Missing</h2>
 
         <p>When one places all these countries side by side — Germany, France, Britain, Italy, Spain, the Netherlands, Belgium, the Nordics, Poland, Hungary, the Balkans, the Baltics, Greece, Portugal, Austria, Switzerland — one does not see thirty different problems. One sees a single problem in thirty variations.</p>
 
@@ -284,8 +429,10 @@
         <p>Every European country has its own version of this deficit of will. In Germany it is called risk avoidance. In France it is called centralism. In Britain it is called nostalgic exceptionalism. In Italy it is called political fragmentation. In Spain it is called territorial dissent. In the Netherlands it is called consensus paralysis. In Belgium it is called institutional splintering. In the North it is called model conservatism. In the East it is called dependency. In the Balkans it is called waiting. In the Baltics it is called fear. In Greece and Portugal it is called trauma. In Austria it is called Gemütlichkeit. In Switzerland it is called isolation.</p>
 
         <p>But it is always the same: the refusal to pay the price of freedom. And the price of freedom is uncertainty.</p>
+        </section>
 
-        <h2>What Europe Could Be</h2>
+        <section class="section">
+<h2>What Europe Could Be</h2>
 
         <p>One need not be an optimist to see what Europe could be if it stopped getting in its own way. It would be the largest economy in the world — not the second-largest, and certainly not the third. The EU plus Britain plus Switzerland plus Norway together have a GDP comparable to that of the United States. If the single market were actually completed — not only for goods, but for services, capital, energy, and labour — the productivity gains would be enormous.</p>
 
@@ -294,8 +441,10 @@
         <p>Europe would have the demographic mass to cushion ageing — if it treated immigration not as a threat but as a necessity. The EU candidate countries — Turkey with 85 million inhabitants and a young age structure, Ukraine, the Western Balkans — have precisely the population structure that the core union lacks. Enlargement is not an act of generosity. It is an act of self-interest. But Europe treats it as a burden.</p>
 
         <p>Europe would have the geopolitical strength to play an independent role between the US and China — if it could agree on what that role should be. 450 million people, the world's second-largest economy, nuclear weapons, a common foreign policy — on paper. In reality, Europe has no common foreign policy. It has 27 foreign policies that sometimes overlap and often contradict. And it has a High Representative of the Union for Foreign Affairs and Security Policy who has less influence than the French ambassador in Washington.</p>
+        </section>
 
-        <h2>The Coronation March, Once More</h2>
+        <section class="section">
+<h2>The Coronation March, Once More</h2>
 
         <p>Land of Hope and Glory. Mother of the Free. How shall we extol thee, who are born of thee?</p>
 
@@ -316,15 +465,48 @@
         <p>Elgar would not have written a melody for that.</p>
 
         <div class="section-separator">· · ·</div>
+        </section>
 
-    </main>
+        <div class="author-block">
+gu18.eu · Die Deutsche Blume · February 2026
+        </div>
+    </article>
+</main>
 
-    <footer>
-        gu18.eu · Die Deutsche Blume · February 2026
-    </footer>
-
-
-<p class="bd-back" style="max-width:720px;margin:2.5rem auto 2.5rem;padding:0 1.25rem;font-family:system-ui,sans-serif;font-size:0.85rem;text-align:center;opacity:0.8;"><a href="../../index-en.html" target="_top" style="color:inherit;">&larr; beyond-decay.org</a> &middot; <a href="../../alle-essays_en.html" target="_top" style="color:inherit;">All essays</a></p>
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>

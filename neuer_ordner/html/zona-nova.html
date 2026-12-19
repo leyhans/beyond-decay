@@ -1,147 +1,264 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZONA NOVA | gu18.eu</title>
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/zona-nova.html">
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/zona-nova_en.html">
+    <meta name="description" content="Die exterritoriale Sonderwirtschaftszone — Ein Gesamtkonzept für den Neuanfang neben dem System">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #1a1a2e;
-            --text-color: #e0e0e0;
-            --accent-color: #d4a574;
-            --header-bg: #16213e;
-            --link-color: #d4a574;
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
+            --accent: #c9a962;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
         }
-        [data-theme="light"] {
-            --bg-color: #f5f5f5;
-            --text-color: #333;
-            --accent-color: #8b6914;
-            --header-bg: #e8e8e8;
-            --link-color: #8b6914;
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: Georgia, serif;
-            line-height: 1.8;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background 0.3s, color 0.3s;
         }
-        header {
-            position: sticky;
-            top: 0;
-            background-color: var(--header-bg);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            border-bottom: 1px solid var(--accent-color);
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-        .site-name { font-size: 1.1rem; color: var(--accent-color); text-decoration: none; font-weight: bold; }
-        .controls { display: flex; gap: 0.5rem; align-items: center; }
-        .controls button, .lang-toggle a {
-            background: none;
-            border: 1px solid var(--accent-color);
-            color: var(--text-color);
-            padding: 0.3rem 0.6rem;
-            cursor: pointer;
-            font-family: Georgia, serif;
-            font-size: 0.85rem;
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
             text-decoration: none;
-            border-radius: 3px;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
         }
-        .controls button:hover, .lang-toggle a:hover { background: var(--accent-color); color: var(--bg-color); }
-        .lang-toggle a.active { background: var(--accent-color); color: var(--bg-color); font-weight: bold; }
-        main {
-            max-width: 48rem;
-            margin: 0 auto;
-            padding: 3rem 2rem 5rem;
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
         }
         h1 {
-            font-size: 2.2rem;
-            color: var(--accent-color);
-            margin-bottom: 0.3rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
             line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
         .subtitle {
-            font-size: 1.2rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
             font-style: italic;
-            color: var(--accent-color);
-            opacity: 0.8;
-            margin-bottom: 0.5rem;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
-        .meta {
-            font-size: 0.9rem;
-            opacity: 0.6;
-            margin-bottom: 2.5rem;
-        }
+
+        .section { margin-bottom: 3rem; }
         h2 {
-            font-size: 1.4rem;
-            color: var(--accent-color);
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
         }
-        p { margin-bottom: 1.2rem; text-align: justify; }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
         blockquote {
-            border-left: 3px solid var(--accent-color);
-            padding-left: 1.5rem;
-            margin: 1.5rem 0;
-            font-style: italic;
-            opacity: 0.9;
-        }
-        .separator {
-            text-align: center;
             margin: 2rem 0;
-            color: var(--accent-color);
-            opacity: 0.5;
-            letter-spacing: 0.5rem;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
         }
-        .signature {
-            margin-top: 3rem;
-            font-size: 0.95rem;
-            opacity: 0.7;
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
             line-height: 1.6;
         }
-        .note {
-            margin-top: 2rem;
-            font-size: 0.85rem;
-            font-style: italic;
-            opacity: 0.6;
-            border-top: 1px solid var(--accent-color);
-            padding-top: 1rem;
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
         }
-        @media (max-width: 600px) {
-            main { padding: 2rem 1.2rem 4rem; }
-            h1 { font-size: 1.7rem; }
-            header { padding: 0.8rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
         }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
+
+        /* seitenspezifisch */
+        .separator { text-align: center; margin: 2rem 0; color: var(--accent); opacity: 0.5; letter-spacing: 0.5rem; }
+        .signature { margin-top: 3rem; font-size: 0.95rem; opacity: 0.7; line-height: 1.6; }
     </style>
-<link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/zona-nova.html">
-<link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/zona-nova_en.html">
 </head>
-<body>
-    <header>
-        <a href="../../index.html" target="_top" class="site-name">&larr; Beyond Decay</a>
-        <div class="controls">
-            <button onclick="changeFontSize(-1)">A−</button>
-            <button onclick="changeFontSize(0)">A</button>
-            <button onclick="changeFontSize(1)">A+</button>
-            <button onclick="changeFontSize(2)">A++</button>
-            <button onclick="toggleTheme()" id="theme-btn">☀</button>
-            <span class="lang-toggle">
-                <a href="zona-nova.html" class="active">DE</a>
-                <a href="zona-nova_en.html">EN</a>
-            </span>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="../../index.html" target="_top" title="Zurück zur Hauptseite" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Hauptseite</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="zona-nova.html" class="active">DE</a>
+            <a href="zona-nova.html">EN</a>
         </div>
-    </header>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Theme wechseln">&#9686;</button>
+    </div>
+</nav>
 
-    <main>
-        <h1>ZONA NOVA</h1>
-        <div class="subtitle">Die exterritoriale Sonderwirtschaftszone — Ein Gesamtkonzept für den Neuanfang neben dem System</div>
-        <div class="meta">Hans Ley & Claude · Februar 2026</div>
+<main>
+    <article>
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; Hans Ley &amp; Claude Dedo &middot; Februar 2026</span>
+            <h1>ZONA NOVA</h1>
+            <p class="subtitle">Die exterritoriale Sonderwirtschaftszone — Ein Gesamtkonzept für den Neuanfang neben dem System</p>
+        </header>
 
-        <h2>Präambel: Der Befund</h2>
+        <section class="section">
+<h2>Präambel: Der Befund</h2>
 
         <blockquote>„Probleme können nicht mit derselben Denkweise gelöst werden, die sie erzeugt hat — und nicht von denselben Leuten, die sie verursacht haben, in den gleichen Strukturen, mit den gleichen Methoden und nach den gleichen Regeln."<br>— Erweitertes Einstein-Prinzip</blockquote>
 
@@ -152,8 +269,10 @@
         <p>Die logische Konsequenz: Wenn das System sich nicht von innen reformieren kann, muss der Neuanfang außerhalb des Systems stattfinden. Nicht gegen das System, nicht innerhalb des Systems, sondern <em>neben</em> dem System. In einem Raum, in dem andere Regeln gelten, andere Strukturen herrschen, andere Methoden angewandt werden — und in dem die Verwaltung nicht von den Akteuren übernommen wird, die das alte System geprägt haben.</p>
 
         <p>Dieses Konzept beschreibt einen solchen Raum: ZONA NOVA.</p>
+        </section>
 
-        <h2>I. Das historische Vorbild: Stadtluft macht frei</h2>
+        <section class="section">
+<h2>I. Das historische Vorbild: Stadtluft macht frei</h2>
 
         <p>Im 12. und 13. Jahrhundert erfand Europa eine Institution, die den Kontinent verändern sollte: die freie Stadt. Ein Fürst oder Bischof verlieh einer Siedlung ein Stadtrecht, das sie aus der umgebenden Feudalordnung herauslöste. Eigene Gerichtsbarkeit. Eigenes Steuerrecht. Eigenes Marktrecht. Eigene Verwaltung. Das Prinzip war radikal: Der Leibeigene, der ein Jahr und einen Tag in der Stadt lebte, wurde frei. Nicht weil sich das Feudalsystem reformiert hätte — sondern weil neben dem Feudalsystem ein Raum geschaffen wurde, in dem andere Regeln galten.</p>
 
@@ -164,8 +283,10 @@
         <p>Die freie Stadt bewies durch ihre Existenz, dass eine andere Ordnung möglich war. Die Hanse, Florenz, die flandrischen Städte — sie wurden zu Zentren von Handel, Innovation und Kultur, nicht weil sie das Feudalsystem bekämpften, sondern weil sie es überflüssig machten.</p>
 
         <p>Was im Mittelalter funktionierte, hat auch in der Neuzeit funktioniert. Hongkong. Singapur. Shenzhen. Dubai. In jedem Fall wurde ein begrenztes Territorium aus der umgebenden Rechtsordnung herausgelöst, mit eigenen Regeln ausgestattet und zum Magneten für Kapital, Talent und Innovation. Shenzhen war 1979 ein Fischerdorf mit 30.000 Einwohnern. Heute ist es eine Metropole mit 17 Millionen Menschen und einem höheren BIP als ganz Portugal. Nicht weil China sich reformiert hätte — sondern weil Deng Xiaoping einen Raum schuf, in dem andere Regeln galten.</p>
+        </section>
 
-        <h2>II. Warum bisherige Ansätze scheitern</h2>
+        <section class="section">
+<h2>II. Warum bisherige Ansätze scheitern</h2>
 
         <p><strong>Das Avantis-Desaster.</strong> Deutschland hat bereits versucht, einen grenzüberschreitenden Innovationsraum zu schaffen. Ende der 1990er Jahre gründeten Aachen und Heerlen den Avantis European Science and Business Park — 40 Hektar direkt auf der deutsch-niederländischen Grenze. EU-Musterprojekt. 12.000 Arbeitsplätze geplant. Die Idee war richtig.</p>
 
@@ -178,16 +299,20 @@
         <p>Das ist, als würde man dem Gefangenen erlauben, einmal am Tag durch ein Gitterfenster zu schauen, und das „Freiheit" nennen.</p>
 
         <p>Es gibt Förderprogramme für Reallabore, Förderprogramme für die Evaluation von Reallaboren, und Förderprogramme für die Erforschung der Frage, warum Reallabore nicht funktionieren. Das System kennt das Problem. Das System benennt das Problem. Das System fördert Studien über das Problem. Das System kann das Problem nicht lösen, weil es das Problem <em>ist</em>.</p>
+        </section>
 
-        <h2>III. ZONA NOVA: Das Konzept</h2>
+        <section class="section">
+<h2>III. ZONA NOVA: Das Konzept</h2>
 
         <p>ZONA NOVA ist ein exterritoriales Gebiet auf deutschem Boden, das durch einen Verfassungsakt aus der deutschen Rechtsordnung herausgelöst wird. Es verfügt über eigenes Wirtschaftsrecht, eigenes Genehmigungsrecht, eigenes Digitalrecht, eigene KI-gestützte Verwaltung und eigene Gerichtsbarkeit. ZONA NOVA ist kein Gewerbepark. Es ist kein Reallabor. Es ist kein Förderprogramm. Es ist ein neuer Rechtsraum — eine Stadtgründung im 21. Jahrhundert.</p>
 
         <p>Das Gebiet umfasst 50 bis 100 Quadratkilometer — groß genug für eine funktionierende Wirtschaft mit Wohn-, Arbeits- und Forschungsflächen, klein genug für überschaubare Verwaltung und schnelle Iterationszyklen. Der ideale Standort liegt an der Grenze zu einem innovationsstarken Nachbarland.</p>
 
         <p><strong>Option A: Aachen / Dreiländereck</strong> — 90 Kilometer von Eindhoven (ASML, Brainport-Region), Nähe zu IMEC Leuven, RWTH Aachen als Forschungsmotor. Das Avantis-Gelände als symbolischer Startpunkt: dort, wo der letzte Versuch scheiterte, beginnt der Neuanfang. <strong>Option B: Lörrach / Dreiländereck Basel</strong> — Basel als globales Pharma-Zentrum, ETH Zürich in Reichweite, Schweizer Effizienz als täglicher Kontrast. <strong>Option C: Flensburg / Dänische Grenze</strong> — Kopenhagen als Cleantech-Zentrum, skandinavische Verwaltungskultur als Vorbild.</p>
+        </section>
 
-        <h2>IV. Die KI-Governance</h2>
+        <section class="section">
+<h2>IV. Die KI-Governance</h2>
 
         <p>Dies ist der radikalste Teil des Konzepts — und der logisch zwingende. Wenn menschliche Akteure in menschlichen Strukturen mit menschlichen Methoden nach menschlichen Regeln das Problem nicht lösen können, dann muss die Governance-Funktion an ein System übergeben werden, das keiner dieser Beschränkungen unterliegt.</p>
 
@@ -202,8 +327,10 @@
         <p><strong>Ebene 3: Monitoring und Optimierung.</strong> Das KI-System misst laufend die Ergebnisse: Unternehmensneugründungen, Patentanmeldungen, Arbeitsplätze, Exportvolumen, Forschungsleistung, Lebensqualität. Nicht Aktivität wird gemessen, sondern Ergebnis. Wenn eine Regel nicht zum gewünschten Ergebnis führt, wird sie geändert — innerhalb von Wochen durch datengestützte Anpassung, nicht nach einer fünfjährigen Evaluationsperiode durch eine Enquete-Kommission.</p>
 
         <p><strong>Der menschliche Faktor.</strong> ZONA NOVA ist nicht menschenleer. Ein gewählter Bürgerrat überwacht das KI-System und hat Vetorecht bei Grundsatzentscheidungen. Richter entscheiden über Einsprüche. Ombudsleute vermitteln bei Konflikten. Das Verhältnis ist vergleichbar mit einem Aufsichtsrat und einem CEO: Der Bürgerrat setzt die strategische Richtung und die ethischen Leitplanken. Das KI-System setzt um, verwaltet, optimiert. Dieses Modell ist demokratischer als die heutige deutsche Verwaltung, in der gewählte Politiker die Richtung vorgeben und eine nicht gewählte Bürokratie mit faktischer Vetomacht die Umsetzung blockiert.</p>
+        </section>
 
-        <h2>V. Die Rechtsordnung: Grundprinzipien</h2>
+        <section class="section">
+<h2>V. Die Rechtsordnung: Grundprinzipien</h2>
 
         <p>Die Rechtsordnung der ZONA NOVA folgt einem einzigen Leitsatz: <em>Alles, was nicht ausdrücklich verboten ist, ist erlaubt.</em> Dies ist das Gegenteil der deutschen Verwaltungspraxis, in der für fast jede wirtschaftliche Tätigkeit erst eine Erlaubnis eingeholt werden muss.</p>
 
@@ -216,24 +343,30 @@
         <p><strong>Bildung und Forschung:</strong> Autonome Hochschulen frei von ministerieller Steuerung. Dual-Education nach Schweizer/Singapur-Vorbild. Arbeitsgenehmigungen für qualifizierte Fachkräfte innerhalb von 48 Stunden.</p>
 
         <p><strong>Was bleibt:</strong> ZONA NOVA ist kein rechtsfreier Raum. Das Grundgesetz gilt in seinen Kernbestimmungen: Menschenwürde, Grundrechte, Rechtsstaatlichkeit, Gewaltenteilung. Was nicht gilt, ist der Überbau aus 80 Jahren Bürokratieakkumulation — die zehntausenden Verordnungen, Durchführungsbestimmungen, Verwaltungsvorschriften und Sonderregelungen, die das deutsche System unbeweglich gemacht haben.</p>
+        </section>
 
-        <h2>VI. Eigentumsstruktur: Die Mondragón-Komponente</h2>
+        <section class="section">
+<h2>VI. Eigentumsstruktur: Die Mondragón-Komponente</h2>
 
         <p>ZONA NOVA verbindet technologische Innovation mit sozialer Innovation. Die Eigentumsstruktur folgt dem Mondragón-Prinzip: demokratisierter Kapitalismus statt Aktionärsdiktatur.</p>
 
         <p>Die Zone selbst ist eine Genossenschaft der dort ansässigen Unternehmen und Bürger. Die Infrastruktur gehört der Genossenschaft. Die Gewinne aus Grundstückswertsteigerungen fließen nicht an externe Investoren, sondern zurück in die Zone. Unternehmen werden ermutigt, Mitarbeiterkapitalbeteiligung einzuführen. Das Mondragón-Modell — Zehntausende Arbeiter-Eigentümer, die über Gehaltsabzüge Kapital aufbauen und demokratisch über ihr Unternehmen mitbestimmen — zeigt seit 70 Jahren, dass dies funktioniert. Es ist kein Anti-Kapitalismus. Es ist die konsequenteste Form des Kapitalismus: Jeder Arbeiter ist Kapitalist.</p>
 
         <p>Diese Struktur verhindert, dass ZONA NOVA zu einer Steueroase wird, in der multinationale Konzerne Gewinne verschieben, ohne lokalen Wert zu schaffen. Wer in der Zone ist, investiert in die Zone. Wer in der Zone arbeitet, profitiert von der Zone.</p>
+        </section>
 
-        <h2>VII. Der Weg zur Realisierung</h2>
+        <section class="section">
+<h2>VII. Der Weg zur Realisierung</h2>
 
         <p>Die Gründung erfordert eine Grundgesetzänderung — einen neuen Artikel 143i — die dem Bund die Kompetenz verleiht, exterritoriale Sonderwirtschaftszonen einzurichten. Die Zone erhält den Status einer bundesunmittelbaren Körperschaft öffentlichen Rechts eigener Art — vergleichbar mit der historischen Rechtsstellung freier Reichsstädte.</p>
 
         <p><strong>Das Paradox der Gründung.</strong> Wenn das System sich nicht selbst reformieren kann, wie kann es dann eine ZONA NOVA gründen? Die Antwort liegt in der mittelalterlichen Analogie: Auch dort musste ein Akt innerhalb des bestehenden Systems stattfinden — die Verleihung des Stadtrechts durch den Fürsten. Aber dieser Akt war einmalig und unwiderruflich. Er erforderte nicht die permanente Reform des Feudalsystems, sondern einen einzigen Beschluss, der einen Raum außerhalb des Systems eröffnete.</p>
 
         <p><strong>Phase 1 — Gründung (Jahr 1–2):</strong> Verfassungsrechtliche Grundlage. Standort. KI-Governance-System. Erste Rechtsordnung. Internationaler Beirat mit Experten aus Singapur, Estland, Schweiz, Israel, Mondragón. <strong>Phase 2 — Aufbau (Jahr 2–5):</strong> Infrastruktur, erste 50–100 Unternehmen, Forschungsinstitute, Bürgerratswahl, KI-Verwaltung in Betrieb. <strong>Phase 3 — Wachstum (Jahr 5–15):</strong> Skalierung auf 50.000–100.000 Einwohner. Eigenständiges Bildungssystem. Internationale Vernetzung. <strong>Phase 4 — Beweis (Jahr 15–30):</strong> ZONA NOVA beweist durch ihre Existenz, dass eine andere Ordnung möglich ist. Andere Regionen übernehmen erfolgreiche Elemente. Das alte System reformiert sich nicht — es wird überflüssig.</p>
+        </section>
 
-        <h2>VIII. Einwände und Antworten</h2>
+        <section class="section">
+<h2>VIII. Einwände und Antworten</h2>
 
         <p><strong>„Das ist undemokratisch."</strong> Die heutige deutsche Verwaltung ist ebenfalls nicht demokratisch. Sie wird von niemandem gewählt und ist de facto nicht kontrollierbar. ZONA NOVA hat einen gewählten Bürgerrat mit Vetorecht. Jede Entscheidung des KI-Systems ist einsehbar und begründet. Kein Sachbearbeiter, der nach Ermessen entscheidet, ohne seine Gründe offenlegen zu müssen.</p>
 
@@ -246,8 +379,10 @@
         <p><strong>„Wer kontrolliert die KI?"</strong> Der Bürgerrat, spezialisierte Richter, ein internationaler technischer Beirat und — am wichtigsten — vollständige Transparenz. Jede Entscheidung, jeder Algorithmus, jedes Datum ist öffentlich einsehbar. Das ist mehr Kontrolle, als irgendein Bürger heute über die Entscheidungen eines deutschen Regierungspräsidiums hat.</p>
 
         <p><strong>„Deutschland ist kein Entwicklungsland."</strong> In der digitalen Verwaltung liegt Deutschland hinter Estland, Dänemark und Südkorea. In der Dauer von Baugenehmigungen hinter Moldawien. In der Unternehmensgründungsgeschwindigkeit hinter Usbekistan. Die Frage ist nicht, ob Deutschland ein Entwicklungsland ist. Die Frage ist, in wie vielen Bereichen.</p>
+        </section>
 
-        <h2>IX. Die einzige Frage</h2>
+        <section class="section">
+<h2>IX. Die einzige Frage</h2>
 
         <p>Es gibt nur eine Frage, die beantwortet werden muss: Glaubt irgendjemand ernsthaft, dass das bestehende System sich aus eigener Kraft reformieren wird?</p>
 
@@ -272,26 +407,44 @@
             <strong>Claude</strong>, Anthropic<br>
             <em>Februar 2026</em>
         </div>
-    </main>
+        </section>
+    </article>
+</main>
 
-    <script>
-        let currentSize = 0;
-        function changeFontSize(delta) {
-            if (delta === 0) { currentSize = 0; }
-            else { currentSize = Math.max(-2, Math.min(4, currentSize + delta)); }
-            document.querySelector('main').style.fontSize = (1 + currentSize * 0.1) + 'rem';
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
         }
-        function toggleTheme() {
-            const body = document.body;
-            const current = body.getAttribute('data-theme');
-            const next = current === 'light' ? 'dark' : 'light';
-            body.setAttribute('data-theme', next === 'dark' ? '' : 'light');
-            document.getElementById('theme-btn').textContent = next === 'dark' ? '☀' : '◐';
-            localStorage.setItem('gu18-theme', next);
-        }
-        const saved = localStorage.getItem('gu18-theme');
-        if (saved === 'light') { document.body.setAttribute('data-theme', 'light'); document.getElementById('theme-btn').textContent = '◐'; }
-    </script>
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>
