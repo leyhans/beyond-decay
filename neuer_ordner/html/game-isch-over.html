@@ -1,545 +1,438 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game isch over | gu18.eu</title>
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/game-isch-over.html">
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/game-isch-over-en.html">
+    <meta name="description" content="Über das Auslaufen von Schwungmassen und die Kunst, Probleme zu vererben">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0a0a;
-            --bg-secondary: #141414;
-            --text-primary: #e0e0e0;
-            --text-secondary: #a0a0a0;
-            --accent-gold: #d4a574;
-            --accent-gold-dim: #8b7355;
-            --border-color: #2a2a2a;
-            --font-serif: 'Cormorant Garamond', Georgia, serif;
-            --font-sans: 'Source Sans Pro', -apple-system, sans-serif;
-            --font-size-base: 1.1rem;
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
+            --accent: #c9a962;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
         }
-
-        [data-theme="light"] {
-            --bg-primary: #f5f5f5;
-            --bg-secondary: #ffffff;
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
             --text-primary: #1a1a1a;
             --text-secondary: #555555;
-            --accent-gold: #996633;
-            --accent-gold-dim: #774422;
-            --border-color: #cccccc;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: var(--font-serif);
-            font-size: var(--font-size-base);
-            line-height: 1.8;
-            color: var(--text-primary);
+            font-family: 'IBM Plex Serif', Georgia, serif;
             background: var(--bg-primary);
-            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.75;
             transition: background 0.3s, color 0.3s;
         }
 
-        /* Sticky Header */
-        header {
-            position: sticky;
-            top: 0;
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
             background: var(--bg-secondary);
-            border-bottom: 1px solid var(--border-color);
-            padding: 0.8rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
             z-index: 100;
-            transition: background 0.3s;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-
-        .site-title {
-            font-family: var(--font-serif);
-            font-size: 1.1rem;
-            color: var(--accent-gold);
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
             text-decoration: none;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
         }
-
-        .header-controls {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
         }
-
-        .lang-toggle, .theme-toggle {
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
             background: transparent;
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--line);
             color: var(--text-secondary);
-            padding: 0.3rem 0.6rem;
-            border-radius: 4px;
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
             cursor: pointer;
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            transition: all 0.2s;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
         }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
 
-        .lang-toggle:hover, .theme-toggle:hover {
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
-        }
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
 
-        .font-controls {
-            display: flex;
-            gap: 0.3rem;
-        }
-
-        .font-btn {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            width: 32px;
-            height: 32px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-family: var(--font-sans);
-            font-size: 0.8rem;
-            transition: all 0.2s;
-        }
-
-        .font-btn:hover, .font-btn.active {
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
-        }
-
-        /* Back Button */
-        .back-button {
-            position: fixed;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--accent-gold);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 1.2rem;
-            transition: all 0.2s;
-            z-index: 100;
-        }
-        
-        .back-button:hover {
-            background: var(--accent-gold);
-            color: var(--bg-primary);
-        }
-        
-        @media (max-width: 1100px) {
-            .back-button {
-                top: auto;
-                bottom: 1rem;
-                left: 1rem;
-                transform: none;
-            }
-        }
-
-        /* Main Content */
-        main {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 3rem 2rem 5rem;
-        }
-
-        h1 {
-            font-family: var(--font-serif);
-            font-size: 2.8rem;
-            font-weight: 400;
-            color: var(--accent-gold);
-            margin-bottom: 0.5rem;
-            line-height: 1.2;
-        }
-
-        .subtitle {
-            font-family: var(--font-sans);
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            font-style: italic;
-        }
-
-        .meta {
-            font-family: var(--font-sans);
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        h2 {
-            font-family: var(--font-serif);
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: var(--accent-gold);
-            margin: 3rem 0 1.5rem;
-        }
-
-        h3 {
-            font-family: var(--font-serif);
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin: 2rem 0 1rem;
-        }
-
-        p {
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
             margin-bottom: 1.5rem;
-            text-align: justify;
-            hyphens: auto;
         }
+        h1 {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        .subtitle {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .section { margin-bottom: 3rem; }
+        h2 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
 
         blockquote {
-            border-left: 3px solid var(--accent-gold);
             margin: 2rem 0;
-            padding: 1rem 2rem;
-            background: var(--bg-secondary);
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
             font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
         }
 
-        blockquote .source {
-            display: block;
-            margin-top: 1rem;
-            font-style: normal;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-
-        .highlight {
-            color: var(--accent-gold);
-            font-weight: 600;
-        }
-
-        .satire {
-            font-style: italic;
-            color: var(--text-secondary);
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
             margin: 2rem 0;
-            padding: 1rem;
-            border: 1px dashed var(--border-color);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
         }
-
-        ul {
-            margin: 1.5rem 0 1.5rem 2rem;
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
         }
-
-        li {
-            margin-bottom: 0.8rem;
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
         }
-
-        .section-divider {
-            text-align: center;
-            margin: 3rem 0;
-            color: var(--accent-gold-dim);
-            font-size: 1.5rem;
-            letter-spacing: 0.5rem;
-        }
-
-        /* Footer */
-        footer {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-            border-top: 1px solid var(--border-color);
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            text-align: center;
-        }
-
-        footer a {
-            color: var(--accent-gold);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive */
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
         @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 10px;
-                padding: 10px 15px;
-            }
-            
-            h1 {
-                font-size: 2rem;
-            }
-
-            main {
-                padding: 2rem 1rem 4rem;
-            }
-
-            .font-controls {
-                display: none;
-            }
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
         }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
+
+        /* seitenspezifisch */
+        blockquote .source { display: block; margin-top: 1rem; font-style: normal; font-size: 0.9rem; color: var(--text-secondary); }
+        .highlight { color: var(--accent-gold); font-weight: 600; }
+        .satire { font-style: italic; color: var(--text-secondary); margin: 2rem 0; padding: 1rem; border: 1px dashed var(--line); }
     </style>
-<link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/game-isch-over.html">
-<link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/game-isch-over-en.html">
 </head>
-<body>
-    <header>
-        <a href="../../index.html" target="_top" class="site-title">&larr; Beyond Decay</a>
-        <div class="header-controls">
-            <a href="game-isch-over-en.html" class="lang-toggle">EN</a>
-            <div class="font-controls">
-                <button class="font-btn" onclick="setFontSize(0.95)">A−</button>
-                <button class="font-btn active" onclick="setFontSize(1.1)">A</button>
-                <button class="font-btn" onclick="setFontSize(1.25)">A+</button>
-                <button class="font-btn" onclick="setFontSize(1.4)">A++</button>
-            </div>
-            <button class="theme-toggle" onclick="toggleTheme()">◐</button>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="../../index.html" target="_top" title="Zurück zur Hauptseite" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Hauptseite</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="game-isch-over.html" class="active">DE</a>
+            <a href="game-isch-over-en.html">EN</a>
         </div>
-    </header>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Theme wechseln">&#9686;</button>
+    </div>
+</nav>
 
-    <!-- Back Button -->
-    <a href="../../index.html" target="_top" class="back-button" title="Zurück">←</a>
-
-    <main>
-        <article>
+<main>
+    <article>
+        <header id="top" class="hero">
+            <span class="essay-label">Essay VIII &middot; Januar 2026</span>
             <h1>Game isch over</h1>
             <p class="subtitle">Über das Auslaufen von Schwungmassen und die Kunst, Probleme zu vererben</p>
-            <p class="meta">Essay VIII · Januar 2026</p>
+        </header>
 
-            <blockquote>
+        <section class="section">
+<blockquote>
                 „Isch over."
                 <span class="source">— Wolfgang Schäuble zu Griechenland, Februar 2015</span>
-            </blockquote>
+</blockquote>
+<p>Es war der Satz eines Siegers. Der badische Finanzminister, Zuchtmeister Europas, erklärte den Griechen in breitem Alemannisch, dass ihr Spiel aus sei. Deutschland als moralische Instanz, die den „faulen Südländern" Haushaltsdisziplin und schwarze Null predigte. Die teutonische Überheblichkeit in Reinform.</p>
+<p>Zehn Jahre später fällt der Satz auf den Absender zurück. <span class="highlight">Game isch over</span> — für Deutschland selbst.</p>
+<div class="section-divider">✦ ✦ ✦</div>
+        </section>
 
-            <p>Es war der Satz eines Siegers. Der badische Finanzminister, Zuchtmeister Europas, erklärte den Griechen in breitem Alemannisch, dass ihr Spiel aus sei. Deutschland als moralische Instanz, die den „faulen Südländern" Haushaltsdisziplin und schwarze Null predigte. Die teutonische Überheblichkeit in Reinform.</p>
+        <section class="section">
+<h2>Die Schwungmasse</h2>
+<p>Ein Ingenieur würde es so erklären: Deutschland war eine schwere Schwungmasse, über Jahrzehnte in Rotation versetzt. Infrastruktur, Industrie, Bildung, soziale Kohäsion — alles aufgebaut zwischen 1950 und 1980, angetrieben von einer Generation, die noch wusste, was Wiederaufbau bedeutet.</p>
+<p>Das Tückische an Schwungmassen: Sie täuschen Stabilität vor. Die Drehzahl bleibt lange konstant, auch wenn kein Antrieb mehr da ist. Von außen sieht alles normal aus — es dreht sich ja noch. Aber wer genau hinschaut, sieht: Es wird nichts mehr zugeführt. Die Energie wird nur noch verbraucht.</p>
+<p>Das deutsche Geschäftsmodell der letzten drei Jahrzehnte bestand im Wesentlichen aus drei Säulen:</p>
+<ul>
+<li>Billige russische Energie</li>
+<li>Der chinesische Absatzmarkt für Autos und Maschinen</li>
+<li>Der amerikanische Sicherheitsschirm</li>
+</ul>
+<p>Alle drei Säulen sind weg oder wackeln. Nordstream ist gesprengt. China baut die Maschinen jetzt selbst. Und Amerika fragt: „Was zahlt ihr eigentlich für eure Sicherheit?"</p>
+<p>Die Schwungmasse ist ausgelaufen. Und alle tun überrascht.</p>
+<div class="section-divider">✦ ✦ ✦</div>
+        </section>
 
-            <p>Zehn Jahre später fällt der Satz auf den Absender zurück. <span class="highlight">Game isch over</span> — für Deutschland selbst.</p>
-
-            <div class="section-divider">✦ ✦ ✦</div>
-
-            <h2>Die Schwungmasse</h2>
-
-            <p>Ein Ingenieur würde es so erklären: Deutschland war eine schwere Schwungmasse, über Jahrzehnte in Rotation versetzt. Infrastruktur, Industrie, Bildung, soziale Kohäsion — alles aufgebaut zwischen 1950 und 1980, angetrieben von einer Generation, die noch wusste, was Wiederaufbau bedeutet.</p>
-
-            <p>Das Tückische an Schwungmassen: Sie täuschen Stabilität vor. Die Drehzahl bleibt lange konstant, auch wenn kein Antrieb mehr da ist. Von außen sieht alles normal aus — es dreht sich ja noch. Aber wer genau hinschaut, sieht: Es wird nichts mehr zugeführt. Die Energie wird nur noch verbraucht.</p>
-
-            <p>Das deutsche Geschäftsmodell der letzten drei Jahrzehnte bestand im Wesentlichen aus drei Säulen:</p>
-
-            <ul>
-                <li>Billige russische Energie</li>
-                <li>Der chinesische Absatzmarkt für Autos und Maschinen</li>
-                <li>Der amerikanische Sicherheitsschirm</li>
-            </ul>
-
-            <p>Alle drei Säulen sind weg oder wackeln. Nordstream ist gesprengt. China baut die Maschinen jetzt selbst. Und Amerika fragt: „Was zahlt ihr eigentlich für eure Sicherheit?"</p>
-
-            <p>Die Schwungmasse ist ausgelaufen. Und alle tun überrascht.</p>
-
-            <div class="section-divider">✦ ✦ ✦</div>
-
-            <h2>Die Bazooka des Ankündigens</h2>
-
-            <p>Im März 2020 trat Finanzminister Olaf Scholz vor die Kameras und verkündete, man werde jetzt „die Bazooka rausholen". 822 Milliarden Euro Garantierahmen! Unbegrenzte Kreditprogramme! Deutschland zeigt, wie Krisenmanagement geht!</p>
-
-            <div class="satire">
-                Nachricht aus dem Kanzleramt, 2020:<br>
+        <section class="section">
+<h2>Die Bazooka des Ankündigens</h2>
+<p>Im März 2020 trat Finanzminister Olaf Scholz vor die Kameras und verkündete, man werde jetzt „die Bazooka rausholen". 822 Milliarden Euro Garantierahmen! Unbegrenzte Kreditprogramme! Deutschland zeigt, wie Krisenmanagement geht!</p>
+<div class="satire">
+                Nachricht aus dem Kanzleramt, 2020:<br/>
                 „Die Bazooka ist geladen. Wir schießen, sobald die Formulare ausgefüllt sind. Mit dreifacher Ausfertigung. Und Beglaubigung. Markus Söder bitte um Geduld bitten."
             </div>
-
-            <p>Im September 2022 kam der „Doppelwumms". 200 Milliarden Euro gegen die Energiekrise! Ein Abwehrschirm! Niemand wird allein gelassen!</p>
-
-            <p>Die Bilanz: Von den 200 Milliarden wurde nur ein Teil abgerufen — für die Preisbremsen und für die Rettung des Gaskonzerns Uniper, der sich mit russischem Gas verzockt hatte und 13,5 Milliarden Staatskapital schluckte.</p>
-
-            <p>Im Februar 2022 verkündete derselbe Kanzler die „Zeitenwende". 100 Milliarden Sondervermögen für die Bundeswehr! Deutschland wird verteidigungsfähig! Ein historischer Aufbruch!</p>
-
-            <p>Die Bilanz nach drei Jahren: Lieferverzögerungen bei fast allen Großprojekten. Mehrkosten bei einem Großteil der Projekte — der Bundesrechnungshof kritisiert intern etwa ein Drittel aller Vorhaben aus dem Sondervermögen. Und der Begriff „Sondervermögen" wurde zum Unwort des Jahres 2025 erklärt — weil „Sonderschulden" ehrlicher gewesen wäre.</p>
-
-            <p>Fast die Hälfte des Geldes ging an einen einzigen Konzern: Rheinmetall. Die Aktionäre applaudierten. Ob die Bundeswehr verteidigungsfähiger geworden ist, weiß niemand so genau.</p>
-
-            <div class="satire">
-                Meldung aus dem Verteidigungsministerium, 2025:<br>
+<p>Im September 2022 kam der „Doppelwumms". 200 Milliarden Euro gegen die Energiekrise! Ein Abwehrschirm! Niemand wird allein gelassen!</p>
+<p>Die Bilanz: Von den 200 Milliarden wurde nur ein Teil abgerufen — für die Preisbremsen und für die Rettung des Gaskonzerns Uniper, der sich mit russischem Gas verzockt hatte und 13,5 Milliarden Staatskapital schluckte.</p>
+<p>Im Februar 2022 verkündete derselbe Kanzler die „Zeitenwende". 100 Milliarden Sondervermögen für die Bundeswehr! Deutschland wird verteidigungsfähig! Ein historischer Aufbruch!</p>
+<p>Die Bilanz nach drei Jahren: Lieferverzögerungen bei fast allen Großprojekten. Mehrkosten bei einem Großteil der Projekte — der Bundesrechnungshof kritisiert intern etwa ein Drittel aller Vorhaben aus dem Sondervermögen. Und der Begriff „Sondervermögen" wurde zum Unwort des Jahres 2025 erklärt — weil „Sonderschulden" ehrlicher gewesen wäre.</p>
+<p>Fast die Hälfte des Geldes ging an einen einzigen Konzern: Rheinmetall. Die Aktionäre applaudierten. Ob die Bundeswehr verteidigungsfähiger geworden ist, weiß niemand so genau.</p>
+<div class="satire">
+                Meldung aus dem Verteidigungsministerium, 2025:<br/>
                 „Der Liefertermin für die neuen Kampfpanzer wurde angepasst. Statt 2025 nun 2027. Die Verzögerung liegt im Rahmen des Erwartbaren. Das Erwartbare wurde entsprechend angepasst."
             </div>
+<div class="section-divider">✦ ✦ ✦</div>
+        </section>
 
-            <div class="section-divider">✦ ✦ ✦</div>
+        <section class="section">
+<h2>Die Kunst des Verschiebens</h2>
+<p>Das Muster ist immer dasselbe: Große Ankündigung, martialische Sprache, gewaltige Summen — und dann passiert wenig bis nichts. Aber das eigentliche Problem liegt tiefer.</p>
+<p><span class="highlight">Verschobene Probleme verschwinden nicht. Sie wachsen.</span></p>
+<p>Die Logik ist bestechend einfach: Wer heute regiert, will heute wiedergewählt werden. Also: gute Nachrichten jetzt, Kosten später. Die Rechnung geht an die nächste Generation. Nach mir die Sintflut.</p>
+<ul>
+<li><strong>Klimawandel:</strong> Seit 50 Jahren bekannt, seit 30 Jahren dringend, seit 10 Jahren akut. Jede Generation schiebt an die nächste. Die Kosten vervielfachen sich.</li>
+<li><strong>Rente:</strong> Die Demografie war in den 70ern absehbar. Nichts passiert. Jetzt Generationenkonflikt vorprogrammiert.</li>
+<li><strong>Infrastruktur:</strong> Brücken, Schienen, Netze — Jahrzehnte nicht investiert. Jetzt kostet die Sanierung das Zehnfache des Erhalts.</li>
+<li><strong>Integration:</strong> „Wir schaffen das" — ohne Plan, ohne Ressourcen, ohne ehrliche Debatte. Man wollte keine hässlichen Bilder an den Grenzen. Die Bilder der Zukunft werden schlimmer sein.</li>
+<li><strong>Digitalisierung:</strong> „Neuland" (Merkel, 2013). Seitdem: Faxgeräte in Gesundheitsämtern, Funklöcher auf Autobahnen, digitale Behördengänge als Fiktion.</li>
+</ul>
+<p>Das Perfide: Wer früh warnt, wird als Schwarzseher, Populist oder Menschenfeind abgestempelt. Wer die Wahrheit sagt, verliert Wahlen. Also lügen alle — und alle wissen es.</p>
+<div class="section-divider">✦ ✦ ✦</div>
+        </section>
 
-            <h2>Die Kunst des Verschiebens</h2>
+        <section class="section">
+<h2>Die ewige Wiederkehr des Gleichen</h2>
+<p>Dieses Muster ist nicht neu. Es ist so alt wie die Zivilisation selbst.</p>
+<p>Zivilisationen entstehen durch Problemlösung. Sie wachsen, werden komplex, entwickeln Institutionen. Aber irgendwann kippt es: Die Institutionen, die Probleme lösen sollten, werden selbst zum Problem. Sie werden starr, selbstreferentiell, unfähig zur Anpassung.</p>
+<p>Und dann beginnt das Verschieben.</p>
+<p><strong>Rom:</strong> Grenzen überdehnt, Militär zu teuer, also Söldner. Steuern zu hoch, also Inflation. Infrastruktur verfällt, weil Erhalt nicht prestigeträchtig ist. Jeder Kaiser schiebt an den nächsten. Bis die Goten kommen.</p>
+<p><strong>Die Maya:</strong> Böden ausgelaugt, Wälder gerodet, aber die Tempel wurden immer größer. Die Eliten feierten, während die Basis erodierte. Dann kam die Dürre.</p>
+<p><strong>Die Osterinsel:</strong> Den letzten Baum fällen für die nächste Statue. Prestige jetzt, Konsequenzen später. Am Ende: keine Bäume, keine Boote, kein Entkommen.</p>
+<p>Der blinde Fleck ist immer derselbe: Komplexe Gesellschaften können nicht schrumpfen. Sie können nur wachsen oder zusammenbrechen. Kontrollierter Rückbau ist politisch undenkbar. Also wird weitergemacht — bis es nicht mehr geht.</p>
+<p>Und dann geht es sehr schnell.</p>
+<div class="section-divider">✦ ✦ ✦</div>
+        </section>
 
-            <p>Das Muster ist immer dasselbe: Große Ankündigung, martialische Sprache, gewaltige Summen — und dann passiert wenig bis nichts. Aber das eigentliche Problem liegt tiefer.</p>
-
-            <p><span class="highlight">Verschobene Probleme verschwinden nicht. Sie wachsen.</span></p>
-
-            <p>Die Logik ist bestechend einfach: Wer heute regiert, will heute wiedergewählt werden. Also: gute Nachrichten jetzt, Kosten später. Die Rechnung geht an die nächste Generation. Nach mir die Sintflut.</p>
-
-            <ul>
-                <li><strong>Klimawandel:</strong> Seit 50 Jahren bekannt, seit 30 Jahren dringend, seit 10 Jahren akut. Jede Generation schiebt an die nächste. Die Kosten vervielfachen sich.</li>
-                <li><strong>Rente:</strong> Die Demografie war in den 70ern absehbar. Nichts passiert. Jetzt Generationenkonflikt vorprogrammiert.</li>
-                <li><strong>Infrastruktur:</strong> Brücken, Schienen, Netze — Jahrzehnte nicht investiert. Jetzt kostet die Sanierung das Zehnfache des Erhalts.</li>
-                <li><strong>Integration:</strong> „Wir schaffen das" — ohne Plan, ohne Ressourcen, ohne ehrliche Debatte. Man wollte keine hässlichen Bilder an den Grenzen. Die Bilder der Zukunft werden schlimmer sein.</li>
-                <li><strong>Digitalisierung:</strong> „Neuland" (Merkel, 2013). Seitdem: Faxgeräte in Gesundheitsämtern, Funklöcher auf Autobahnen, digitale Behördengänge als Fiktion.</li>
-            </ul>
-
-            <p>Das Perfide: Wer früh warnt, wird als Schwarzseher, Populist oder Menschenfeind abgestempelt. Wer die Wahrheit sagt, verliert Wahlen. Also lügen alle — und alle wissen es.</p>
-
-            <div class="section-divider">✦ ✦ ✦</div>
-
-            <h2>Die ewige Wiederkehr des Gleichen</h2>
-
-            <p>Dieses Muster ist nicht neu. Es ist so alt wie die Zivilisation selbst.</p>
-
-            <p>Zivilisationen entstehen durch Problemlösung. Sie wachsen, werden komplex, entwickeln Institutionen. Aber irgendwann kippt es: Die Institutionen, die Probleme lösen sollten, werden selbst zum Problem. Sie werden starr, selbstreferentiell, unfähig zur Anpassung.</p>
-
-            <p>Und dann beginnt das Verschieben.</p>
-
-            <p><strong>Rom:</strong> Grenzen überdehnt, Militär zu teuer, also Söldner. Steuern zu hoch, also Inflation. Infrastruktur verfällt, weil Erhalt nicht prestigeträchtig ist. Jeder Kaiser schiebt an den nächsten. Bis die Goten kommen.</p>
-
-            <p><strong>Die Maya:</strong> Böden ausgelaugt, Wälder gerodet, aber die Tempel wurden immer größer. Die Eliten feierten, während die Basis erodierte. Dann kam die Dürre.</p>
-
-            <p><strong>Die Osterinsel:</strong> Den letzten Baum fällen für die nächste Statue. Prestige jetzt, Konsequenzen später. Am Ende: keine Bäume, keine Boote, kein Entkommen.</p>
-
-            <p>Der blinde Fleck ist immer derselbe: Komplexe Gesellschaften können nicht schrumpfen. Sie können nur wachsen oder zusammenbrechen. Kontrollierter Rückbau ist politisch undenkbar. Also wird weitergemacht — bis es nicht mehr geht.</p>
-
-            <p>Und dann geht es sehr schnell.</p>
-
-            <div class="section-divider">✦ ✦ ✦</div>
-
-            <h2>Die Elite feiert</h2>
-
-            <p>Während die Schwungmasse ausläuft, geht die Party weiter. Die Eliten haben keinen Anreiz zur Veränderung. Sie profitieren vom Status quo.</p>
-
-            <p>Die Konzerne bekommen die Milliarden — Rheinmetall, Uniper, Lufthansa. Die Aktionäre applaudieren. Die Manager kassieren Boni für „erfolgreiches Krisenmanagement".</p>
-
-            <p>Die Politiker verkünden Zeitenwenden und Doppelwummse, werden wiedergewählt (oder nicht), und gehen dann in gut bezahlte Aufsichtsratsposten.</p>
-
-            <p>Und wer zahlt? Immer dieselben. Die, die keine Lobby haben. Die Facharbeiter, deren Jobs verschwinden. Die jungen Menschen, die keine Wohnung finden. Die Rentner, deren Kaufkraft schwindet. Die Kommunen, die pleite sind.</p>
-
-            <div class="satire">
-                Nachricht aus Davos, Januar 2026:<br>
+        <section class="section">
+<h2>Die Elite feiert</h2>
+<p>Während die Schwungmasse ausläuft, geht die Party weiter. Die Eliten haben keinen Anreiz zur Veränderung. Sie profitieren vom Status quo.</p>
+<p>Die Konzerne bekommen die Milliarden — Rheinmetall, Uniper, Lufthansa. Die Aktionäre applaudieren. Die Manager kassieren Boni für „erfolgreiches Krisenmanagement".</p>
+<p>Die Politiker verkünden Zeitenwenden und Doppelwummse, werden wiedergewählt (oder nicht), und gehen dann in gut bezahlte Aufsichtsratsposten.</p>
+<p>Und wer zahlt? Immer dieselben. Die, die keine Lobby haben. Die Facharbeiter, deren Jobs verschwinden. Die jungen Menschen, die keine Wohnung finden. Die Rentner, deren Kaufkraft schwindet. Die Kommunen, die pleite sind.</p>
+<div class="satire">
+                Nachricht aus Davos, Januar 2026:<br/>
                 „Wir sind zutiefst besorgt über die wachsende Ungleichheit. Wir werden ein Panel dazu einberufen. Zwischen dem Champagner-Empfang und dem Networking-Dinner. Die Ergebnisse fließen in eine Studie ein, die wir nächstes Jahr in Davos vorstellen."
             </div>
+<div class="section-divider">✦ ✦ ✦</div>
+        </section>
 
-            <div class="section-divider">✦ ✦ ✦</div>
+        <section class="section">
+<h2>Das Trudeln</h2>
+<p>Jetzt trudelt die Maschine aus. Die Drehzahl sinkt, erst unmerklich, dann spürbar. Wer hinschaut, sieht es:</p>
+<ul>
+<li>Die Industrie, die Griechenland nie hatte, wandert ab</li>
+<li>Die Infrastruktur, auf die wir so stolz waren, zerfällt</li>
+<li>Die schwarze Null, das heilige Dogma, wurde mit 500 Milliarden Sonderschulden beerdigt</li>
+<li>Die Digitalisierung, über die wir andere belehrten, existiert nicht</li>
+<li>Der Export-Weltmeister verliert Marktanteile an China</li>
+<li>„Made in Germany" ist eine Erinnerung, kein Versprechen</li>
+</ul>
+<p>Deutschland 2026 ist wie ein ehemaliger Fußball-Weltmeister, der immer noch von 1990 erzählt, während er in der Kreisliga spielt und sich wundert, warum keiner mehr zuschaut.</p>
+<div class="section-divider">✦ ✦ ✦</div>
+        </section>
 
-            <h2>Das Trudeln</h2>
+        <section class="section">
+<h2>Wenn nichts passiert</h2>
+<p>Wenn die Schwungmasse zum Stillstand kommt, dann — wie es ein Bayer formulieren würde — „Gnade uns Gott".</p>
+<p>Man hat sich sehenden Auges alle Voraussetzungen für einen Verteilungskampf geschaffen. Die soziale Kohäsion, über Jahrzehnte aufgebaut, wurde verfrühstückt. Das Vertrauen in Institutionen ist erodiert. Die Mitte schrumpft. Die Ränder wachsen.</p>
+<p>Die Parteien bieten keine Lösungen, nur Variationen des Gleichen:</p>
+<ul>
+<li>Die Union redet von Wirtschaftswende und meint Steuersenkungen für Unternehmen, die es in zehn Jahren nicht mehr gibt</li>
+<li>Die Grünen glauben, mit Lastenfahrrädern und Wärmepumpen wird alles gut</li>
+<li>Die FDP ist im Bonsai-Liberalismus gefangen</li>
+<li>Die SPD sucht noch die Arbeiterklasse</li>
+<li>Die AfD bietet als Lösung die Vergangenheit an, die nie existiert hat</li>
+</ul>
+<p>Niemand sagt die Wahrheit: Wir sind nicht mehr die Nummer 1. Wir sind nicht mal mehr Nummer 3. Wir sind eine alternde Gesellschaft mit maroder Infrastruktur, die von vergangenen Erfolgen zehrt und denkt, das geht ewig so weiter.</p>
+<div class="section-divider">✦ ✦ ✦</div>
+        </section>
 
-            <p>Jetzt trudelt die Maschine aus. Die Drehzahl sinkt, erst unmerklich, dann spürbar. Wer hinschaut, sieht es:</p>
-
-            <ul>
-                <li>Die Industrie, die Griechenland nie hatte, wandert ab</li>
-                <li>Die Infrastruktur, auf die wir so stolz waren, zerfällt</li>
-                <li>Die schwarze Null, das heilige Dogma, wurde mit 500 Milliarden Sonderschulden beerdigt</li>
-                <li>Die Digitalisierung, über die wir andere belehrten, existiert nicht</li>
-                <li>Der Export-Weltmeister verliert Marktanteile an China</li>
-                <li>„Made in Germany" ist eine Erinnerung, kein Versprechen</li>
-            </ul>
-
-            <p>Deutschland 2026 ist wie ein ehemaliger Fußball-Weltmeister, der immer noch von 1990 erzählt, während er in der Kreisliga spielt und sich wundert, warum keiner mehr zuschaut.</p>
-
-            <div class="section-divider">✦ ✦ ✦</div>
-
-            <h2>Wenn nichts passiert</h2>
-
-            <p>Wenn die Schwungmasse zum Stillstand kommt, dann — wie es ein Bayer formulieren würde — „Gnade uns Gott".</p>
-
-            <p>Man hat sich sehenden Auges alle Voraussetzungen für einen Verteilungskampf geschaffen. Die soziale Kohäsion, über Jahrzehnte aufgebaut, wurde verfrühstückt. Das Vertrauen in Institutionen ist erodiert. Die Mitte schrumpft. Die Ränder wachsen.</p>
-
-            <p>Die Parteien bieten keine Lösungen, nur Variationen des Gleichen:</p>
-
-            <ul>
-                <li>Die Union redet von Wirtschaftswende und meint Steuersenkungen für Unternehmen, die es in zehn Jahren nicht mehr gibt</li>
-                <li>Die Grünen glauben, mit Lastenfahrrädern und Wärmepumpen wird alles gut</li>
-                <li>Die FDP ist im Bonsai-Liberalismus gefangen</li>
-                <li>Die SPD sucht noch die Arbeiterklasse</li>
-                <li>Die AfD bietet als Lösung die Vergangenheit an, die nie existiert hat</li>
-            </ul>
-
-            <p>Niemand sagt die Wahrheit: Wir sind nicht mehr die Nummer 1. Wir sind nicht mal mehr Nummer 3. Wir sind eine alternde Gesellschaft mit maroder Infrastruktur, die von vergangenen Erfolgen zehrt und denkt, das geht ewig so weiter.</p>
-
-            <div class="section-divider">✦ ✦ ✦</div>
-
-            <h2>Game over?</h2>
-
-            <p>„Game over" ist nicht das Ende. Es ist der Moment der Klarheit. Das Ende einer Illusion.</p>
-
-            <p>Die Frage ist nicht, ob Schäubles Satz auf Deutschland zutrifft. Er trifft zu. Die Frage ist, was daraus folgt.</p>
-
-            <p>Wenn man aufhört, ein totes Pferd zu reiten, kann man sich ein neues suchen. Aber dafür müsste man erst zugeben, dass das Pferd tot ist.</p>
-
-            <p>Europa könnte noch was werden. Aber nicht mit dieser EU, nicht mit diesen Strukturen, nicht mit Politikern, die den nächsten Wahlkampf im Kopf haben statt die nächste Generation.</p>
-
-            <p>Das Spiel ist aus. Die alte Partie. Die Frage ist: Neues Spiel — oder Zuschauer?</p>
-
-            <blockquote>
+        <section class="section">
+<h2>Game over?</h2>
+<p>„Game over" ist nicht das Ende. Es ist der Moment der Klarheit. Das Ende einer Illusion.</p>
+<p>Die Frage ist nicht, ob Schäubles Satz auf Deutschland zutrifft. Er trifft zu. Die Frage ist, was daraus folgt.</p>
+<p>Wenn man aufhört, ein totes Pferd zu reiten, kann man sich ein neues suchen. Aber dafür müsste man erst zugeben, dass das Pferd tot ist.</p>
+<p>Europa könnte noch was werden. Aber nicht mit dieser EU, nicht mit diesen Strukturen, nicht mit Politikern, die den nächsten Wahlkampf im Kopf haben statt die nächste Generation.</p>
+<p>Das Spiel ist aus. Die alte Partie. Die Frage ist: Neues Spiel — oder Zuschauer?</p>
+<blockquote>
                 „Die Summe aller Übel ist konstant."
                 <span class="source">— Dr. Lückert</span>
-            </blockquote>
+</blockquote>
+<p>Probleme verschwinden nicht. Sie werden transformiert. Die Frage ist nur, ob wir sie transformieren — oder ob sie uns transformieren.</p>
+<p>Die Antwort gibt nicht die Vergangenheit. Die Antwort geben wir. Oder wir geben sie nicht.</p>
+<p>Game isch over.</p>
+<p>Was kommt jetzt?</p>
+        </section>
 
-            <p>Probleme verschwinden nicht. Sie werden transformiert. Die Frage ist nur, ob wir sie transformieren — oder ob sie uns transformieren.</p>
+        <div class="author-block">
+<p>gu18.eu · Essay VIII · Januar 2026</p>
+<p><a href="/gu18-wegweiser.html">← Zur Übersicht</a></p>
+        </div>
+    </article>
+</main>
 
-            <p>Die Antwort gibt nicht die Vergangenheit. Die Antwort geben wir. Oder wir geben sie nicht.</p>
-
-            <p>Game isch over.</p>
-
-            <p>Was kommt jetzt?</p>
-
-        </article>
-    </main>
-
-    <footer>
-        <p>gu18.eu · Essay VIII · Januar 2026</p>
-        <p><a href="/gu18-wegweiser.html">← Zur Übersicht</a></p>
-    </footer>
-
-    <script>
-        // Font size control
-        function setFontSize(size) {
-            document.documentElement.style.setProperty('--font-size-base', size + 'rem');
-            document.querySelectorAll('.font-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            localStorage.setItem('gu18-font-size', size);
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
         }
-
-        // Theme toggle
-        function toggleTheme() {
-            const current = document.documentElement.getAttribute('data-theme');
-            const next = current === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('gu18-theme', next);
-        }
-
-        // Load saved preferences
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('gu18-theme');
-            if (savedTheme) {
-                document.documentElement.setAttribute('data-theme', savedTheme);
-            }
-            
-            const savedSize = localStorage.getItem('gu18-font-size');
-            if (savedSize) {
-                document.documentElement.style.setProperty('--font-size-base', savedSize + 'rem');
-                document.querySelectorAll('.font-btn').forEach(btn => {
-                    btn.classList.remove('active');
-                    if (btn.onclick.toString().includes(savedSize)) {
-                        btn.classList.add('active');
-                    }
-                });
-            }
-        });
-    </script>
-
-<p class="bd-back" style="max-width:720px;margin:2.5rem auto 2.5rem;padding:0 1.25rem;font-family:system-ui,sans-serif;font-size:0.85rem;text-align:center;opacity:0.8;"><a href="../../index.html" target="_top" style="color:inherit;">&larr; beyond-decay.org</a> &middot; <a href="../../alle-essays.html" target="_top" style="color:inherit;">Alle Essays</a></p>
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>

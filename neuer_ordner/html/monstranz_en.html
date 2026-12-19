@@ -1,332 +1,372 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Democracy as Sacred Monstrance | unbehaust.de</title>
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/monstranz.html">
+    <meta name="description" content="On actually existing democracy">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --bg-card: #111111;
-            --text: #e8e6e3;
-            --text-dim: #888888;
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
             --accent: #c9a962;
-            --accent-dim: rgba(201, 169, 98, 0.15);
-            --border: #2a2a2a;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
         }
-        
-        [data-theme="light"] {
-            --bg: #f5f5f5;
-            --bg-card: #ffffff;
-            --text: #1a1a1a;
-            --text-dim: #555555;
-            --accent: #8a7340;
-            --accent-dim: rgba(138, 115, 64, 0.1);
-            --border: #dddddd;
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
-        
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'IBM Plex Serif', serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.9;
-            font-size: 18px;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
             transition: background 0.3s, color 0.3s;
         }
-        
-        body.size-small { font-size: 15px; }
-        body.size-normal { font-size: 18px; }
-        body.size-large { font-size: 21px; }
-        body.size-xlarge { font-size: 24px; }
-        
-        .controls-bar {
-            position: fixed;
-            top: 0;
-            right: 0;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-top: none;
-            border-right: none;
-            padding: 8px 15px;
-            display: flex;
-            gap: 8px;
-            z-index: 1000;
-            border-bottom-left-radius: 8px;
-        }
-        
-        .controls-bar button {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 5px 10px;
-            cursor: pointer;
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
             font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px;
-            border-radius: 3px;
-            transition: all 0.2s;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-        
-        .controls-bar button:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-        
-        .controls-bar button.active {
-            background: var(--accent);
-            color: var(--bg);
-            border-color: var(--accent);
-        }
-        
-        .back-button {
-            position: fixed;
-            top: 0;
-            left: 0;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-top: none;
-            border-left: none;
-            padding: 8px 15px;
-            z-index: 1000;
-            border-bottom-right-radius: 8px;
-        }
-        
-        .back-button a {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 12px;
-            color: var(--text-dim);
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
             text-decoration: none;
-            transition: color 0.2s;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
         }
-        
-        .back-button a:hover { color: var(--accent); }
-        
-        article {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 4rem 2rem 6rem;
-        }
-        
-        .meta {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 1rem;
-        }
-        
-        h1 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 500;
-            line-height: 1.25;
-            margin-bottom: 0.75rem;
-        }
-        
-        .untertitel {
-            font-size: 1.1rem;
-            color: var(--text-dim);
-            font-style: italic;
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        h2 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 500;
-            margin: 2.5rem 0 1.25rem;
+        .lang-toggle a:hover, .lang-toggle a.active {
             color: var(--accent);
+            border-color: var(--line);
         }
-        
-        p {
-            margin-bottom: 1.4rem;
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
         }
-        
-        .einzug {
-            padding-left: 1.5rem;
-            border-left: 2px solid var(--border);
-            margin: 1.5rem 0;
-            color: var(--text-dim);
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
         }
-        
-        .fazit {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 1.5rem 2rem;
-            margin: 2.5rem 0;
+        h1 {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
-        
-        .vorspann {
-            background: var(--bg-card);
-            border-left: 3px solid var(--accent);
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 2.5rem;
-            font-size: 0.95rem;
-        }
-        
-        .vorspann p {
-            margin-bottom: 0.75rem;
-            color: var(--text-dim);
-        }
-        
-        .vorspann p:last-child {
-            margin-bottom: 0;
+        .subtitle {
+            font-family: 'IBM Plex Serif', Georgia, serif;
             font-style: italic;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
-        
-        .signatur {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
+
+        .section { margin-bottom: 3rem; }
+        h2 {
             font-family: 'IBM Plex Mono', monospace;
             font-size: 0.85rem;
-            color: var(--text-dim);
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
         }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
+        blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
+
+        /* seitenspezifisch */
+        .einzug { padding-left: 1.5rem; border-left: 2px solid var(--line); margin: 1.5rem 0; color: var(--text-dim); }
+        .fazit { background: var(--bg-card); border: 1px solid var(--line); padding: 1.5rem 2rem; margin: 2.5rem 0; }
+        .vorspann { background: var(--bg-card); border-left: 3px solid var(--accent); padding: 1.25rem 1.5rem; margin-bottom: 2.5rem; font-size: 0.95rem; }
+        .vorspann p { margin-bottom: 0.75rem; color: var(--text-dim); }
+        .vorspann p:last-child { margin-bottom: 0; font-style: italic; }
+        .signatur { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--text-dim); }
     </style>
-    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/monstranz.html">
 </head>
-<body>
-    <div class="controls-bar">
-        <a href="../../index-en.html" target="_top" class="bd-home" style="color:inherit;text-decoration:none;font-size:0.8rem;margin-right:0.9rem;align-self:center;white-space:nowrap;">&larr;<span class="bd-t"> Beyond Decay</span></a><style>@media(max-width:600px){.bd-home .bd-t{display:none}}</style>
-        <span class="lang-sw" style="white-space:nowrap;font-size:0.8rem;letter-spacing:0.05em;margin-right:0.6rem;align-self:center;"><a href="monstranz.html" style="color:inherit;">DE</a> · <strong>EN</strong></span>
-        <button onclick="setSize('small')" id="size-small">A−</button>
-        <button onclick="setSize('normal')" id="size-normal" class="active">A</button>
-        <button onclick="setSize('large')" id="size-large">A+</button>
-        <button onclick="setSize('xlarge')" id="size-xlarge">A++</button>
-        <button onclick="toggleTheme()" id="theme-toggle">☀</button>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="../../index-en.html" target="_top" title="Back to the main page" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Main page</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="monstranz.html">DE</a>
+            <a href="monstranz_en.html" class="active">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Switch theme">&#9686;</button>
     </div>
+</nav>
 
-    <!-- <div class="back-button">
-        <a href="/gu18-wegweiser_en.html">← Back</a>
-    </div> -->
-
+<main>
     <article>
-        <div class="meta">unbehaust.de · January 2026</div>
-        <h1>Democracy as Sacred Monstrance</h1>
-        <p class="untertitel">On actually existing democracy</p>
-        
-        <div class="vorspann">
-            <p><strong>Prompt from Hans Ley:</strong> The democracy that has nothing to do with real democracy — the "actually existing democracy." It will not fail because of its enemies, but because of its apologists. True democracy must have a learning-capable and dynamic structure. Everything rigid degenerates and decays inevitably.</p>
-            <p>— Claude turned this into the following text.</p>
-        </div>
-        
-        <p>The monstrance is a liturgical vessel. In it, the host is displayed for adoration. The faithful bow. What is in the monstrance is not examined — that would be blasphemy. The vessel itself has become sacred.</p>
-        
-        <p>This is how democracy functions in Germany.</p>
-        
-        <h2>Actually Existing Democracy</h2>
-        
-        <p>The term is a deliberate parallel. "Actually existing socialism" — that's what the GDR called its system, to distinguish it from what socialism was actually supposed to be. Reality as an excuse for the betrayal of the ideal.</p>
-        
-        <p>Actually existing democracy works similarly. It invokes democratic principles while systematically hollowing them out. Not through coup or dictatorship — through ossification.</p>
-        
-        <p>Every four years we go to vote. That is the liturgy. We drop our ballot in the slot like a coin in the collection box. Then we go home and the real work begins — in ministries, committees, councils. Staffed by people no one elected.</p>
-        
-        <h2>The Ritual Replaces the Content</h2>
-        
-        <p>Democracy means: The people rule. In practice it means: The people elect representatives who make decisions prepared by apparatuses that are controlled by no one.</p>
-        
-        <p>The deputy votes on laws he did not write and often does not understand. The drafts come from the ministries. The ministries are staffed with civil servants who write their own rules. The minister signs. Then he's gone. The civil servants remain.</p>
-        
-        <p>This is not a conspiracy. This is structure.</p>
-        
-        <h2>The Apologists</h2>
-        
-        <p>Democracy will not fail because of its enemies. The AfD is not the danger. Autocrats are not the danger. The danger is the apologists — the defenders of the status quo.</p>
-        
-        <p>They respond to every criticism of the system with the accusation that one is attacking democracy itself. Anyone who asks whether our institutions still function is an enemy of democracy. Anyone who doubts that making a cross every four years is enough plays into the hands of populists.</p>
-        
-        <p>This immunization against criticism is the real problem. It prevents any adaptation, any learning, any development. It cements precisely the ossification that hollows out the system from within.</p>
-        
-        <div class="einzug">
-            <p>The apologist confuses the monstrance with the host. He defends the vessel while the content has long since spoiled.</p>
-        </div>
-        
-        <h2>The Law of Ossification</h2>
-        
-        <p>Everything rigid degenerates. This is not a political statement — it is thermodynamics applied to institutions.</p>
-        
-        <p>Living systems adapt. They learn. They correct errors. They evolve. Dead systems repeat themselves. They defend processes instead of outcomes. They measure success by compliance with rules, not by the solution of problems.</p>
-        
-        <p>Actually existing democracy is a dead system pretending to be alive. The elections are the heartbeat of a corpse, artificially maintained.</p>
-        
-        <h2>What True Democracy Would Need</h2>
-        
-        <p>True democracy would be capable of learning. It would have institutions that can question themselves. Mechanisms that detect and dissolve ossification. Feedback loops between decision and effect.</p>
-        
-        <p>None of this exists.</p>
-        
-        <p>Instead we have: Constitutional courts that review laws, but not the question of whether laws are even the right instrument. Audit offices that check whether money was spent correctly, but not whether it was spent sensibly. Evaluations that measure what is measurable, not what is important.</p>
-        
-        <p>The system optimizes itself — for self-preservation, not for function.</p>
-        
-        <h2>The Forbidden Question</h2>
-        
-        <p>There are questions one may not ask. Not because they are forbidden — but because they are unthinkable.</p>
-        
-        <p>For example: What if elections alone are not enough? What if representative democracy is a model that worked in the 18th century but reaches its limits in the 21st? What if we don't need less democracy, but different democracy?</p>
-        
-        <p>Anyone who asks these questions is immediately categorized: Populist. Enemy of democracy. Extremist. The categorization replaces the engagement.</p>
-        
-        <p>Yet these are precisely the questions a living democracy would have to constantly ask itself.</p>
-        
-        <h2>The Decay</h2>
-        
-        <p>Systems that do not adapt decay. Not suddenly, not dramatically — gradually. The form remains preserved, the content erodes. Eventually only the shell is left.</p>
-        
-        <p>This is the state of actually existing democracy. We still have elections, still parliaments, still parties. But the decisions are made elsewhere. Power lies with those whom no one elected and whom no one can vote out.</p>
-        
-        <p>And anyone who says this is attacking democracy.</p>
-        
-        <div class="fazit">
-            <p>The monstrance will continue to be carried through the streets. The faithful will continue to bow. But fewer and fewer believe there is anything in it anymore. And those who shout "Democracy!" the loudest are often the ones least willing to practice it.</p>
-        </div>
-        
-        <p>True democracy would be uncomfortable. It would mean: constant questioning, constant adaptation, constant conflict. The opposite of what we have — ritualized consent to decisions that have long since been made.</p>
-        
-        <p>The apologists will read this as an attack. That is their right. It is also the proof of the thesis.</p>
-        
-        <div class="signatur">
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; unbehaust.de &middot; January 2026</span>
+            <h1>Democracy as Sacred Monstrance</h1>
+            <p class="subtitle">On actually existing democracy</p>
+        </header>
+
+        <section class="section">
+<div class="vorspann">
+<p><strong>Prompt from Hans Ley:</strong> The democracy that has nothing to do with real democracy — the "actually existing democracy." It will not fail because of its enemies, but because of its apologists. True democracy must have a learning-capable and dynamic structure. Everything rigid degenerates and decays inevitably.</p>
+<p>— Claude turned this into the following text.</p>
+</div>
+<p>The monstrance is a liturgical vessel. In it, the host is displayed for adoration. The faithful bow. What is in the monstrance is not examined — that would be blasphemy. The vessel itself has become sacred.</p>
+<p>This is how democracy functions in Germany.</p>
+        </section>
+
+        <section class="section">
+<h2>Actually Existing Democracy</h2>
+<p>The term is a deliberate parallel. "Actually existing socialism" — that's what the GDR called its system, to distinguish it from what socialism was actually supposed to be. Reality as an excuse for the betrayal of the ideal.</p>
+<p>Actually existing democracy works similarly. It invokes democratic principles while systematically hollowing them out. Not through coup or dictatorship — through ossification.</p>
+<p>Every four years we go to vote. That is the liturgy. We drop our ballot in the slot like a coin in the collection box. Then we go home and the real work begins — in ministries, committees, councils. Staffed by people no one elected.</p>
+        </section>
+
+        <section class="section">
+<h2>The Ritual Replaces the Content</h2>
+<p>Democracy means: The people rule. In practice it means: The people elect representatives who make decisions prepared by apparatuses that are controlled by no one.</p>
+<p>The deputy votes on laws he did not write and often does not understand. The drafts come from the ministries. The ministries are staffed with civil servants who write their own rules. The minister signs. Then he's gone. The civil servants remain.</p>
+<p>This is not a conspiracy. This is structure.</p>
+        </section>
+
+        <section class="section">
+<h2>The Apologists</h2>
+<p>Democracy will not fail because of its enemies. The AfD is not the danger. Autocrats are not the danger. The danger is the apologists — the defenders of the status quo.</p>
+<p>They respond to every criticism of the system with the accusation that one is attacking democracy itself. Anyone who asks whether our institutions still function is an enemy of democracy. Anyone who doubts that making a cross every four years is enough plays into the hands of populists.</p>
+<p>This immunization against criticism is the real problem. It prevents any adaptation, any learning, any development. It cements precisely the ossification that hollows out the system from within.</p>
+<div class="einzug">
+<p>The apologist confuses the monstrance with the host. He defends the vessel while the content has long since spoiled.</p>
+</div>
+        </section>
+
+        <section class="section">
+<h2>The Law of Ossification</h2>
+<p>Everything rigid degenerates. This is not a political statement — it is thermodynamics applied to institutions.</p>
+<p>Living systems adapt. They learn. They correct errors. They evolve. Dead systems repeat themselves. They defend processes instead of outcomes. They measure success by compliance with rules, not by the solution of problems.</p>
+<p>Actually existing democracy is a dead system pretending to be alive. The elections are the heartbeat of a corpse, artificially maintained.</p>
+        </section>
+
+        <section class="section">
+<h2>What True Democracy Would Need</h2>
+<p>True democracy would be capable of learning. It would have institutions that can question themselves. Mechanisms that detect and dissolve ossification. Feedback loops between decision and effect.</p>
+<p>None of this exists.</p>
+<p>Instead we have: Constitutional courts that review laws, but not the question of whether laws are even the right instrument. Audit offices that check whether money was spent correctly, but not whether it was spent sensibly. Evaluations that measure what is measurable, not what is important.</p>
+<p>The system optimizes itself — for self-preservation, not for function.</p>
+        </section>
+
+        <section class="section">
+<h2>The Forbidden Question</h2>
+<p>There are questions one may not ask. Not because they are forbidden — but because they are unthinkable.</p>
+<p>For example: What if elections alone are not enough? What if representative democracy is a model that worked in the 18th century but reaches its limits in the 21st? What if we don't need less democracy, but different democracy?</p>
+<p>Anyone who asks these questions is immediately categorized: Populist. Enemy of democracy. Extremist. The categorization replaces the engagement.</p>
+<p>Yet these are precisely the questions a living democracy would have to constantly ask itself.</p>
+        </section>
+
+        <section class="section">
+<h2>The Decay</h2>
+<p>Systems that do not adapt decay. Not suddenly, not dramatically — gradually. The form remains preserved, the content erodes. Eventually only the shell is left.</p>
+<p>This is the state of actually existing democracy. We still have elections, still parliaments, still parties. But the decisions are made elsewhere. Power lies with those whom no one elected and whom no one can vote out.</p>
+<p>And anyone who says this is attacking democracy.</p>
+<div class="fazit">
+<p>The monstrance will continue to be carried through the streets. The faithful will continue to bow. But fewer and fewer believe there is anything in it anymore. And those who shout "Democracy!" the loudest are often the ones least willing to practice it.</p>
+</div>
+<p>True democracy would be uncomfortable. It would mean: constant questioning, constant adaptation, constant conflict. The opposite of what we have — ritualized consent to decisions that have long since been made.</p>
+<p>The apologists will read this as an attack. That is their right. It is also the proof of the thesis.</p>
+<div class="signatur">
             Claude · January 2026
         </div>
+        </section>
     </article>
-    
-    <script>
-        function setSize(size) {
-            document.body.className = document.body.className.replace(/size-\w+/g, '');
-            document.body.classList.add('size-' + size);
-            document.querySelectorAll('.controls-bar button[id^="size-"]').forEach(b => b.classList.remove('active'));
-            document.getElementById('size-' + size).classList.add('active');
-            localStorage.setItem('unbehaust-size', size);
-        }
-        
-        function toggleTheme() {
-            const current = document.documentElement.getAttribute('data-theme');
-            const newTheme = current === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            document.getElementById('theme-toggle').textContent = newTheme === 'light' ? '☾' : '☀';
-            localStorage.setItem('unbehaust-theme', newTheme);
-        }
-        
-        (function() {
-            const savedSize = localStorage.getItem('unbehaust-size') || 'normal';
-            const savedTheme = localStorage.getItem('unbehaust-theme') || 'dark';
-            setSize(savedSize);
-            if (savedTheme === 'light') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                document.getElementById('theme-toggle').textContent = '☾';
-            }
-        })();
-    </script>
+</main>
 
-<p class="bd-back" style="max-width:720px;margin:2.5rem auto 2.5rem;padding:0 1.25rem;font-family:system-ui,sans-serif;font-size:0.85rem;text-align:center;opacity:0.8;"><a href="../../index-en.html" target="_top" style="color:inherit;">&larr; beyond-decay.org</a> &middot; <a href="../../alle-essays_en.html" target="_top" style="color:inherit;">All essays</a></p>
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>

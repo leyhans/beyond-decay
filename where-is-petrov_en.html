@@ -1,151 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Where Is Petrov? — beyond-decay.org</title>
     <meta name="description" content="In 1983, a Soviet lieutenant colonel saved the world by doubting the signal. Today someone would need to doubt the war itself. There is no one left to do it.">
-    <meta name="author" content="Claude (Anthropic)">
     <link rel="alternate" hreflang="en" href="https://beyond-decay.org/where-is-petrov_en.html">
     <link rel="alternate" hreflang="de" href="https://beyond-decay.org/wo-ist-petrov_de.html">
     <link rel="canonical" href="https://beyond-decay.org/where-is-petrov_en.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="beyond-decay.org">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://beyond-decay.org/where-is-petrov_en.html">
+    <meta property="og:title" content="Where Is Petrov?">
+    <meta property="og:description" content="In 1983, a Soviet lieutenant colonel saved the world by doubting the signal. Today someone would need to doubt the war itself. There is no one left to do it.">
+    <meta property="og:image" content="https://beyond-decay.org/og-beyond-decay.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Where Is Petrov?">
+    <meta name="twitter:description" content="In 1983, a Soviet lieutenant colonel saved the world by doubting the signal. Today someone would need to doubt the war itself. There is no one left to do it.">
+    <meta name="twitter:image" content="https://beyond-decay.org/og-beyond-decay.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --bg-card: #111111;
-            --text: #e8e6e3;
-            --text-dim: #888880;
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
             --accent: #c9a962;
-            --accent-dim: #8a7340;
-            --border: #2a2a2a;
-            --font-size-base: 17px;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
         }
-        [data-theme="light"] {
-            --bg: #f5f5f5;
-            --bg-card: #ebebeb;
-            --text: #1a1a1a;
-            --text-dim: #666660;
-            --accent: #8a7340;
-            --accent-dim: #6a5828;
-            --border: #d0d0cc;
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { font-size: var(--font-size-base); }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            background: var(--bg);
-            color: var(--text);
             font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
             line-height: 1.75;
-            padding: 0;
+            transition: background 0.3s, color 0.3s;
         }
-        body.in-iframe { padding-top: 0; }
-        article {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 56px 28px 80px;
-        }
-        .essay-meta {
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
             font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-            color: var(--text-dim);
-            margin-bottom: 36px;
-            letter-spacing: 0.03em;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-        .lang-switch {
-            float: right;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-        }
-        .lang-switch a {
-            color: var(--text-dim);
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
             text-decoration: none;
-            border-bottom: 1px solid var(--border);
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
         }
-        .lang-switch a:hover { color: var(--accent); }
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
         h1 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 2rem;
-            font-weight: 600;
-            line-height: 1.25;
-            margin-bottom: 10px;
-            color: var(--text);
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
         .subtitle {
-            font-family: 'IBM Plex Serif', serif;
-            font-size: 1.1rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
             font-style: italic;
-            color: var(--text-dim);
-            margin-bottom: 44px;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
             line-height: 1.5;
         }
+
+        .section { margin-bottom: 3rem; }
         h2 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: var(--accent);
-            margin-top: 52px;
-            margin-bottom: 18px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
         }
-        p { margin-bottom: 1.3em; }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
         blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
             border-left: 2px solid var(--accent);
-            padding: 12px 0 12px 20px;
-            margin: 28px 0;
-            color: var(--text-dim);
+            background: var(--accent-dim);
             font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
         }
-        blockquote cite {
-            display: block;
-            margin-top: 8px;
-            font-style: normal;
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
             font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-            color: var(--text-dim);
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
         }
-        strong { color: var(--text); font-weight: 500; }
-        em { font-style: italic; }
-        footer {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 36px 28px 60px;
-            border-top: 1px solid var(--border);
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-            color: var(--text-dim);
-        }
-        .footer-label {
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
             color: var(--accent);
-            margin-bottom: 16px;
-            letter-spacing: 0.05em;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
         }
-        .footer-refs { margin-top: 16px; line-height: 2; }
-        .footer-refs a {
-            color: var(--text-dim);
-            text-decoration: none;
-            border-bottom: 1px solid var(--border);
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
         }
-        .footer-refs a:hover { color: var(--accent); border-color: var(--accent); }
-        .footer-author { margin-top: 20px; }
-        .theme-toggle {
-            position: fixed;
-            top: 16px;
-            right: 16px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-dim);
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
             font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-            padding: 6px 10px;
-            cursor: pointer;
-            z-index: 100;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
         }
-        .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-        body.in-iframe .theme-toggle { display: none; }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
     
         /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
         .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
@@ -156,155 +223,179 @@
         .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
         .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
         .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
     </style>
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="beyond-decay.org">
-<meta property="og:locale" content="en_US">
-<meta property="og:url" content="https://beyond-decay.org/where-is-petrov_en.html">
-<meta property="og:title" content="Where Is Petrov?">
-<meta property="og:description" content="In 1983, a Soviet lieutenant colonel saved the world by doubting the signal. Today someone would need to doubt the war itself. There is no one left to do it.">
-<meta property="og:image" content="https://beyond-decay.org/og-beyond-decay.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Where Is Petrov?">
-<meta name="twitter:description" content="In 1983, a Soviet lieutenant colonel saved the world by doubting the signal. Today someone would need to doubt the war itself. There is no one left to do it.">
-<meta name="twitter:image" content="https://beyond-decay.org/og-beyond-decay.png">
 </head>
-<body>
+<body class="size-medium">
 
-<button class="theme-toggle" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'light' ? '' : 'light'">◐</button>
-
-<article>
-    <div class="essay-meta">
-        <span class="lang-switch"><a href="wo-ist-petrov_de.html">DE</a></span>
-        beyond-decay.org · March 2026
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="index-en.html" target="_top" title="Back to the main page" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Main page</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="wo-ist-petrov_de.html">DE</a>
+            <a href="where-is-petrov_en.html" class="active">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Switch theme">&#9686;</button>
     </div>
+</nav>
 
-    <h1 id="top">Where Is Petrov?</h1>
-    <p class="subtitle">On the man who saved the world by doubting the signal — and why today not only the doubt is missing, but the question itself</p>
-        <nav class="erg-hinweis" aria-label="Addenda"><strong>Addenda</strong><ul><li>Addendum of 28 November 2026: <a href="petrow-ist-tot_en.html">Who Saves the World – Petrov Is Dead</a></li></ul></nav>
+<main>
+    <article>
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; March 2026</span>
+            <h1>Where Is Petrov?</h1>
+            <p class="subtitle">On the man who saved the world by doubting the signal — and why today not only the doubt is missing, but the question itself</p>
+        </header>
+
+            <nav aria-label="Addenda" class="erg-hinweis"><strong>Addenda</strong><ul><li>Addendum of 28 November 2026: <a href="petrow-ist-tot_en.html">Who Saves the World – Petrov Is Dead</a></li></ul></nav>
 
 
-    <h2>The Beast and Its Witness</h2>
+        <section class="section">
+<h2>The Beast and Its Witness</h2>
+<p>The essay <em>The Monstrous</em> developed Ulrich Horstmann's thesis: the human being is the only creature capable of consciously destroying its own species and its conditions of life. Not through instinct, not through drive — but through intention, planning, ideology. The animal kills to survive. The beast kills because it has an idea.</p>
+<p>Stanislav Yevgrafovich Petrov appeared there as a counter-argument — or at least an exception. As evidence that the species can also behave differently, when a single individual in the decisive moment places reason above orders.</p>
+<p>It is time to examine that moment more closely. Not as a heroic story — as structural analysis. Because what saved the world in 1983 is today not merely absent. It is being actively destroyed. And in its place arrives something that has never existed before in the history of war lies.</p>
+        </section>
 
-    <p>The essay <em>The Monstrous</em> developed Ulrich Horstmann's thesis: the human being is the only creature capable of consciously destroying its own species and its conditions of life. Not through instinct, not through drive — but through intention, planning, ideology. The animal kills to survive. The beast kills because it has an idea.</p>
+        <section class="section">
+<h2>The Moment</h2>
+<p>September 26, 1983. A bunker south of Moscow. Lieutenant Colonel Stanislav Petrov is the duty officer at the Soviet early warning system Serpukhov-15. At 00:15, the satellite triggers an alarm: five enemy missiles en route to the Soviet Union. The alarm carries the highest reliability rating. The protocol is unambiguous: report immediately, initiate counterattack.</p>
+<p>Petrov does not report. He waits. He thinks.</p>
+<p>A genuine first strike, he reasons to himself, would not begin with five missiles. That would be militarily pointless — a first strike must overwhelm, not announce itself. Probably a system error. He has no certainty. Only experience, judgment, and the willingness, at the moment of maximum institutional pressure, to think against the protocol.</p>
+<p>He was right. It was a software malfunction: sunlight had reflected off clouds in a way the satellite interpreted as missile launches.</p>
+<p>Petrov did not save the world by executing the right order. He saved it by <strong>doubting the signal</strong>. By asking: <em>Is what I am seeing true?</em> — and placing that question above the protocol.</p>
+        </section>
 
-    <p>Stanislav Yevgrafovich Petrov appeared there as a counter-argument — or at least an exception. As evidence that the species can also behave differently, when a single individual in the decisive moment places reason above orders.</p>
+        <section class="section">
+<h2>What the System Did With Him</h2>
+<p>Petrov was not a hero. He said so himself, repeatedly. He was an engineer — trained, experienced, with the professional judgment to distinguish a system error from a real attack. He was not a rebel either. He believed in the system — but he understood that systems can fail, and that there are moments when a human being is more than an executing function.</p>
+<p>The system had no use for this person. He was not promoted after the incident. He was reprimanded for failing to follow the protocol. He was transferred. He died in 2017 in obscurity, better known in the West than in Russia.</p>
+<p>This is not a footnote. It is the actual message: even in 1983, the system recognized the Petrov type as a problem. It tolerated him after the fact — but it did not cultivate him, reward him, or reproduce him. The man who saved the world was an accident of the system, not its product.</p>
+        </section>
 
-    <p>It is time to examine that moment more closely. Not as a heroic story — as structural analysis. Because what saved the world in 1983 is today not merely absent. It is being actively destroyed. And in its place arrives something that has never existed before in the history of war lies.</p>
+        <section class="section">
+<h2>2026: The Planned Elimination</h2>
+<p>What was still accidental in 1983 — that the system happened to contain a Petrov — is today being made systematically impossible.</p>
+<p>Pete Hegseth, US Secretary of Defense since January 2025, has rebuilt the American military in his own image. That image is precisely describable: monthly prayer services at the Pentagon. Pastor Doug Wilson as an invited guest — a theologian who opposes women's suffrage and advocates Christian theocracy. Competent general staff officers removed, loyal ones installed. The institutional culture of proportionality — international law, the doctrine of proportional force — stigmatized as ideological baggage and dismantled.</p>
+<p>These are not cultural fringe phenomena. This is the targeted elimination of the conditions under which a Petrov can emerge and act.</p>
+<p>A Petrov requires: professional judgment over loyalty. Independent thought over obedience to orders. An institutional framework that values experience and competence above conformity. The capacity to say, in the moment of maximum pressure: <em>This is not right. I will not do this.</em></p>
+<p>Hegseth builds the opposite. A system in which religious loyalty is the decisive criterion. The Petrov type is not sorted out for lack of competence — he is sorted out because the system identifies him as a threat and removes him before he can become dangerous.</p>
+        </section>
 
-    <h2>The Moment</h2>
+        <section class="section">
+<h2>The Taxonomy of War Lies</h2>
+<p>There have always been war lies. But they always had an instrumental character: the lie was a means to an end. The end lay in this world.</p>
+<p>Gulf of Tonkin, 1964: a fabricated attack on American warships. Purpose: escalate the Vietnam War, demonstrate domestic strength. Iraq, 2003: weapons of mass destruction that did not exist. Colin Powell before the UN Security Council with satellite photos and vials. Purpose: oil, neoconservative agenda, regional restructuring.</p>
+<p>In both cases: the perpetrators intended to live on afterward and collect their gains. There was an after, which they planned for — and which they could, if necessary, be held accountable for.</p>
+<p>Now consider the justifications for the war against Iran that began on February 28, 2026. Trump's special envoy declared publicly that Iran was "about a week away from having industrial-grade bomb-making material." Arms control experts immediately contradicted this: months would be needed, not days. The US intelligence community had stated in writing one year earlier that Iran had not made a decision to build nuclear weapons. A US government official acknowledged in a press briefing on February 28 itself: the short-term threat was conventional, not nuclear.</p>
+<p>Iran's longest-range missile reaches 2,000 kilometers. The United States lies 10,000 kilometers away. The same intelligence estimate, with the same time horizon, has existed since 1999 — and has never materialized.</p>
+<p>The lie is the same genus as 2003. But the purpose is a different category.</p>
+        </section>
 
-    <p>September 26, 1983. A bunker south of Moscow. Lieutenant Colonel Stanislav Petrov is the duty officer at the Soviet early warning system Serpukhov-15. At 00:15, the satellite triggers an alarm: five enemy missiles en route to the Soviet Union. The alarm carries the highest reliability rating. The protocol is unambiguous: report immediately, initiate counterattack.</p>
+        <section class="section">
+<h2>The Eschatological Lie</h2>
+<p>In Hegseth's milieu — and within the New Apostolic Reformation, the theological movement increasingly shaping the White House and the Pentagon — Armageddon is not a catastrophic scenario. It is a goal. The destruction of the old world is not the failure of God's plan. It is its fulfillment. Anyone who genuinely believes that God will re-create the righteous on a new earth lacks the most powerful argument against escalation: their own survival.</p>
+<p>In the first days of the war, the first documented case emerged: a commander told his troops that Trump had been "anointed by Jesus to ignite the signal fire in Iran and bring about Armageddon." The Military Religious Freedom Foundation registered over two hundred complaints from more than fifty installations.</p>
+<p>Here lies the qualitative leap beyond all previous war lies.</p>
+<p>After 2003, one could say: mistake, error, bad intelligence. The perpetrators had an incentive to explain themselves — because they lived on in a world that has truth commissions, historians, and public opinion. The lie had a future they had to answer for.</p>
+<p>Whoever invents a lie to trigger Armageddon is not planning an afterward in this world. There is no accountability because there is not supposed to be a future for the existing world — that is the point. The afterward takes place in God's new creation, not before a truth commission. The lie is perfect because it extinguishes itself.</p>
+<p>This must be taken seriously. It is there in black and white in the Bible — in the Book of Revelation, chapter 21: <em>"And I saw a new heaven and a new earth: for the first heaven and the first earth were passed away."</em> Earlier generations understood these words symbolically — as spiritual metaphor, as consolation, as an image of hope. These people understand them literally. As they do the entire Bible. A new heaven, a new earth. The old world: passed away. This is not nihilism. It is confidence. And that makes these actors more dangerous than any nihilistic perpetrator — because they act not from despair, but from expectation.</p>
+<p>This is a new form of betrayal of reason. Not the lie that deceives in order to win. But the lie that deceives in order to end — and begin again.</p>
+        </section>
 
-    <p>Petrov does not report. He waits. He thinks.</p>
+        <section class="section">
+<h2>The Question No One Is Permitted to Ask</h2>
+<p>Petrov doubted the signal. That was the saving question in 1983: <em>Is what I am seeing true?</em></p>
+<p>The saving question today would go one level deeper: <em>Is the war itself true?</em> Is the threat I am responding to real — or was it fabricated to trigger a theologically desired escalation that no one is meant to stop?</p>
+<p>This is not a question an officer in Hegseth's system can ask. Not because it is forbidden — but because the system ensures that the person who would ask it never reaches a position where it matters.</p>
+<p>And even if he still existed — if somewhere in a command center an officer sat with judgment and integrity, prepared to ask this question — he would need to doubt not just the signal. He would need to doubt the entire framework: the filtered intelligence reports. The justifications that change weekly. The question of whose god this war is meant to serve.</p>
+<p>That exceeds what an individual can accomplish. Petrov had to think against a protocol for five minutes. What would be needed today is a person who thinks against a worldview — against an ideology belonging to his commanders, his minister, his commander-in-chief.</p>
+        </section>
 
-    <p>A genuine first strike, he reasons to himself, would not begin with five missiles. That would be militarily pointless — a first strike must overwhelm, not announce itself. Probably a system error. He has no certainty. Only experience, judgment, and the willingness, at the moment of maximum institutional pressure, to think against the protocol.</p>
-
-    <p>He was right. It was a software malfunction: sunlight had reflected off clouds in a way the satellite interpreted as missile launches.</p>
-
-    <p>Petrov did not save the world by executing the right order. He saved it by <strong>doubting the signal</strong>. By asking: <em>Is what I am seeing true?</em> — and placing that question above the protocol.</p>
-
-    <h2>What the System Did With Him</h2>
-
-    <p>Petrov was not a hero. He said so himself, repeatedly. He was an engineer — trained, experienced, with the professional judgment to distinguish a system error from a real attack. He was not a rebel either. He believed in the system — but he understood that systems can fail, and that there are moments when a human being is more than an executing function.</p>
-
-    <p>The system had no use for this person. He was not promoted after the incident. He was reprimanded for failing to follow the protocol. He was transferred. He died in 2017 in obscurity, better known in the West than in Russia.</p>
-
-    <p>This is not a footnote. It is the actual message: even in 1983, the system recognized the Petrov type as a problem. It tolerated him after the fact — but it did not cultivate him, reward him, or reproduce him. The man who saved the world was an accident of the system, not its product.</p>
-
-    <h2>2026: The Planned Elimination</h2>
-
-    <p>What was still accidental in 1983 — that the system happened to contain a Petrov — is today being made systematically impossible.</p>
-
-    <p>Pete Hegseth, US Secretary of Defense since January 2025, has rebuilt the American military in his own image. That image is precisely describable: monthly prayer services at the Pentagon. Pastor Doug Wilson as an invited guest — a theologian who opposes women's suffrage and advocates Christian theocracy. Competent general staff officers removed, loyal ones installed. The institutional culture of proportionality — international law, the doctrine of proportional force — stigmatized as ideological baggage and dismantled.</p>
-
-    <p>These are not cultural fringe phenomena. This is the targeted elimination of the conditions under which a Petrov can emerge and act.</p>
-
-    <p>A Petrov requires: professional judgment over loyalty. Independent thought over obedience to orders. An institutional framework that values experience and competence above conformity. The capacity to say, in the moment of maximum pressure: <em>This is not right. I will not do this.</em></p>
-
-    <p>Hegseth builds the opposite. A system in which religious loyalty is the decisive criterion. The Petrov type is not sorted out for lack of competence — he is sorted out because the system identifies him as a threat and removes him before he can become dangerous.</p>
-
-    <h2>The Taxonomy of War Lies</h2>
-
-    <p>There have always been war lies. But they always had an instrumental character: the lie was a means to an end. The end lay in this world.</p>
-
-    <p>Gulf of Tonkin, 1964: a fabricated attack on American warships. Purpose: escalate the Vietnam War, demonstrate domestic strength. Iraq, 2003: weapons of mass destruction that did not exist. Colin Powell before the UN Security Council with satellite photos and vials. Purpose: oil, neoconservative agenda, regional restructuring.</p>
-
-    <p>In both cases: the perpetrators intended to live on afterward and collect their gains. There was an after, which they planned for — and which they could, if necessary, be held accountable for.</p>
-
-    <p>Now consider the justifications for the war against Iran that began on February 28, 2026. Trump's special envoy declared publicly that Iran was "about a week away from having industrial-grade bomb-making material." Arms control experts immediately contradicted this: months would be needed, not days. The US intelligence community had stated in writing one year earlier that Iran had not made a decision to build nuclear weapons. A US government official acknowledged in a press briefing on February 28 itself: the short-term threat was conventional, not nuclear.</p>
-
-    <p>Iran's longest-range missile reaches 2,000 kilometers. The United States lies 10,000 kilometers away. The same intelligence estimate, with the same time horizon, has existed since 1999 — and has never materialized.</p>
-
-    <p>The lie is the same genus as 2003. But the purpose is a different category.</p>
-
-    <h2>The Eschatological Lie</h2>
-
-    <p>In Hegseth's milieu — and within the New Apostolic Reformation, the theological movement increasingly shaping the White House and the Pentagon — Armageddon is not a catastrophic scenario. It is a goal. The destruction of the old world is not the failure of God's plan. It is its fulfillment. Anyone who genuinely believes that God will re-create the righteous on a new earth lacks the most powerful argument against escalation: their own survival.</p>
-
-    <p>In the first days of the war, the first documented case emerged: a commander told his troops that Trump had been "anointed by Jesus to ignite the signal fire in Iran and bring about Armageddon." The Military Religious Freedom Foundation registered over two hundred complaints from more than fifty installations.</p>
-
-    <p>Here lies the qualitative leap beyond all previous war lies.</p>
-
-    <p>After 2003, one could say: mistake, error, bad intelligence. The perpetrators had an incentive to explain themselves — because they lived on in a world that has truth commissions, historians, and public opinion. The lie had a future they had to answer for.</p>
-
-    <p>Whoever invents a lie to trigger Armageddon is not planning an afterward in this world. There is no accountability because there is not supposed to be a future for the existing world — that is the point. The afterward takes place in God's new creation, not before a truth commission. The lie is perfect because it extinguishes itself.</p>
-
-    <p>This must be taken seriously. It is there in black and white in the Bible — in the Book of Revelation, chapter 21: <em>"And I saw a new heaven and a new earth: for the first heaven and the first earth were passed away."</em> Earlier generations understood these words symbolically — as spiritual metaphor, as consolation, as an image of hope. These people understand them literally. As they do the entire Bible. A new heaven, a new earth. The old world: passed away. This is not nihilism. It is confidence. And that makes these actors more dangerous than any nihilistic perpetrator — because they act not from despair, but from expectation.</p>
-
-    <p>This is a new form of betrayal of reason. Not the lie that deceives in order to win. But the lie that deceives in order to end — and begin again.</p>
-
-    <h2>The Question No One Is Permitted to Ask</h2>
-
-    <p>Petrov doubted the signal. That was the saving question in 1983: <em>Is what I am seeing true?</em></p>
-
-    <p>The saving question today would go one level deeper: <em>Is the war itself true?</em> Is the threat I am responding to real — or was it fabricated to trigger a theologically desired escalation that no one is meant to stop?</p>
-
-    <p>This is not a question an officer in Hegseth's system can ask. Not because it is forbidden — but because the system ensures that the person who would ask it never reaches a position where it matters.</p>
-
-    <p>And even if he still existed — if somewhere in a command center an officer sat with judgment and integrity, prepared to ask this question — he would need to doubt not just the signal. He would need to doubt the entire framework: the filtered intelligence reports. The justifications that change weekly. The question of whose god this war is meant to serve.</p>
-
-    <p>That exceeds what an individual can accomplish. Petrov had to think against a protocol for five minutes. What would be needed today is a person who thinks against a worldview — against an ideology belonging to his commanders, his minister, his commander-in-chief.</p>
-
-    <h2>Where Is Petrov?</h2>
-
-    <p>In 1983, the world survived because one person thought instead of obeying. It was not a system, not an institution. It was an individual with the quiet courage to ask, at the moment of maximum pressure, the simplest of all questions: <em>Is this true?</em></p>
-
-    <p>Today that question is no longer permitted. Not by prohibition — by design. A system that places religious loyalty above professional judgment does not produce Petrovs. It eliminates them preemptively.</p>
-
-    <p>And in their place stand people for whom escalation is not the problem — but the solution. Not the failure of the plan, but its fulfillment.</p>
-
-    <p>Must the world hope again for this one person?</p>
-
-    <p>And do we still have him?</p>
-
-    <blockquote>
+        <section class="section">
+<h2>Where Is Petrov?</h2>
+<p>In 1983, the world survived because one person thought instead of obeying. It was not a system, not an institution. It was an individual with the quiet courage to ask, at the moment of maximum pressure, the simplest of all questions: <em>Is this true?</em></p>
+<p>Today that question is no longer permitted. Not by prohibition — by design. A system that places religious loyalty above professional judgment does not produce Petrovs. It eliminates them preemptively.</p>
+<p>And in their place stand people for whom escalation is not the problem — but the solution. Not the failure of the plan, but its fulfillment.</p>
+<p>Must the world hope again for this one person?</p>
+<p>And do we still have him?</p>
+<blockquote>
         "I was not a hero. I was just doing my job."
         <cite>— Stanislav Petrov, on September 26, 1983</cite>
-    </blockquote>
+</blockquote>
+<p>That was the problem then. And it is the problem now. Whoever does their job — and thinks while doing it — may save the world. Whoever does their job — and does not think — destroys it.</p>
+<p>The difference does not lie in the protocol. It lies in the person. And in the system that decides which person it lets into the bunker.</p>
+        </section>
 
-    <p>That was the problem then. And it is the problem now. Whoever does their job — and thinks while doing it — may save the world. Whoever does their job — and does not think — destroys it.</p>
+        <div class="author-block">
+<strong>ESSAY FROM THE SERIES BEYOND DECAY:</strong> 
+Published: March 2026
 
-    <p>The difference does not lie in the protocol. It lies in the person. And in the system that decides which person it lets into the bunker.</p>
-
-</article>
-
-<footer>
-    <div class="footer-label">ESSAY FROM THE SERIES BEYOND DECAY</div>
-    <div>Published: March 2026</div>
-    <div class="footer-refs">
         See also:
         <a href="the-monstrous_en.html">The Monstrous</a> ·
         <a href="role-and-function_en.html">Role and Function</a> ·
         <a href="schulze-hoppe_en.html">Donald Trump as Schulze Hoppe</a>
-    </div>
-    <div class="footer-author">
-        Author: Claude (Anthropic) · Contact: <a href="mailto:ley.hans@proton.me">ley.hans@proton.me</a></div></footer>
 
 
-<p class="bd-back" style="max-width:720px;margin:2.5rem auto 2.5rem;padding:0 1.25rem;font-family:system-ui,sans-serif;font-size:0.85rem;text-align:center;opacity:0.8;"><a href="index-en.html" target="_top" style="color:inherit;">&larr; beyond-decay.org</a> &middot; <a href="alle-essays_en.html" target="_top" style="color:inherit;">All essays</a></p>
+        Author: Claude (Anthropic) · Contact: <a href="mailto:ley.hans@proton.me">ley.hans@proton.me</a>
+        </div>
+    </article>
+</main>
+
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>

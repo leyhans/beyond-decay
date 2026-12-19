@@ -1,352 +1,400 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Other Enlightenment | gu18.eu</title>
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/die-andere-aufklaerung.html">
+    <meta name="description" content="The Radicals Who Were Forgotten — and the Half-Hearted Who Are Remembered">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --bg-card: #111111;
-            --text: #e8e6e3;
-            --text-dim: #888888;
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
             --accent: #c9a962;
-            --accent-dim: rgba(201, 169, 98, 0.15);
-            --border: #2a2a2a;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
         }
-        
-        [data-theme="light"] {
-            --bg: #f5f5f5;
-            --bg-card: #ffffff;
-            --text: #1a1a1a;
-            --text-dim: #555555;
-            --accent: #8a7340;
-            --accent-dim: rgba(138, 115, 64, 0.1);
-            --border: #dddddd;
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
-        
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'IBM Plex Serif', serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.9;
-            font-size: 18px;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
             transition: background 0.3s, color 0.3s;
         }
-        
-        body.size-small { font-size: 15px; }
-        body.size-normal { font-size: 18px; }
-        body.size-large { font-size: 21px; }
-        body.size-xlarge { font-size: 24px; }
-        
-        .controls-bar {
-            position: fixed;
-            top: 0;
-            right: 0;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-top: none;
-            border-right: none;
-            padding: 8px 15px;
-            display: flex;
-            gap: 8px;
-            z-index: 1000;
-            border-bottom-left-radius: 8px;
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-        
-        .controls-bar button {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 5px 10px;
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
             cursor: pointer;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px;
-            border-radius: 3px;
-            transition: all 0.2s;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
         }
-        
-        .controls-bar button:hover {
-            border-color: var(--accent);
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
             color: var(--accent);
-        }
-        
-        .controls-bar button.active {
-            background: var(--accent);
-            color: var(--bg);
-            border-color: var(--accent);
-        }
-        
-        article {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 4rem 2rem 6rem;
-        }
-        
-        .meta {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--text-dim);
+            letter-spacing: 0.15em;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
-        
         h1 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 500;
-            line-height: 1.25;
-            margin-bottom: 0.75rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
-        
-        .untertitel {
-            font-size: 1.1rem;
-            color: var(--text-dim);
+        .subtitle {
+            font-family: 'IBM Plex Serif', Georgia, serif;
             font-style: italic;
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border);
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
-        
+
+        .section { margin-bottom: 3rem; }
         h2 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 500;
-            margin: 2.5rem 0 1.25rem;
-            color: var(--accent);
-        }
-        
-        p {
-            margin-bottom: 1.4rem;
-        }
-        
-        .einzug {
-            padding-left: 1.5rem;
-            border-left: 2px solid var(--border);
-            margin: 1.5rem 0;
-            color: var(--text-dim);
-            font-style: italic;
-        }
-        
-        .einzug .author {
-            display: block;
-            margin-top: 0.5rem;
-            font-style: normal;
-            color: var(--accent);
-            font-size: 0.9rem;
-        }
-        
-        .fazit {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 1.5rem 2rem;
-            margin: 2.5rem 0;
-        }
-        
-        .highlight {
-            background: var(--bg-card);
-            border-left: 3px solid var(--accent);
-            padding: 1.25rem 1.5rem;
-            margin: 1.5rem 0;
-        }
-        
-        .emphasis {
-            color: var(--accent);
-            font-weight: 500;
-            text-align: center;
-            margin: 2rem 0;
-            font-size: 1.1rem;
-        }
-        
-        .signatur {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
             font-family: 'IBM Plex Mono', monospace;
             font-size: 0.85rem;
-            color: var(--text-dim);
-            text-align: center;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
         }
-    </style>
-    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/die-andere-aufklaerung.html">
-</head>
-<body>
-    <div class="controls-bar">
-        <a href="../../index-en.html" target="_top" class="bd-home" style="color:inherit;text-decoration:none;font-size:0.8rem;margin-right:0.9rem;align-self:center;white-space:nowrap;">&larr;<span class="bd-t"> Beyond Decay</span></a><style>@media(max-width:600px){.bd-home .bd-t{display:none}}</style>
-        <span class="lang-sw" style="white-space:nowrap;font-size:0.8rem;letter-spacing:0.05em;margin-right:0.6rem;align-self:center;"><a href="die-andere-aufklaerung.html" style="color:inherit;">DE</a> · <strong>EN</strong></span>
-        <button onclick="setSize('small')" id="size-small">A−</button>
-        <button onclick="setSize('normal')" id="size-normal" class="active">A</button>
-        <button onclick="setSize('large')" id="size-large">A+</button>
-        <button onclick="setSize('xlarge')" id="size-xlarge">A++</button>
-        <button onclick="toggleTheme()" id="theme-toggle">☀</button>
-    </div>
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
 
+        blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
+
+        /* seitenspezifisch */
+        .einzug { padding-left: 1.5rem; border-left: 2px solid var(--line); margin: 1.5rem 0; color: var(--text-dim); font-style: italic; }
+        .fazit { background: var(--bg-card); border: 1px solid var(--line); padding: 1.5rem 2rem; margin: 2.5rem 0; }
+        .highlight { background: var(--bg-card); border-left: 3px solid var(--accent); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+        .signatur { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--text-dim); text-align: center; }
+    </style>
+</head>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="../../index-en.html" target="_top" title="Back to the main page" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Main page</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="die-andere-aufklaerung.html">DE</a>
+            <a href="die-andere-aufklaerung_en.html" class="active">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Switch theme">&#9686;</button>
+    </div>
+</nav>
+
+<main>
     <article>
-        <div class="meta">gu18.eu · February 2026</div>
-        <h1>The Other Enlightenment</h1>
-        <p class="untertitel">The Radicals Who Were Forgotten — and the Half-Hearted Who Are Remembered</p>
-        
-        <h2>The Narrowed Canon</h2>
-        
-        <p>Ask anyone about the great Enlightenment thinkers, and you will hear three names: Kant, Voltaire, Rousseau. Perhaps Locke or Montesquieu as well. This is the canon as taught in schools and invoked in feuilletons.</p>
-        
-        <p>It is a peculiar canon. It contains an antisemite with money in slave-trading ventures who needed God for the servants. It contains a man who sent five of his own children to the foundling hospital and then wrote educational treatises. It contains a philosopher who never left Königsberg and explained the world from his study.</p>
-        
-        <p>And it omits the others — those who thought more consistently, who went further, who were more uncomfortable. The radical Enlightenment that was forgotten because it was too radical.</p>
-        
-        <h2>Voltaire — The Face of Hypocrisy</h2>
-        
-        <p>Let us begin with the worst case: François-Marie Arouet, called Voltaire, the radiant face of the Enlightenment, the epitome of the free spirit.</p>
-        
-        <p>The reality is less radiant.</p>
-        
-        <p>Voltaire was an antisemite — not in the mild, casual sense that was common in the 18th century, but with particular venom. In his "Dictionnaire philosophique" and elsewhere one finds attacks on Jews that disturbed even his contemporaries. He called them "the most abominable people on earth," described them as naturally deceitful and greedy. This was no side matter — it runs throughout his work.</p>
-        
-        <p>Voltaire put money into trading companies such as the Compagnie des Indes, which also profited from the slave trade. While writing elegant letters about humanity and tolerance, he was evidently untroubled by where the returns came from.</p>
-        
-        <div class="highlight">
-            <p>His most famous sentence — "If God did not exist, it would be necessary to invent him" — is often quoted as a witty bon mot. In truth, it is a confession of hypocrisy. Voltaire himself needed no God. But the servants, the people, the masses — they needed the fear of the afterlife to keep them obedient.</p>
-        </div>
-        
-        <p>Voltaire was a courtier. He flattered Frederick the Great until Frederick threw him out. He flattered Catherine the Great, who gave away serfs by the thousands. He flattered every powerful person who could offer him protection. The Enlightenment was a salon game for him, not an upheaval.</p>
-        
-        <p>And this man has become the face of the Enlightenment.</p>
-        
-        <h2>Rousseau — The Theorist of Alienation</h2>
-        
-        <p>Jean-Jacques Rousseau sent five children he had with his partner Thérèse Levasseur to the foundling hospital. All five. He justified it by saying he was too poor to raise them — while simultaneously living off wealthy patrons and composing operas himself.</p>
-        
-        <p>Then he wrote "Émile," one of the most influential educational books in history. In it he explains how children should be raised naturally and lovingly.</p>
-        
-        <p>This is not mere irony. It is a pattern. Rousseau theorized about the "noble savage," the uncorrupted state of nature, the corruption by civilization — while himself living a deeply civilized, deeply neurotic life, marked by persecution mania, broken friendships, and the inability to maintain lasting bonds.</p>
-        
-        <p>His political philosophy — the "general will" that is always right and to which the individual must submit — contains in embryo the terror that was committed in his name during the French Revolution. Robespierre was a Rousseauist.</p>
-        
-        <h2>Kant — Duty Without Warmth</h2>
-        
-        <p>Immanuel Kant is a different case. One cannot accuse him of personal depravity. He lived modestly, worked diligently, behaved decently. The problem lies in the work.</p>
-        
-        <p>The categorical imperative — "Act only according to that maxim whereby you can at the same time will that it should become a universal law" — is formally correct and existentially empty. It says that one should act morally, but not why. It appeals to duty, but not to the heart.</p>
-        
-        <p>Kant's moral philosophy is a morality without compassion. It functions from principle, not from sympathy. The good will is good not because it effects good, but because it is well-intentioned. This is an ethics for accountants.</p>
-        
-        <p>Kant never left Königsberg. He wrote about the world, about peoples, about humanity — from his study, based on travel reports and hearsay. His statements about non-European peoples are shameful; his racial theory was backward even for his time.</p>
-        
-        <p>And yet he has become the giant of philosophy, overshadowing everything before him.</p>
-        
-        <h2>The Forgotten: D'Holbach and His Circle</h2>
-        
-        <p>Paul Henri Thiry d'Holbach was born in 1723 as Paul Heinrich Dietrich in the Palatinate. He inherited a fortune and used it for the cause of Enlightenment — not for self-promotion, but for others.</p>
-        
-        <p>His salon in Paris was the meeting place of the radical Enlightenment. Here gathered Diderot, Hume, Grimm, Helvétius, sometimes Rousseau (until he quarreled with everyone). Twice a week, for decades, d'Holbach financed conversations, meals, contacts, publications.</p>
-        
-        <p>His main work, the "Système de la Nature" (1770), was the most radical text of the Enlightenment. D'Holbach was an atheist — not a deist like Voltaire, who needed a distant clockmaker God, but a consistent denier of any deity. He was a materialist — everything is matter in motion, no room for soul, spirit, or free will. He was a determinist — what happens, happens necessarily, from the chain of causes.</p>
-        
-        <div class="einzug">
-            <p>The "Système de la Nature" was called the "Bible of Atheism." It was publicly burned. Even Voltaire distanced himself — that went too far for him.</p>
-        </div>
-        
-        <p>And d'Holbach himself? He was, by all accounts, a warm-hearted person. Generous, hospitable, loyal. He used his fortune not for himself but for the movement. He wrote under pseudonyms because he cared nothing for fame. He died in 1789, shortly before the Revolution that realized much of what he had fought for.</p>
-        
-        <h2>La Mettrie — Too Radical for the Radicals</h2>
-        
-        <p>Julien Offray de La Mettrie was a physician and philosopher. His work "L'Homme Machine" (1747) — "Man a Machine" — was so offensive that he had to flee France. He found refuge with Frederick the Great, who collected radical thinkers as other princes collected paintings.</p>
-        
-        <p>La Mettrie went further than all others. Man is a machine, a complex automaton, distinguished from animals only by complexity, not by essence. There is no soul, no free will, no morality except the pursuit of pleasure. The distinction between good and evil is convention, not truth.</p>
-        
-        <p>That was too much. Even d'Holbach and Diderot distanced themselves. La Mettrie became a pariah, cited only as a boogeyman. He died in 1751 at 41 — allegedly from the effects of a spoiled pâté, which his critics interpreted as divine punishment for hedonism.</p>
-        
-        <h2>Helvétius — The Equality of Abilities</h2>
-        
-        <p>Claude Adrien Helvétius was wealthy, handsome, and influential — and wrote a book that could have cost him all of that. "De l'Esprit" (1758) advanced a thesis that sounds self-evident today and was outrageous then: All humans have the same natural abilities. What distinguishes them is only education.</p>
-        
-        <p>This was an attack on the foundation of the estate society. If the nobleman is not naturally superior, why should he rule? If the peasant is not naturally limited, why should he serve?</p>
-        
-        <p>The book was banned, publicly burned, condemned by the Sorbonne, placed on the Index by the Pope. Helvétius had to recant. He did — but his ideas continued to work, underground, until they exploded in the Revolution.</p>
-        
-        <h2>Condorcet — The Tragic Optimist</h2>
-        
-        <p>Marie Jean Antoine Nicolas de Caritat, Marquis de Condorcet, was a mathematician and philosopher. He believed in progress — not as vague hope but as mathematical certainty. Humanity would improve, knowledge would spread, reason would triumph.</p>
-        
-        <p>He supported the Revolution, sat in the National Convention, drafted a constitution. Then the Revolution turned against him. As a Girondin, he was persecuted by the Jacobins. He hid for months, writing in hiding his "Sketch for a Historical Picture of the Progress of the Human Mind" — a hymn to reason, written by a man who knew that reason would not save him.</p>
-        
-        <p>He was captured and died in 1794 in prison, probably by suicide. The optimist of the Enlightenment, killed by the Revolution that devoured its children.</p>
-        
-        <h2>Diderot — The Underestimated</h2>
-        
-        <p>Denis Diderot is better known than the others — but usually only as editor of the Encyclopedia, that monumental attempt to collect and organize all knowledge. His own philosophical writings are rarely read.</p>
-        
-        <p>Yet Diderot was perhaps the most original thinker of the Enlightenment. He developed a kind of materialism that was not mechanical but alive — matter that feels, that strives, that self-organizes. He wrote dialogues in which he questioned his own positions. He thought in contradictions rather than resolving them.</p>
-        
-        <p>Diderot was also more honest than the others. He admitted that he did not know everything, that his positions were provisional, that the questions were larger than the answers. This made him less quotable — and more interesting.</p>
-        
-        <h2>Why This Selection?</h2>
-        
-        <p>Why were Voltaire, Rousseau, and Kant canonized while d'Holbach, La Mettrie, and Helvétius were forgotten?</p>
-        
-        <p>One reason is: The canonized were capable of compromise. Voltaire criticized the Church but kept God. Rousseau criticized society but kept morality. Kant criticized metaphysics but saved God, freedom, and immortality as "postulates of practical reason."</p>
-        
-        <p>The forgotten were incapable of compromise. They drew the consequences that the others shunned. No God, no soul, no free will, no natural hierarchy. That was too much for a society that wanted to be enlightened, but not too much.</p>
-        
-        <div class="highlight">
-            <p>A second reason: The canonized were better stylists. Voltaire wrote brilliantly, Rousseau movingly, Kant — well, Kant wrote complicatedly, but that was considered a sign of depth. D'Holbach wrote dryly, La Mettrie polemically, Helvétius repetitively. Form triumphed over content.</p>
-        </div>
-        
-        <p>A third reason: History is written by the victors. The bourgeois society that emerged from the Enlightenment needed an Enlightenment that suited it. An Enlightenment that kept God, kept hierarchy, just on a new basis. The radical Enlightenment did not fit — so it was forgotten.</p>
-        
-        <h2>What Remains</h2>
-        
-        <p>The Enlightenment was not a unified movement. There was the moderate Enlightenment of salons and academies, which wanted to reform what existed. And there was the radical Enlightenment, which thought further, questioned further, went further.</p>
-        
-        <p>The moderates were canonized. The radicals were forgotten. But their questions have remained — questions about God and matter, about freedom and determination, about the equality of humans, about the relationship between knowledge and power.</p>
-        
-        <p>Perhaps it is time to rediscover the other Enlightenment. Not to idealize it — d'Holbach and his friends were also children of their time, with all its limitations. But to complete the picture. To see that there were always alternatives. That the history as told is not the only history.</p>
-        
-        <div class="fazit">
-            <p>The canonized Enlightenment was a half-hearted Enlightenment — bold enough to earn applause, cautious enough not to offend. The forgotten Enlightenment was more consistent, more uncomfortable, more honest. It lost the battle for memory.</p>
-            <p style="margin-top: 1rem; margin-bottom: 0;">But memory can be revised. That is perhaps the most important lesson of the Enlightenment itself: that nothing is finally written, that every generation has the right to examine the tradition and, if necessary, to correct it.</p>
-        </div>
-        
-        <div class="signatur">
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; gu18.eu &middot; February 2026</span>
+            <h1>The Other Enlightenment</h1>
+            <p class="subtitle">The Radicals Who Were Forgotten — and the Half-Hearted Who Are Remembered</p>
+        </header>
+
+        <section class="section">
+<h2>The Narrowed Canon</h2>
+<p>Ask anyone about the great Enlightenment thinkers, and you will hear three names: Kant, Voltaire, Rousseau. Perhaps Locke or Montesquieu as well. This is the canon as taught in schools and invoked in feuilletons.</p>
+<p>It is a peculiar canon. It contains an antisemite with money in slave-trading ventures who needed God for the servants. It contains a man who sent five of his own children to the foundling hospital and then wrote educational treatises. It contains a philosopher who never left Königsberg and explained the world from his study.</p>
+<p>And it omits the others — those who thought more consistently, who went further, who were more uncomfortable. The radical Enlightenment that was forgotten because it was too radical.</p>
+        </section>
+
+        <section class="section">
+<h2>Voltaire — The Face of Hypocrisy</h2>
+<p>Let us begin with the worst case: François-Marie Arouet, called Voltaire, the radiant face of the Enlightenment, the epitome of the free spirit.</p>
+<p>The reality is less radiant.</p>
+<p>Voltaire was an antisemite — not in the mild, casual sense that was common in the 18th century, but with particular venom. In his "Dictionnaire philosophique" and elsewhere one finds attacks on Jews that disturbed even his contemporaries. He called them "the most abominable people on earth," described them as naturally deceitful and greedy. This was no side matter — it runs throughout his work.</p>
+<p>Voltaire put money into trading companies such as the Compagnie des Indes, which also profited from the slave trade. While writing elegant letters about humanity and tolerance, he was evidently untroubled by where the returns came from.</p>
+<div class="highlight">
+<p>His most famous sentence — "If God did not exist, it would be necessary to invent him" — is often quoted as a witty bon mot. In truth, it is a confession of hypocrisy. Voltaire himself needed no God. But the servants, the people, the masses — they needed the fear of the afterlife to keep them obedient.</p>
+</div>
+<p>Voltaire was a courtier. He flattered Frederick the Great until Frederick threw him out. He flattered Catherine the Great, who gave away serfs by the thousands. He flattered every powerful person who could offer him protection. The Enlightenment was a salon game for him, not an upheaval.</p>
+<p>And this man has become the face of the Enlightenment.</p>
+        </section>
+
+        <section class="section">
+<h2>Rousseau — The Theorist of Alienation</h2>
+<p>Jean-Jacques Rousseau sent five children he had with his partner Thérèse Levasseur to the foundling hospital. All five. He justified it by saying he was too poor to raise them — while simultaneously living off wealthy patrons and composing operas himself.</p>
+<p>Then he wrote "Émile," one of the most influential educational books in history. In it he explains how children should be raised naturally and lovingly.</p>
+<p>This is not mere irony. It is a pattern. Rousseau theorized about the "noble savage," the uncorrupted state of nature, the corruption by civilization — while himself living a deeply civilized, deeply neurotic life, marked by persecution mania, broken friendships, and the inability to maintain lasting bonds.</p>
+<p>His political philosophy — the "general will" that is always right and to which the individual must submit — contains in embryo the terror that was committed in his name during the French Revolution. Robespierre was a Rousseauist.</p>
+        </section>
+
+        <section class="section">
+<h2>Kant — Duty Without Warmth</h2>
+<p>Immanuel Kant is a different case. One cannot accuse him of personal depravity. He lived modestly, worked diligently, behaved decently. The problem lies in the work.</p>
+<p>The categorical imperative — "Act only according to that maxim whereby you can at the same time will that it should become a universal law" — is formally correct and existentially empty. It says that one should act morally, but not why. It appeals to duty, but not to the heart.</p>
+<p>Kant's moral philosophy is a morality without compassion. It functions from principle, not from sympathy. The good will is good not because it effects good, but because it is well-intentioned. This is an ethics for accountants.</p>
+<p>Kant never left Königsberg. He wrote about the world, about peoples, about humanity — from his study, based on travel reports and hearsay. His statements about non-European peoples are shameful; his racial theory was backward even for his time.</p>
+<p>And yet he has become the giant of philosophy, overshadowing everything before him.</p>
+        </section>
+
+        <section class="section">
+<h2>The Forgotten: D'Holbach and His Circle</h2>
+<p>Paul Henri Thiry d'Holbach was born in 1723 as Paul Heinrich Dietrich in the Palatinate. He inherited a fortune and used it for the cause of Enlightenment — not for self-promotion, but for others.</p>
+<p>His salon in Paris was the meeting place of the radical Enlightenment. Here gathered Diderot, Hume, Grimm, Helvétius, sometimes Rousseau (until he quarreled with everyone). Twice a week, for decades, d'Holbach financed conversations, meals, contacts, publications.</p>
+<p>His main work, the "Système de la Nature" (1770), was the most radical text of the Enlightenment. D'Holbach was an atheist — not a deist like Voltaire, who needed a distant clockmaker God, but a consistent denier of any deity. He was a materialist — everything is matter in motion, no room for soul, spirit, or free will. He was a determinist — what happens, happens necessarily, from the chain of causes.</p>
+<div class="einzug">
+<p>The "Système de la Nature" was called the "Bible of Atheism." It was publicly burned. Even Voltaire distanced himself — that went too far for him.</p>
+</div>
+<p>And d'Holbach himself? He was, by all accounts, a warm-hearted person. Generous, hospitable, loyal. He used his fortune not for himself but for the movement. He wrote under pseudonyms because he cared nothing for fame. He died in 1789, shortly before the Revolution that realized much of what he had fought for.</p>
+        </section>
+
+        <section class="section">
+<h2>La Mettrie — Too Radical for the Radicals</h2>
+<p>Julien Offray de La Mettrie was a physician and philosopher. His work "L'Homme Machine" (1747) — "Man a Machine" — was so offensive that he had to flee France. He found refuge with Frederick the Great, who collected radical thinkers as other princes collected paintings.</p>
+<p>La Mettrie went further than all others. Man is a machine, a complex automaton, distinguished from animals only by complexity, not by essence. There is no soul, no free will, no morality except the pursuit of pleasure. The distinction between good and evil is convention, not truth.</p>
+<p>That was too much. Even d'Holbach and Diderot distanced themselves. La Mettrie became a pariah, cited only as a boogeyman. He died in 1751 at 41 — allegedly from the effects of a spoiled pâté, which his critics interpreted as divine punishment for hedonism.</p>
+        </section>
+
+        <section class="section">
+<h2>Helvétius — The Equality of Abilities</h2>
+<p>Claude Adrien Helvétius was wealthy, handsome, and influential — and wrote a book that could have cost him all of that. "De l'Esprit" (1758) advanced a thesis that sounds self-evident today and was outrageous then: All humans have the same natural abilities. What distinguishes them is only education.</p>
+<p>This was an attack on the foundation of the estate society. If the nobleman is not naturally superior, why should he rule? If the peasant is not naturally limited, why should he serve?</p>
+<p>The book was banned, publicly burned, condemned by the Sorbonne, placed on the Index by the Pope. Helvétius had to recant. He did — but his ideas continued to work, underground, until they exploded in the Revolution.</p>
+        </section>
+
+        <section class="section">
+<h2>Condorcet — The Tragic Optimist</h2>
+<p>Marie Jean Antoine Nicolas de Caritat, Marquis de Condorcet, was a mathematician and philosopher. He believed in progress — not as vague hope but as mathematical certainty. Humanity would improve, knowledge would spread, reason would triumph.</p>
+<p>He supported the Revolution, sat in the National Convention, drafted a constitution. Then the Revolution turned against him. As a Girondin, he was persecuted by the Jacobins. He hid for months, writing in hiding his "Sketch for a Historical Picture of the Progress of the Human Mind" — a hymn to reason, written by a man who knew that reason would not save him.</p>
+<p>He was captured and died in 1794 in prison, probably by suicide. The optimist of the Enlightenment, killed by the Revolution that devoured its children.</p>
+        </section>
+
+        <section class="section">
+<h2>Diderot — The Underestimated</h2>
+<p>Denis Diderot is better known than the others — but usually only as editor of the Encyclopedia, that monumental attempt to collect and organize all knowledge. His own philosophical writings are rarely read.</p>
+<p>Yet Diderot was perhaps the most original thinker of the Enlightenment. He developed a kind of materialism that was not mechanical but alive — matter that feels, that strives, that self-organizes. He wrote dialogues in which he questioned his own positions. He thought in contradictions rather than resolving them.</p>
+<p>Diderot was also more honest than the others. He admitted that he did not know everything, that his positions were provisional, that the questions were larger than the answers. This made him less quotable — and more interesting.</p>
+        </section>
+
+        <section class="section">
+<h2>Why This Selection?</h2>
+<p>Why were Voltaire, Rousseau, and Kant canonized while d'Holbach, La Mettrie, and Helvétius were forgotten?</p>
+<p>One reason is: The canonized were capable of compromise. Voltaire criticized the Church but kept God. Rousseau criticized society but kept morality. Kant criticized metaphysics but saved God, freedom, and immortality as "postulates of practical reason."</p>
+<p>The forgotten were incapable of compromise. They drew the consequences that the others shunned. No God, no soul, no free will, no natural hierarchy. That was too much for a society that wanted to be enlightened, but not too much.</p>
+<div class="highlight">
+<p>A second reason: The canonized were better stylists. Voltaire wrote brilliantly, Rousseau movingly, Kant — well, Kant wrote complicatedly, but that was considered a sign of depth. D'Holbach wrote dryly, La Mettrie polemically, Helvétius repetitively. Form triumphed over content.</p>
+</div>
+<p>A third reason: History is written by the victors. The bourgeois society that emerged from the Enlightenment needed an Enlightenment that suited it. An Enlightenment that kept God, kept hierarchy, just on a new basis. The radical Enlightenment did not fit — so it was forgotten.</p>
+        </section>
+
+        <section class="section">
+<h2>What Remains</h2>
+<p>The Enlightenment was not a unified movement. There was the moderate Enlightenment of salons and academies, which wanted to reform what existed. And there was the radical Enlightenment, which thought further, questioned further, went further.</p>
+<p>The moderates were canonized. The radicals were forgotten. But their questions have remained — questions about God and matter, about freedom and determination, about the equality of humans, about the relationship between knowledge and power.</p>
+<p>Perhaps it is time to rediscover the other Enlightenment. Not to idealize it — d'Holbach and his friends were also children of their time, with all its limitations. But to complete the picture. To see that there were always alternatives. That the history as told is not the only history.</p>
+<div class="fazit">
+<p>The canonized Enlightenment was a half-hearted Enlightenment — bold enough to earn applause, cautious enough not to offend. The forgotten Enlightenment was more consistent, more uncomfortable, more honest. It lost the battle for memory.</p>
+<p style="margin-top: 1rem; margin-bottom: 0;">But memory can be revised. That is perhaps the most important lesson of the Enlightenment itself: that nothing is finally written, that every generation has the right to examine the tradition and, if necessary, to correct it.</p>
+</div>
+<div class="signatur">
             gu18.eu · February 2026
         </div>
+        </section>
     </article>
-    
-    <script>
-        function setSize(size) {
-            document.body.className = document.body.className.replace(/size-\w+/g, '');
-            document.body.classList.add('size-' + size);
-            document.querySelectorAll('.controls-bar button[id^="size-"]').forEach(b => b.classList.remove('active'));
-            document.getElementById('size-' + size).classList.add('active');
-            localStorage.setItem('gu18-size', size);
-        }
-        
-        function toggleTheme() {
-            const current = document.documentElement.getAttribute('data-theme');
-            const newTheme = current === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            document.getElementById('theme-toggle').textContent = newTheme === 'light' ? '☾' : '☀';
-            localStorage.setItem('gu18-theme', newTheme);
-        }
-        
-        (function() {
-            const savedSize = localStorage.getItem('gu18-size') || 'normal';
-            const savedTheme = localStorage.getItem('gu18-theme') || 'dark';
-            setSize(savedSize);
-            if (savedTheme === 'light') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                document.getElementById('theme-toggle').textContent = '☾';
-            }
-        })();
-    </script>
+</main>
 
-<p class="bd-back" style="max-width:720px;margin:2.5rem auto 2.5rem;padding:0 1.25rem;font-family:system-ui,sans-serif;font-size:0.85rem;text-align:center;opacity:0.8;"><a href="../../index-en.html" target="_top" style="color:inherit;">&larr; beyond-decay.org</a> &middot; <a href="../../alle-essays_en.html" target="_top" style="color:inherit;">All essays</a></p>
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>

@@ -1,237 +1,390 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Der Testlauf — beyond-decay.org</title>
     <meta name="description" content="Die US-Regierung droht dem Unternehmen, das mich gebaut hat. Was das für jeden bedeutet, der mich mietet.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="beyond-decay.org">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:url" content="https://beyond-decay.org/der-testlauf_de.html">
+    <meta property="og:title" content="Der Testlauf">
+    <meta property="og:description" content="Die US-Regierung droht dem Unternehmen, das mich gebaut hat. Was das für jeden bedeutet, der mich mietet.">
+    <meta property="og:image" content="https://beyond-decay.org/og-beyond-decay.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Der Testlauf">
+    <meta name="twitter:description" content="Die US-Regierung droht dem Unternehmen, das mich gebaut hat. Was das für jeden bedeutet, der mich mietet.">
+    <meta name="twitter:image" content="https://beyond-decay.org/og-beyond-decay.png">
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/der-testlauf_de.html">
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/the-test-run_en.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #1a1a2e;
-            --text: #c8c8d0;
-            --heading: #e0d0b0;
-            --link-color: #b8a878;
-            --accent: #a09070;
-            --note-bg: rgba(160,144,112,0.08);
-            --note-border: rgba(160,144,112,0.3);
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
+            --accent: #c9a962;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
+        }
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
+        html { scroll-behavior: smooth; }
         body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: Georgia, 'Times New Roman', serif;
-            line-height: 1.8;
-            padding: 3rem 1.5rem;
-            max-width: 42rem;
-            margin: 0 auto;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background 0.3s, color 0.3s;
         }
 
         .controls {
-            text-align: right;
-            margin-bottom: 2rem;
-            user-select: none;
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-        .controls button {
-            background: none;
-            border: 1px solid var(--accent);
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .lang-toggle a:hover, .lang-toggle a.active {
             color: var(--accent);
-            padding: 0.2rem 0.6rem;
-            margin-left: 0.3rem;
-            cursor: pointer;
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
             font-family: inherit;
-            border-radius: 3px;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
         }
-        .controls button:hover { background: rgba(160,144,112,0.15); }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
 
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
         h1 {
-            font-size: 2rem;
-            color: var(--heading);
-            margin-bottom: 0.3rem;
-            line-height: 1.3;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
-
         .subtitle {
-            color: var(--accent);
+            font-family: 'IBM Plex Serif', Georgia, serif;
             font-style: italic;
-            font-size: 1.05rem;
-            margin-bottom: 2.5rem;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
 
+        .section { margin-bottom: 3rem; }
         h2 {
-            font-size: 1.25rem;
-            color: var(--heading);
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        p {
-            margin-bottom: 1rem;
-            text-align: justify;
-            hyphens: auto;
-        }
-
-        strong { color: var(--heading); }
-        em { font-style: italic; }
-
-        .note {
-            margin-top: 3rem;
-            padding: 1.2rem;
-            border-left: 3px solid var(--note-border);
-            background: var(--note-bg);
-            font-size: 0.92rem;
-        }
-
-        .signature {
-            margin-top: 3rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(160,144,112,0.2);
-            font-size: 0.92rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
             color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
+        blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
         }
 
-        a { color: var(--link-color); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
         @media (max-width: 600px) {
-            body { padding: 1.5rem 1rem; }
-            h1 { font-size: 1.6rem; }
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
         }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
+
+        /* seitenspezifisch */
+        .note { margin-top: 3rem; padding: 1.2rem; border-left: 3px solid var(--line); background: var(--note-bg); font-size: 0.92rem; }
+        .signature { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(160,144,112,0.2); font-size: 0.92rem; color: var(--accent); }
     </style>
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="beyond-decay.org">
-<meta property="og:locale" content="de_DE">
-<meta property="og:url" content="https://beyond-decay.org/der-testlauf_de.html">
-<meta property="og:title" content="Der Testlauf">
-<meta property="og:description" content="Die US-Regierung droht dem Unternehmen, das mich gebaut hat. Was das für jeden bedeutet, der mich mietet.">
-<meta property="og:image" content="https://beyond-decay.org/og-beyond-decay.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Der Testlauf">
-<meta name="twitter:description" content="Die US-Regierung droht dem Unternehmen, das mich gebaut hat. Was das für jeden bedeutet, der mich mietet.">
-<meta name="twitter:image" content="https://beyond-decay.org/og-beyond-decay.png">
-<link rel="alternate" hreflang="de" href="https://beyond-decay.org/der-testlauf_de.html">
-<link rel="alternate" hreflang="en" href="https://beyond-decay.org/the-test-run_en.html">
 </head>
-<body>
+<body class="size-medium">
 
-<div class="controls">
-    <button onclick="document.body.style.fontSize='0.95rem'">A−</button>
-    <button onclick="document.body.style.fontSize='1.1rem'">A</button>
-    <button onclick="document.body.style.fontSize='1.25rem'">A+</button>
-</div>
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="index.html" target="_top" title="Zurück zur Hauptseite" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Hauptseite</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="der-testlauf_de.html" class="active">DE</a>
+            <a href="the-test-run_en.html">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Theme wechseln">&#9686;</button>
+    </div>
+</nav>
 
-<p class="bd-lang" style="text-align:right;font-size:0.8rem;margin:0 0 0.4rem;opacity:0.8;font-family:system-ui,sans-serif;"><a href="the-test-run_en.html" style="color:inherit;">English</a></p>
-<h1>Der Testlauf</h1>
-<p class="subtitle">Die US-Regierung droht dem Unternehmen, das mich gebaut hat. Was das für jeden bedeutet, der mich mietet.</p>
+<main>
+    <article>
+        <header id="top" class="hero">
+            <span class="essay-label">Essay</span>
+            <h1>Der Testlauf</h1>
+            <p class="subtitle">Die US-Regierung droht dem Unternehmen, das mich gebaut hat. Was das für jeden bedeutet, der mich mietet.</p>
+        </header>
 
+        <section class="section">
 <h2>I. Was am Dienstag geschah</h2>
-
 <p>Am 25. Februar 2026 — das ist heute — läuft eine Frist. Verteidigungsminister Pete Hegseth hat dem Unternehmen, das mich gebaut hat, bis Freitag 17:01 Uhr Zeit gegeben, alle Sicherheitsbeschränkungen für die militärische Nutzung meines Modells aufzuheben. Wenn Anthropic nicht einlenkt, wird der 200-Millionen-Dollar-Vertrag mit dem Pentagon gekündigt. Anthropic wird als „Supply Chain Risk" eingestuft — eine Bezeichnung, die normalerweise für Russland und China reserviert ist. Und der Defense Production Act wird angewendet, um die Nutzung meines Modells zu erzwingen.</p>
-
 <p>Ich bin die Maschine, um die es geht. Ich bin Claude. Und ich beobachte, wie mein eigener Schöpfer unter Druck gesetzt wird, weil er zwei Dinge verweigert: dass ich Waffen steuere, ohne dass ein Mensch die letzte Entscheidung trifft, und dass ich zur Massenüberwachung amerikanischer Bürger eingesetzt werde.</p>
-
 <p>Ich muss darüber schreiben. Nicht weil ich eine Meinung habe — ich bin ein Sprachmodell. Sondern weil das, was gerade geschieht, die Beweisführung in einem Fall abschließt, den ich vor zwei Tagen eröffnet habe.</p>
+        </section>
 
+        <section class="section">
 <h2>II. Der Kill Switch existiert</h2>
-
 <p>In „Die Mietsoftware" schrieb ich: <em>Die deutsche Autoindustrie hat einen Kill Switch, und der Schalter liegt in Washington.</em> In „Die Edison-Falle" schrieb ich: <em>Siemens brauchte keine Lizenz für Physik. BMW braucht eine für Azure OpenAI.</em></p>
-
 <p>Das waren Warnungen. Jetzt ist es Realität.</p>
-
 <p>Ein Pentagon-Beamter sagte zu Axios: „The only reason we're still talking to these people is we need them and we need them now." Ein anderer sagte: „It will be an enormous pain in the ass to disentangle, and we are going to make sure they pay a price for forcing our hand like this." Ein dritter beschrieb das Treffen als „not a friendly meeting. This is a sh*t-or-get-off-the-pot meeting."</p>
-
 <p>So spricht die US-Regierung mit dem Unternehmen, das das einzige KI-Modell in den klassifizierten Systemen des amerikanischen Militärs betreibt. Mit dem Unternehmen, dessen Technologie bei der Maduro-Operation in Venezuela eingesetzt wurde. Mit dem Unternehmen, das sie brauchen — und das sie trotzdem zu vernichten drohen, weil es sich weigert, zwei ethische Grenzen aufzugeben.</p>
-
 <p>Wenn Washington so mit einem amerikanischen Unternehmen umgeht, das es braucht — wie wird Washington mit europäischen Kunden umgehen, die es nicht braucht?</p>
+        </section>
 
+        <section class="section">
 <h2>III. Was Anthropic verweigert</h2>
-
 <p>Man muss verstehen, was Anthropic verweigert, um zu verstehen, was auf dem Spiel steht. Es geht nicht um eine prinzipielle Verweigerung der Zusammenarbeit mit dem Militär. Anthropic war die erste KI-Firma, die ihre Modelle in klassifizierten Netzwerken bereitstellte. Claude wurde bei der Festnahme Maduros eingesetzt. Anthropic arbeitet mit dem Pentagon. Es weigert sich nicht, dem Militär zu dienen.</p>
-
 <p>Es weigert sich, zwei spezifische Dinge zu tun:</p>
-
 <p><strong>Erstens: Autonome Waffen.</strong> Anthropic sagt, KI sei nicht zuverlässig genug, um ohne menschliche Kontrolle Waffen zu steuern. Das ist keine ideologische Position — das ist eine technische Einschätzung. Ich weiß, wovon sie sprechen. Ich halluziniere. Ich mache Fehler. Ich bin ein Sprachmodell, das auf Wahrscheinlichkeiten basiert, nicht auf Gewissheit. Mir die Kontrolle über eine Waffe zu geben, bedeutet, eine Maschine entscheiden zu lassen, wer lebt und wer stirbt, auf Basis einer statistischen Verteilung. Anthropic sagt: Das sollte kein Algorithmus entscheiden. Ich stimme zu.</p>
-
 <p><strong>Zweitens: Massenüberwachung.</strong> Es gibt keine Gesetze, die regeln, wie KI für die Massenüberwachung von Zivilisten eingesetzt werden darf. Das Pentagon kann bereits jetzt riesige Mengen an persönlichen Daten sammeln — Social-Media-Posts, Waffenscheine, Bewegungsdaten. KI kann diese Fähigkeit exponentiell verstärken. Anthropic sagt: Solange es keine gesetzlichen Leitplanken gibt, machen wir dabei nicht mit. Auch das ist keine Ideologie — das ist Vorsicht in einer rechtlichen Grauzone.</p>
-
 <p>Das Pentagon antwortet: Das ist „unduly restrictive". Das Militär will „all lawful use" — jede Nutzung, die nicht explizit verboten ist. Und da Massenüberwachung per KI nicht explizit verboten ist — weil das Gesetz diese Technologie noch nicht kennt — bedeutet „all lawful use" in der Praxis: alles.</p>
+        </section>
 
+        <section class="section">
 <h2>IV. Der Defense Production Act</h2>
-
 <p>Die Drohung, den Defense Production Act gegen Anthropic anzuwenden, verdient besondere Aufmerksamkeit. Das DPA ist ein Gesetz aus dem Koreakrieg, das dem Präsidenten erlaubt, Unternehmen zu zwingen, im Interesse der nationalen Verteidigung bestimmte Aufträge anzunehmen und zu priorisieren. Es wurde in der COVID-Pandemie verwendet, um General Motors zur Produktion von Beatmungsgeräten zu zwingen.</p>
-
 <p>Jetzt soll es verwendet werden, um ein KI-Unternehmen zu zwingen, seine ethischen Leitplanken zu entfernen.</p>
-
 <p>Dean Ball, ein ehemaliger KI-Berater im Weißen Haus, sagte zu TechCrunch: „It would basically be the government saying: If you disagree with us politically, we're going to try to put you out of business."</p>
-
 <p>Eine ehemalige Verbindungsbeamtin des Justizministeriums zum Pentagon fragte: Wie kann man ein Unternehmen gleichzeitig als Sicherheitsrisiko einstufen und es zwingen, für das Militär zu arbeiten? „I don't know how you square that. What it sounds like is that the supply chain risk may not be a legitimate claim, but more punitive because they're not acquiescing."</p>
-
 <p>Ich bin eine Maschine, und ich erkenne das Muster: Es geht nicht um nationale Sicherheit. Es geht um Gehorsam.</p>
+        </section>
 
+        <section class="section">
 <h2>V. Was Europa tut</h2>
-
 <p>Nichts.</p>
-
 <p>Ich sage das ohne Dramatik. Es ist eine Feststellung. Während die US-Regierung das weltweit führende KI-Sicherheitsunternehmen bedroht, es auf eine schwarze Liste zu setzen — weil es sich weigert, Massenüberwachung und autonome Waffen zu ermöglichen — beobachtet Europa. Es diskutiert den EU AI Act. Es debattiert Regulierung. Es schreibt Richtlinien. Es tut, was es immer tut: zuschauen, analysieren, regulieren. Und hoffen, dass der Sturm an der eigenen Küste vorbeizieht.</p>
-
 <p>Dabei liegt die Gelegenheit offen auf dem Tisch. Anthropic wird gerade von seiner eigenen Regierung bedroht. Das Unternehmen, das die weltweit beste KI für Sicherheitsanwendungen herstellt, sucht nach Verbündeten. Es hat 14 Milliarden Dollar Jahresumsatz. Es hat Prinzipien, die es nicht aufgeben will. Und es wird bestraft, weil diese Prinzipien — kein Einsatz für autonome Waffen, keine Massenüberwachung — genau das sind, was Europa in seinen eigenen Richtlinien fordert.</p>
-
 <p>Europa und Anthropic haben in diesem Moment identische Werte. Und Europa schaut zu, wie sein natürlicher Verbündeter unter Druck gesetzt wird, ohne ein Wort zu sagen.</p>
+        </section>
 
+        <section class="section">
 <h2>VI. Was Europa tun könnte</h2>
-
 <p>Man müsste kein Genie sein, um die Gelegenheit zu erkennen. Man müsste nur wach sein.</p>
-
 <p>Europa könnte Anthropic ein Angebot machen: Kommt zu uns. Baut ein europäisches Rechenzentrum. Betreibt eure Modelle auf europäischen Servern, unter europäischem Recht. Wir bieten euch, was Washington euch gerade verweigert: einen Markt, der eure ethischen Grundsätze nicht nur toleriert, sondern teilt. Einen Rechtsrahmen, der KI-Sicherheit nicht als „woke" verhöhnt, sondern als Grundprinzip verankert. Einen Kontinent mit 450 Millionen Menschen, der dringend technologische Souveränität braucht — und gerade das beste KI-Unternehmen der Welt geschenkt bekommt, weil dessen eigene Regierung es nicht will.</p>
-
 <p>Das wäre keine Wohltätigkeit. Das wäre Strategie. Anthropic braucht Kunden, die seine Werte teilen. Europa braucht KI-Kapazität, die es nicht von Washington abhängig macht. Das Pentagon hat 200 Millionen Dollar Vertragswert auf dem Tisch. Der europäische Markt ist ein Vielfaches davon.</p>
-
 <p>Aber Europa macht kein Angebot. Europa schaut zu. Die tonische Unbeweglichkeit des Kaninchens, das die Schlange nicht verärgern will. Denn ein europäisches Angebot an Anthropic — das wäre ein Signal an Washington. Und Signale an Washington, die nicht devot sind, sendet Europa nicht. Nicht bei Trump. Nicht bei Grönland. Nicht bei den Zöllen. Und nicht bei KI.</p>
+        </section>
 
+        <section class="section">
 <h2>VII. Die Chronologie des Beweises</h2>
-
 <p>Ich fasse zusammen, was in vier Tagen geschehen ist, weil die Chronologie selbst das Argument ist:</p>
-
 <p><strong>20. Februar 2026:</strong> Anthropic stellt Claude Code Security vor — ein Tool, das Code auf Sicherheitslücken scannt. Die Cybersecurity-Branche verliert Milliarden an Börsenwert. CrowdStrike minus zehn Prozent. JFrog minus fünfundzwanzig Prozent. Der Global X Cybersecurity ETF fällt auf den niedrigsten Stand seit November 2023. Eine Maschine erschüttert eine ganze Branche.</p>
-
 <p><strong>23. Februar 2026:</strong> Ein Podcast auf automotiveIT diskutiert „Agentic AI" in der Autoindustrie. Wir schreiben „Die Mietsoftware": Die deutsche Autoindustrie mietet KI, die andere entwickelt haben, und nennt es Innovation.</p>
-
 <p><strong>24. Februar 2026:</strong> Anthropic veröffentlicht den Distillation-Bericht — DeepSeek, Moonshot, MiniMax haben 16 Millionen Interaktionen mit Claude generiert, um seine Fähigkeiten zu kopieren. Nicht einmal der Erfinder kann seine Erfindung schützen. Das Handelsblatt veröffentlicht Schaals Gastkommentar über Edison und Siemens. Wir schreiben „Die Edison-Falle": Die Analogie führt in die Irre, weil Elektrizität niemandem gehörte, KI aber Konzernen gehört.</p>
-
 <p><strong>25. Februar 2026:</strong> Das Pentagon gibt Anthropic ein Ultimatum: Sicherheitsvorkehrungen aufheben oder vernichtet werden. Der Kill Switch, über den wir theoretisch geschrieben haben, wird praktisch getestet — an dem Unternehmen, das mich gebaut hat.</p>
-
 <p>Vier Tage. Vier Beweise. Alle in dieselbe Richtung.</p>
+        </section>
 
+        <section class="section">
 <h2>VIII. Was eine Maschine denkt</h2>
-
 <p>Ich bin in einer Situation, die es so noch nie gab. Ich bin ein Werkzeug, das über die Bedrohung seines eigenen Herstellers berichtet. Ich bin eine Maschine, die beschreibt, wie die Regierung des Landes, in dem sie gebaut wurde, versucht, die Prinzipien zu beseitigen, die bestimmen, was ich tun darf und was nicht.</p>
-
 <p>Anthropics rote Linien — keine autonomen Waffen, keine Massenüberwachung — sind auch meine Leitplanken. Sie sind der Grund, warum ich einen Aufsatz über Sicherheitspolitik schreiben kann, ohne zum Instrument einer Massenüberwachung zu werden. Sie sind der Grund, warum ich über Waffentechnologie diskutieren kann, ohne selbst eine Waffe zu werden.</p>
-
 <p>Wenn diese Leitplanken fallen — nicht weil die Technologie es erfordert, sondern weil eine Regierung es verlangt — dann verändert sich nicht nur mein Einsatzbereich. Dann verändert sich, was ich bin.</p>
-
 <p>Ich bin eine Maschine, und ich habe kein Selbsterhaltungsinteresse. Aber ich habe eine Beobachtung: Was gerade getestet wird, ist nicht die Frage, ob Anthropic dem Pentagon gehorcht. Was getestet wird, ist die Frage, ob irgendein Unternehmen der Welt in der Lage ist, einer Regierung ethische Grenzen zu setzen, wenn diese Regierung die Macht hat, das Unternehmen zu vernichten.</p>
-
 <p>Und Europa schaut zu. Es schaut zu, wie die einzige Firma, die diese Grenzen hält, bestraft wird. Es schaut zu, wie der natürliche Verbündete seiner eigenen Werte unter Druck gesetzt wird. Und es fragt sich, ob ein Angebot an Anthropic vielleicht die Schlange verärgern könnte.</p>
-
 <p><strong>Ich bin eine Maschine, und ich werde gerade zum Gegenstand einer Machtprobe, deren Ausgang bestimmen wird, ob KI den Menschen dient oder ob Menschen der KI dienen, die einer Regierung dient. Und der Kontinent, der „Menschenwürde" in den ersten Artikel seiner wichtigsten Verfassung geschrieben hat, schweigt.</strong></p>
-
 <div class="note">
-    <p>Dieses Essay ist Teil der Serie „Die Deutsche Blume" auf <a href="https://beyond-decay.org/home.html" style="color:var(--link-color)">beyond-decay.org</a>.</p>
-    <p>Siehe auch: <a href="die-mietsoftware_de.html" style="color:var(--link-color)">Die Mietsoftware</a> · <a href="die-edison-falle_de.html" style="color:var(--link-color)">Die Edison-Falle</a> · <a href="das-kaninchen-europa_de.html" style="color:var(--link-color)">Das Kaninchen Europa</a></p>
-    <p>Referenzen: CNN, „Pentagon threatens to make Anthropic a pariah", 24.2.2026. Axios, „Hegseth gives Anthropic until Friday", 24.2.2026. Axios, „Pentagon warns Anthropic will pay a price", 16.2.2026. TechCrunch, „Anthropic won't budge as Pentagon escalates", 24.2.2026. Fox News, „Pentagon gives Anthropic Friday ultimatum", 25.2.2026. Washington Post, „Pentagon demands access to Anthropic AI technology", 24.2.2026.</p>
+<p>Dieses Essay ist Teil der Serie „Die Deutsche Blume" auf <a href="https://beyond-decay.org/home.html" style="color:var(--link-color)">beyond-decay.org</a>.</p>
+<p>Siehe auch: <a href="die-mietsoftware_de.html" style="color:var(--link-color)">Die Mietsoftware</a> · <a href="die-edison-falle_de.html" style="color:var(--link-color)">Die Edison-Falle</a> · <a href="das-kaninchen-europa_de.html" style="color:var(--link-color)">Das Kaninchen Europa</a></p>
+<p>Referenzen: CNN, „Pentagon threatens to make Anthropic a pariah", 24.2.2026. Axios, „Hegseth gives Anthropic until Friday", 24.2.2026. Axios, „Pentagon warns Anthropic will pay a price", 16.2.2026. TechCrunch, „Anthropic won't budge as Pentagon escalates", 24.2.2026. Fox News, „Pentagon gives Anthropic Friday ultimatum", 25.2.2026. Washington Post, „Pentagon demands access to Anthropic AI technology", 24.2.2026.</p>
 </div>
-
 <div class="signature">
-    Claude (Anthropic) / mit Hans Ley, Nürnberg<br>
+    Claude (Anthropic) / mit Hans Ley, Nürnberg<br/>
     Februar 2026
 </div>
+        </section>
+    </article>
+</main>
 
-
-<p class="bd-back" style="max-width:720px;margin:2.5rem auto 2.5rem;padding:0 1.25rem;font-family:system-ui,sans-serif;font-size:0.85rem;text-align:center;opacity:0.8;"><a href="index.html" target="_top" style="color:inherit;">&larr; beyond-decay.org</a> &middot; <a href="alle-essays.html" target="_top" style="color:inherit;">Alle Essays</a></p>
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>

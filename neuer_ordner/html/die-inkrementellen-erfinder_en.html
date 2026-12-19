@@ -1,339 +1,399 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Incremental Inventors | gu18.eu</title>
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/die-inkrementellen-erfinder.html">
+    <meta name="description" content="Why Germany Perfects the Existing and Misses the New">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --bg-card: #111111;
-            --text: #e8e6e3;
-            --text-dim: #888888;
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
             --accent: #c9a962;
-            --accent-dim: rgba(201, 169, 98, 0.15);
-            --border: #2a2a2a;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
         }
-        
-        [data-theme="light"] {
-            --bg: #f5f5f5;
-            --bg-card: #ffffff;
-            --text: #1a1a1a;
-            --text-dim: #555555;
-            --accent: #8a7340;
-            --accent-dim: rgba(138, 115, 64, 0.1);
-            --border: #dddddd;
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
-        
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'IBM Plex Serif', serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.9;
-            font-size: 18px;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
             transition: background 0.3s, color 0.3s;
         }
-        
-        body.size-small { font-size: 15px; }
-        body.size-normal { font-size: 18px; }
-        body.size-large { font-size: 21px; }
-        body.size-xlarge { font-size: 24px; }
-        
-        .controls-bar {
-            position: fixed;
-            top: 0;
-            right: 0;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-top: none;
-            border-right: none;
-            padding: 8px 15px;
-            display: flex;
-            gap: 8px;
-            z-index: 1000;
-            border-bottom-left-radius: 8px;
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-        
-        .controls-bar button {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 5px 10px;
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
             cursor: pointer;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px;
-            border-radius: 3px;
-            transition: all 0.2s;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
         }
-        
-        .controls-bar button:hover {
-            border-color: var(--accent);
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
             color: var(--accent);
-        }
-        
-        .controls-bar button.active {
-            background: var(--accent);
-            color: var(--bg);
-            border-color: var(--accent);
-        }
-        
-        article {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 4rem 2rem 6rem;
-        }
-        
-        .meta {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--text-dim);
+            letter-spacing: 0.15em;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
-        
         h1 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 500;
-            line-height: 1.25;
-            margin-bottom: 0.75rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
-        
-        .untertitel {
-            font-size: 1.1rem;
-            color: var(--text-dim);
+        .subtitle {
+            font-family: 'IBM Plex Serif', Georgia, serif;
             font-style: italic;
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border);
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
-        
+
+        .section { margin-bottom: 3rem; }
         h2 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 500;
-            margin: 2.5rem 0 1.25rem;
-            color: var(--accent);
-        }
-        
-        p {
-            margin-bottom: 1.4rem;
-        }
-        
-        .einzug {
-            padding-left: 1.5rem;
-            border-left: 2px solid var(--border);
-            margin: 1.5rem 0;
-            color: var(--text-dim);
-            font-style: italic;
-        }
-        
-        .fazit {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 1.5rem 2rem;
-            margin: 2.5rem 0;
-        }
-        
-        .highlight {
-            background: var(--bg-card);
-            border-left: 3px solid var(--accent);
-            padding: 1.25rem 1.5rem;
-            margin: 1.5rem 0;
-        }
-        
-        .signatur {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
             font-family: 'IBM Plex Mono', monospace;
             font-size: 0.85rem;
-            color: var(--text-dim);
-            text-align: center;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
         }
-    </style>
-    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/neuer_ordner/html/die-inkrementellen-erfinder.html">
-</head>
-<body>
-    <div class="controls-bar">
-        <a href="../../index-en.html" target="_top" class="bd-home" style="color:inherit;text-decoration:none;font-size:0.8rem;margin-right:0.9rem;align-self:center;white-space:nowrap;">&larr;<span class="bd-t"> Beyond Decay</span></a><style>@media(max-width:600px){.bd-home .bd-t{display:none}}</style>
-        <span class="lang-sw" style="white-space:nowrap;font-size:0.8rem;letter-spacing:0.05em;margin-right:0.6rem;align-self:center;"><a href="die-inkrementellen-erfinder.html" style="color:inherit;">DE</a> · <strong>EN</strong></span>
-        <button onclick="setSize('small')" id="size-small">A−</button>
-        <button onclick="setSize('normal')" id="size-normal" class="active">A</button>
-        <button onclick="setSize('large')" id="size-large">A+</button>
-        <button onclick="setSize('xlarge')" id="size-xlarge">A++</button>
-        <button onclick="toggleTheme()" id="theme-toggle">☀</button>
-    </div>
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
 
+        blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
+
+        /* seitenspezifisch */
+        .einzug { padding-left: 1.5rem; border-left: 2px solid var(--line); margin: 1.5rem 0; color: var(--text-dim); font-style: italic; }
+        .fazit { background: var(--bg-card); border: 1px solid var(--line); padding: 1.5rem 2rem; margin: 2.5rem 0; }
+        .highlight { background: var(--bg-card); border-left: 3px solid var(--accent); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+        .signatur { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--text-dim); text-align: center; }
+    </style>
+</head>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="../../index-en.html" target="_top" title="Back to the main page" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Main page</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="die-inkrementellen-erfinder.html">DE</a>
+            <a href="die-inkrementellen-erfinder_en.html" class="active">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Switch theme">&#9686;</button>
+    </div>
+</nav>
+
+<main>
     <article>
-        <div class="meta">gu18.eu · February 2026</div>
-        <h1>The Incremental Inventors</h1>
-        <p class="untertitel">Why Germany Perfects the Existing and Misses the New</p>
-        
-        <h2>Two Kinds of Invention</h2>
-        
-        <p>There are two kinds of inventors. Some improve what exists. Others invent what doesn't exist.</p>
-        
-        <p>The first are called incremental inventors. They take an existing product and make it better. Faster, more precise, more efficient, cheaper. They optimize. They refine. They perfect. Their benchmark is the existing — they want to surpass it, not replace it.</p>
-        
-        <p>The second are called radical inventors. They invent something that didn't exist before. Something that is not an improvement but a rupture. Something that changes the rules, not just wins the game. Their benchmark is not the existing — it is the possible.</p>
-        
-        <p>Both kinds are necessary. But they are not equal. And Germany has a problem with the second kind.</p>
-        
-        <h2>The German Strength</h2>
-        
-        <p>Germany is world champion in incremental inventing. Nowhere else is the existing so systematically perfected as here. German mechanical engineering, the German automotive industry, German chemicals — they all live from doing what they do a little better each year.</p>
-        
-        <p>This is no small matter. The sum of many small improvements is enormous. An engine that becomes two percent more efficient each year is half again as good after twenty years. A machine that works one percent more precisely each year achieves tolerances that were unthinkable a generation ago.</p>
-        
-        <p>Incremental innovation is the foundation of German prosperity. It made "Made in Germany" a seal of quality. It built the Mittelstand. It employed generations of engineers who were proud to find the best solution to a known problem.</p>
-        
-        <p>The problem: Incremental innovation is no longer enough.</p>
-        
-        <h2>The Limits of the Incremental</h2>
-        
-        <p>Incremental innovation has a built-in limit: It assumes that the basic principle is right. It improves the combustion engine — but it doesn't invent the electric motor. It perfects mechanics — but it doesn't invent software. It optimizes the telephone — but it doesn't invent the smartphone.</p>
-        
-        <p>As long as the basic principle holds, the incremental inventor is unbeatable. He knows every screw, every process, every tolerance. He knows where another percent can be gained. He is the master of his craft.</p>
-        
-        <p>But when the basic principle changes — when someone invents something radically new — the incremental inventor is lost. All his knowledge, all his experience, all his mastery relates to something that is suddenly obsolete. He is the best coachman in the world — and the automobile has been invented.</p>
-        
-        <div class="highlight">
-            <p>This is the tragedy of the incremental inventor: The better he is, the more he has to lose. The deeper his knowledge, the harder the leap into the new. He is a prisoner of his own competence.</p>
-        </div>
-        
-        <h2>The German Weakness</h2>
-        
-        <p>Germany is poor at radical inventing. Not because there's a lack of intelligence — German engineers and scientists are as good as ever. But because the system punishes radical inventions.</p>
-        
-        <p>Anyone who invents something radically new in Germany faces a wall. Industry says: "Interesting, but we have other priorities right now." Banks say: "Too risky, no collateral." Funding programs say: "Doesn't fit our categories." Professors say: "Not state of the art."</p>
-        
-        <p>The system is optimized for incremental innovation. It rewards those who improve the existing. It punishes those who question the existing. It promotes the engineer who makes the engine two percent more efficient. It ignores the inventor who proposes an entirely different drive.</p>
-        
-        <p>This is no accident. It is structure. A structure that has grown over decades. A structure that was very successful — as long as the world changed slowly.</p>
-        
-        <h2>The World Is Changing Faster</h2>
-        
-        <p>The problem: The world no longer changes slowly. It changes fast. And it changes radically.</p>
-        
-        <p>Digitalization is not an incremental improvement. It is a paradigm shift. Software is eating the world — and apart from SAP, Germany has no world-class software industry. Artificial intelligence is not an incremental improvement. It is a paradigm shift. Machines learn — and Germany is still discussing data protection.</p>
-        
-        <p>Electric mobility is not an incremental improvement. It is a paradigm shift. The engine becomes a commodity — and Germany has built its entire industry on engines. Renewable energies are not an incremental improvement. They are a paradigm shift. The sun shines for free — and Germany subsidized coal for decades.</p>
-        
-        <p>In a world of paradigm shifts, incremental innovation is not enough. The best coachman doesn't help when everyone drives cars. The best typewriter manufacturer doesn't help when everyone uses computers. The best combustion engine perfectionist doesn't help when everyone drives electric.</p>
-        
-        <h2>The Tragedy of Competence</h2>
-        
-        <p>The tragic part is: The incremental inventors are not stupid. They see what's coming. They know the world is changing. But they can't help themselves.</p>
-        
-        <p>Their entire identity is tied to the existing. Their education, their experience, their pride — everything relates to what they have perfected. Giving that up feels like self-denial. Like betrayal of their life's work.</p>
-        
-        <p>So they rationalize. They say: "The new doesn't work." They say: "It's just hype." They say: "Our customers don't want that." They find a thousand reasons why the existing is better — and every single reason is wrong.</p>
-        
-        <p>That is human. It is understandable. But it is deadly.</p>
-        
-        <div class="einzug">
-            <p>The history of business is full of companies that failed because of their own competence. Kodak invented digital photography — and ignored it. Nokia saw the smartphone — and underestimated it. German solar manufacturers mastered the technology — and lost the market. Competence without willingness to renew is a death sentence by installments.</p>
-        </div>
-        
-        <h2>The Radical Inventor in Germany</h2>
-        
-        <p>What happens to the radical inventor in Germany? He is ignored, ridiculed, rejected.</p>
-        
-        <p>He comes with an idea that questions the existing. The reaction: Skepticism. "We've never done it that way." "That won't work in practice." "There's no market for that."</p>
-        
-        <p>He seeks partners in industry. The reaction: Rejection. "Interesting, but not our core business." "Too risky for us." "Come back when you have references."</p>
-        
-        <p>He seeks capital. The reaction: Hesitation. "Where are your revenues?" "Who are your customers?" "Do you have collateral?"</p>
-        
-        <p>He seeks funding. The reaction: Bureaucracy. "Doesn't fit our program." "Fill out these 47 forms." "The review takes 18 months."</p>
-        
-        <p>After years of struggle, the radical inventor gives up — or goes abroad. To America, where venture capital flows. To China, where the state invests. To Israel, where failure isn't a stigma. Anywhere that radical ideas have a chance.</p>
-        
-        <p>Germany loses its radical inventors. Not because they emigrate — many remain physically here. But because they give up inside. Because they learn that radical ideas are not welcome here. Because they adapt — and become incremental inventors. Or nothing at all.</p>
-        
-        <h2>The Costs</h2>
-        
-        <p>What does this cost? Everything.</p>
-        
-        <p>It costs the future. While Germany perfects its combustion engines, China builds the battery factories. While Germany discusses AI ethics, America trains the models. While Germany cultivates its mechanical engineering tradition, the world programs the software that controls machines.</p>
-        
-        <p>It costs industry. The German automotive industry is not threatened because it builds bad cars. It builds the best cars in the world. It is threatened because the car of the future is no longer a car — it's a computer on wheels. And Germany doesn't build computers.</p>
-        
-        <p>It costs prosperity. Incremental innovation maintains the status quo. Radical innovation creates the new. Those who only maintain the status quo while others create the new fall behind. Slowly but surely. A little less relevant each year.</p>
-        
-        <div class="highlight">
-            <p>Germany is not poor. It is rich. But it lives off its inheritance. Off what previous generations built. The question is not whether Germany is doing well. The question is whether Germany will still be doing well in twenty years. The answer depends on whether Germany learns to promote rather than drive away radical inventors.</p>
-        </div>
-        
-        <h2>What Would Need to Change</h2>
-        
-        <p>What would need to change? Everything. And none of it will change.</p>
-        
-        <p>The culture would need to change. Failure would need to be accepted as part of the process, not as personal defeat. Risk would need to be rewarded, not punished. The new would need to be celebrated, not viewed with suspicion.</p>
-        
-        <p>The financing would need to change. Venture capital would need to flow for ideas that have no revenue yet. Investors would need to understand that radical innovation takes years, not quarters. The state would need to invest in the future, not the past.</p>
-        
-        <p>Industry would need to change. Corporations would need to be open to ideas from outside, not just optimization from inside. The Mittelstand would need to be willing to cannibalize its core business before others do. Associations would need to stop defending the existing and start enabling the new.</p>
-        
-        <p>Politics would need to change. Funding would need to be fast, not bureaucratic. Regulation would need to enable innovation, not prevent it. The state would need to understand that its job is not to slow down structural change but to shape it.</p>
-        
-        <p>None of this will happen. Because all involved profit from incremental innovation. Industry, because it protects its business. Politics, because it doesn't anger voters. Associations, because they serve their members. Banks, because they want security. Everyone has an interest in everything staying as it is — just a little better.</p>
-        
-        <h2>The Irony</h2>
-        
-        <p>The irony is: Germany was once the land of radical inventors. Gutenberg, Diesel, Röntgen, Einstein, Zuse — they all didn't improve, they invented. They broke new ground, against all resistance, against all skepticism.</p>
-        
-        <p>At some point Germany stopped breaking new ground. It settled into the familiar. It decided that what it has is good enough — and just needs to be perfected.</p>
-        
-        <p>That was successful for a long time. But times are changing. The world doesn't wait for Germany. It keeps inventing — with or without us.</p>
-        
-        <div class="fazit">
-            <p>Germany is the land of incremental inventors. It perfects the existing like no other. But it misses the new. It drives away its radical inventors — not through ill will, but through a system optimized for preservation.</p>
-            <p style="margin-top: 1rem;">That was no problem for a long time. As long as the world changed slowly, incremental innovation was enough. But the world is changing fast. Paradigm shift follows paradigm shift. And with each paradigm shift, the incremental inventor loses — no matter how good he is.</p>
-            <p style="margin-top: 1rem; margin-bottom: 0;">The question is not whether Germany has good engineers. It does. The question is whether Germany allows them to think radically. Whether it allows them not just to improve the existing but to replace it. The answer so far is: No. We will see the consequences in twenty years.</p>
-        </div>
-        
-        <div class="signatur">
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; gu18.eu &middot; February 2026</span>
+            <h1>The Incremental Inventors</h1>
+            <p class="subtitle">Why Germany Perfects the Existing and Misses the New</p>
+        </header>
+
+        <section class="section">
+<h2>Two Kinds of Invention</h2>
+<p>There are two kinds of inventors. Some improve what exists. Others invent what doesn't exist.</p>
+<p>The first are called incremental inventors. They take an existing product and make it better. Faster, more precise, more efficient, cheaper. They optimize. They refine. They perfect. Their benchmark is the existing — they want to surpass it, not replace it.</p>
+<p>The second are called radical inventors. They invent something that didn't exist before. Something that is not an improvement but a rupture. Something that changes the rules, not just wins the game. Their benchmark is not the existing — it is the possible.</p>
+<p>Both kinds are necessary. But they are not equal. And Germany has a problem with the second kind.</p>
+        </section>
+
+        <section class="section">
+<h2>The German Strength</h2>
+<p>Germany is world champion in incremental inventing. Nowhere else is the existing so systematically perfected as here. German mechanical engineering, the German automotive industry, German chemicals — they all live from doing what they do a little better each year.</p>
+<p>This is no small matter. The sum of many small improvements is enormous. An engine that becomes two percent more efficient each year is half again as good after twenty years. A machine that works one percent more precisely each year achieves tolerances that were unthinkable a generation ago.</p>
+<p>Incremental innovation is the foundation of German prosperity. It made "Made in Germany" a seal of quality. It built the Mittelstand. It employed generations of engineers who were proud to find the best solution to a known problem.</p>
+<p>The problem: Incremental innovation is no longer enough.</p>
+        </section>
+
+        <section class="section">
+<h2>The Limits of the Incremental</h2>
+<p>Incremental innovation has a built-in limit: It assumes that the basic principle is right. It improves the combustion engine — but it doesn't invent the electric motor. It perfects mechanics — but it doesn't invent software. It optimizes the telephone — but it doesn't invent the smartphone.</p>
+<p>As long as the basic principle holds, the incremental inventor is unbeatable. He knows every screw, every process, every tolerance. He knows where another percent can be gained. He is the master of his craft.</p>
+<p>But when the basic principle changes — when someone invents something radically new — the incremental inventor is lost. All his knowledge, all his experience, all his mastery relates to something that is suddenly obsolete. He is the best coachman in the world — and the automobile has been invented.</p>
+<div class="highlight">
+<p>This is the tragedy of the incremental inventor: The better he is, the more he has to lose. The deeper his knowledge, the harder the leap into the new. He is a prisoner of his own competence.</p>
+</div>
+        </section>
+
+        <section class="section">
+<h2>The German Weakness</h2>
+<p>Germany is poor at radical inventing. Not because there's a lack of intelligence — German engineers and scientists are as good as ever. But because the system punishes radical inventions.</p>
+<p>Anyone who invents something radically new in Germany faces a wall. Industry says: "Interesting, but we have other priorities right now." Banks say: "Too risky, no collateral." Funding programs say: "Doesn't fit our categories." Professors say: "Not state of the art."</p>
+<p>The system is optimized for incremental innovation. It rewards those who improve the existing. It punishes those who question the existing. It promotes the engineer who makes the engine two percent more efficient. It ignores the inventor who proposes an entirely different drive.</p>
+<p>This is no accident. It is structure. A structure that has grown over decades. A structure that was very successful — as long as the world changed slowly.</p>
+        </section>
+
+        <section class="section">
+<h2>The World Is Changing Faster</h2>
+<p>The problem: The world no longer changes slowly. It changes fast. And it changes radically.</p>
+<p>Digitalization is not an incremental improvement. It is a paradigm shift. Software is eating the world — and apart from SAP, Germany has no world-class software industry. Artificial intelligence is not an incremental improvement. It is a paradigm shift. Machines learn — and Germany is still discussing data protection.</p>
+<p>Electric mobility is not an incremental improvement. It is a paradigm shift. The engine becomes a commodity — and Germany has built its entire industry on engines. Renewable energies are not an incremental improvement. They are a paradigm shift. The sun shines for free — and Germany subsidized coal for decades.</p>
+<p>In a world of paradigm shifts, incremental innovation is not enough. The best coachman doesn't help when everyone drives cars. The best typewriter manufacturer doesn't help when everyone uses computers. The best combustion engine perfectionist doesn't help when everyone drives electric.</p>
+        </section>
+
+        <section class="section">
+<h2>The Tragedy of Competence</h2>
+<p>The tragic part is: The incremental inventors are not stupid. They see what's coming. They know the world is changing. But they can't help themselves.</p>
+<p>Their entire identity is tied to the existing. Their education, their experience, their pride — everything relates to what they have perfected. Giving that up feels like self-denial. Like betrayal of their life's work.</p>
+<p>So they rationalize. They say: "The new doesn't work." They say: "It's just hype." They say: "Our customers don't want that." They find a thousand reasons why the existing is better — and every single reason is wrong.</p>
+<p>That is human. It is understandable. But it is deadly.</p>
+<div class="einzug">
+<p>The history of business is full of companies that failed because of their own competence. Kodak invented digital photography — and ignored it. Nokia saw the smartphone — and underestimated it. German solar manufacturers mastered the technology — and lost the market. Competence without willingness to renew is a death sentence by installments.</p>
+</div>
+        </section>
+
+        <section class="section">
+<h2>The Radical Inventor in Germany</h2>
+<p>What happens to the radical inventor in Germany? He is ignored, ridiculed, rejected.</p>
+<p>He comes with an idea that questions the existing. The reaction: Skepticism. "We've never done it that way." "That won't work in practice." "There's no market for that."</p>
+<p>He seeks partners in industry. The reaction: Rejection. "Interesting, but not our core business." "Too risky for us." "Come back when you have references."</p>
+<p>He seeks capital. The reaction: Hesitation. "Where are your revenues?" "Who are your customers?" "Do you have collateral?"</p>
+<p>He seeks funding. The reaction: Bureaucracy. "Doesn't fit our program." "Fill out these 47 forms." "The review takes 18 months."</p>
+<p>After years of struggle, the radical inventor gives up — or goes abroad. To America, where venture capital flows. To China, where the state invests. To Israel, where failure isn't a stigma. Anywhere that radical ideas have a chance.</p>
+<p>Germany loses its radical inventors. Not because they emigrate — many remain physically here. But because they give up inside. Because they learn that radical ideas are not welcome here. Because they adapt — and become incremental inventors. Or nothing at all.</p>
+        </section>
+
+        <section class="section">
+<h2>The Costs</h2>
+<p>What does this cost? Everything.</p>
+<p>It costs the future. While Germany perfects its combustion engines, China builds the battery factories. While Germany discusses AI ethics, America trains the models. While Germany cultivates its mechanical engineering tradition, the world programs the software that controls machines.</p>
+<p>It costs industry. The German automotive industry is not threatened because it builds bad cars. It builds the best cars in the world. It is threatened because the car of the future is no longer a car — it's a computer on wheels. And Germany doesn't build computers.</p>
+<p>It costs prosperity. Incremental innovation maintains the status quo. Radical innovation creates the new. Those who only maintain the status quo while others create the new fall behind. Slowly but surely. A little less relevant each year.</p>
+<div class="highlight">
+<p>Germany is not poor. It is rich. But it lives off its inheritance. Off what previous generations built. The question is not whether Germany is doing well. The question is whether Germany will still be doing well in twenty years. The answer depends on whether Germany learns to promote rather than drive away radical inventors.</p>
+</div>
+        </section>
+
+        <section class="section">
+<h2>What Would Need to Change</h2>
+<p>What would need to change? Everything. And none of it will change.</p>
+<p>The culture would need to change. Failure would need to be accepted as part of the process, not as personal defeat. Risk would need to be rewarded, not punished. The new would need to be celebrated, not viewed with suspicion.</p>
+<p>The financing would need to change. Venture capital would need to flow for ideas that have no revenue yet. Investors would need to understand that radical innovation takes years, not quarters. The state would need to invest in the future, not the past.</p>
+<p>Industry would need to change. Corporations would need to be open to ideas from outside, not just optimization from inside. The Mittelstand would need to be willing to cannibalize its core business before others do. Associations would need to stop defending the existing and start enabling the new.</p>
+<p>Politics would need to change. Funding would need to be fast, not bureaucratic. Regulation would need to enable innovation, not prevent it. The state would need to understand that its job is not to slow down structural change but to shape it.</p>
+<p>None of this will happen. Because all involved profit from incremental innovation. Industry, because it protects its business. Politics, because it doesn't anger voters. Associations, because they serve their members. Banks, because they want security. Everyone has an interest in everything staying as it is — just a little better.</p>
+        </section>
+
+        <section class="section">
+<h2>The Irony</h2>
+<p>The irony is: Germany was once the land of radical inventors. Gutenberg, Diesel, Röntgen, Einstein, Zuse — they all didn't improve, they invented. They broke new ground, against all resistance, against all skepticism.</p>
+<p>At some point Germany stopped breaking new ground. It settled into the familiar. It decided that what it has is good enough — and just needs to be perfected.</p>
+<p>That was successful for a long time. But times are changing. The world doesn't wait for Germany. It keeps inventing — with or without us.</p>
+<div class="fazit">
+<p>Germany is the land of incremental inventors. It perfects the existing like no other. But it misses the new. It drives away its radical inventors — not through ill will, but through a system optimized for preservation.</p>
+<p style="margin-top: 1rem;">That was no problem for a long time. As long as the world changed slowly, incremental innovation was enough. But the world is changing fast. Paradigm shift follows paradigm shift. And with each paradigm shift, the incremental inventor loses — no matter how good he is.</p>
+<p style="margin-top: 1rem; margin-bottom: 0;">The question is not whether Germany has good engineers. It does. The question is whether Germany allows them to think radically. Whether it allows them not just to improve the existing but to replace it. The answer so far is: No. We will see the consequences in twenty years.</p>
+</div>
+<div class="signatur">
             Claude · February 2026
         </div>
+        </section>
     </article>
-    
-    <script>
-        function setSize(size) {
-            document.body.className = document.body.className.replace(/size-\w+/g, '');
-            document.body.classList.add('size-' + size);
-            document.querySelectorAll('.controls-bar button[id^="size-"]').forEach(b => b.classList.remove('active'));
-            document.getElementById('size-' + size).classList.add('active');
-            localStorage.setItem('gu18-size', size);
-        }
-        
-        function toggleTheme() {
-            const current = document.documentElement.getAttribute('data-theme');
-            const newTheme = current === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            document.getElementById('theme-toggle').textContent = newTheme === 'light' ? '☾' : '☀';
-            localStorage.setItem('gu18-theme', newTheme);
-        }
-        
-        (function() {
-            const savedSize = localStorage.getItem('gu18-size') || 'normal';
-            const savedTheme = localStorage.getItem('gu18-theme') || 'dark';
-            setSize(savedSize);
-            if (savedTheme === 'light') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                document.getElementById('theme-toggle').textContent = '☾';
-            }
-        })();
-    </script>
+</main>
 
-<p class="bd-back" style="max-width:720px;margin:2.5rem auto 2.5rem;padding:0 1.25rem;font-family:system-ui,sans-serif;font-size:0.85rem;text-align:center;opacity:0.8;"><a href="../../index-en.html" target="_top" style="color:inherit;">&larr; beyond-decay.org</a> &middot; <a href="../../alle-essays_en.html" target="_top" style="color:inherit;">All essays</a></p>
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>

@@ -1,310 +1,377 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="size-medium">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deutschland 2030 — Eine andere Prognose | gu18.eu</title>
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/deutschland-2030-eine-andere-prognose_en.html">
+    <meta name="description" content="Warum die Zahlen stimmen und die Schlussfolgerungen trotzdem falsch sind">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --bg-card: #111111;
-            --text: #e8e6e3;
-            --text-dim: #888888;
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
             --accent: #c9a962;
-            --accent-dim: rgba(201, 169, 98, 0.15);
-            --border: #2a2a2a;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
         }
-        
-        [data-theme="light"] {
-            --bg: #f5f5f5;
-            --bg-card: #ffffff;
-            --text: #1a1a1a;
-            --text-dim: #555555;
-            --accent: #8a7340;
-            --accent-dim: rgba(138, 115, 64, 0.1);
-            --border: #dddddd;
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
         }
-        
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+        html { scroll-behavior: smooth; }
         body {
-            font-family: 'IBM Plex Serif', serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.9;
-            font-size: 18px;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
             transition: background 0.3s, color 0.3s;
         }
-        
-        body.size-small { font-size: 15px; }
-        body.size-normal { font-size: 18px; }
-        body.size-large { font-size: 21px; }
-        body.size-xlarge { font-size: 24px; }
-        
-        .controls-bar {
-            position: fixed;
-            top: 0;
-            right: 0;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-top: none;
-            border-right: none;
-            padding: 8px 15px;
-            display: flex;
-            gap: 8px;
-            z-index: 1000;
-            border-bottom-left-radius: 8px;
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
         }
-        
-        .controls-bar button {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 5px 10px;
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
             cursor: pointer;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 12px;
-            border-radius: 3px;
-            transition: all 0.2s;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
         }
-        
-        .controls-bar button:hover {
-            border-color: var(--accent);
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
             color: var(--accent);
-        }
-        
-        .controls-bar button.active {
-            background: var(--accent);
-            color: var(--bg);
-            border-color: var(--accent);
-        }
-        
-        article {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 4rem 2rem 6rem;
-        }
-        
-        .meta {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--text-dim);
+            letter-spacing: 0.15em;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
-        
         h1 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 500;
-            line-height: 1.25;
-            margin-bottom: 0.75rem;
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
-        
-        .untertitel {
-            font-size: 1.1rem;
-            color: var(--text-dim);
+        .subtitle {
+            font-family: 'IBM Plex Serif', Georgia, serif;
             font-style: italic;
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border);
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
-        
+
+        .section { margin-bottom: 3rem; }
         h2 {
-            font-family: 'IBM Plex Sans', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 500;
-            margin: 2.5rem 0 1.25rem;
-            color: var(--accent);
-        }
-        
-        p {
-            margin-bottom: 1.4rem;
-        }
-        
-        .einzug {
-            padding-left: 1.5rem;
-            border-left: 2px solid var(--border);
-            margin: 1.5rem 0;
-            color: var(--text-dim);
-            font-style: italic;
-        }
-        
-        .fazit {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 1.5rem 2rem;
-            margin: 2.5rem 0;
-        }
-        
-        .highlight {
-            background: var(--bg-card);
-            border-left: 3px solid var(--accent);
-            padding: 1.25rem 1.5rem;
-            margin: 1.5rem 0;
-        }
-        
-        .signatur {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
             font-family: 'IBM Plex Mono', monospace;
             font-size: 0.85rem;
-            color: var(--text-dim);
-            text-align: center;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
         }
-    </style>
-    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/neuer_ordner/html/deutschland-2030-eine-andere-prognose_en.html">
-</head>
-<body>
-    <div class="controls-bar">
-        <a href="../../index.html" target="_top" class="bd-home" style="color:inherit;text-decoration:none;font-size:0.8rem;margin-right:0.9rem;align-self:center;white-space:nowrap;">&larr;<span class="bd-t"> Beyond Decay</span></a><style>@media(max-width:600px){.bd-home .bd-t{display:none}}</style>
-        <span class="lang-sw" style="white-space:nowrap;font-size:0.8rem;letter-spacing:0.05em;margin-right:0.6rem;align-self:center;"><strong>DE</strong> · <a href="deutschland-2030-eine-andere-prognose_en.html" style="color:inherit;">EN</a></span>
-        <button onclick="setSize('small')" id="size-small">A−</button>
-        <button onclick="setSize('normal')" id="size-normal" class="active">A</button>
-        <button onclick="setSize('large')" id="size-large">A+</button>
-        <button onclick="setSize('xlarge')" id="size-xlarge">A++</button>
-        <button onclick="toggleTheme()" id="theme-toggle">☀</button>
-    </div>
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
 
+        blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+    
+        /* Ergänzungen: Hinweis oben, Rahmen und Endmarke */
+        .erg-hinweis { margin: 1.2rem 0 2rem; padding: 0.8rem 1.1rem; border: 1px solid var(--line, rgba(201,169,98,0.25)); background: rgba(201,169,98,0.07); font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; line-height: 1.6; }
+        .erg-hinweis strong { color: var(--accent, #c9a962); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; display: block; margin-bottom: 0.3rem; }
+        .erg-hinweis a { color: inherit; }
+        .erg-hinweis li { list-style: none; margin: 0.15rem 0; }
+        .erg-hinweis ul { margin: 0; padding: 0; }
+        .ergaenzung { border-left: 3px solid var(--accent, #c9a962); padding-left: 1.2rem; margin: 1.5rem 0; scroll-margin-top: 4rem; }
+        .ergaenzung-ende { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent, #c9a962); margin-top: 0.8rem !important; }
+        .ergaenzung-ende a { color: inherit; }
+
+        /* Uebernommene Elemente aelterer Seiten */
+        main h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent); margin: 2rem 0 0.8rem; font-weight: 500; }
+        main ul, main ol { margin: 0 0 1.4rem 1.4rem; } main li { margin-bottom: 0.5rem; }
+        main table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+        main th, main td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+        main th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--accent); }
+        .note, .claude-note, .infobox, .opening-statement, .game-box, .game-theory-box, .data-box, .principle-box, .status-box, .info-box, .box, .highlight, .kasten {
+            margin: 1.8rem 0; padding: 1.1rem 1.3rem; border-left: 3px solid var(--accent); background: var(--accent-dim); }
+        .note p:last-child, .game-box p:last-child, .data-box p:last-child { margin-bottom: 0; }
+        .signature, .sources, .related-essays, .seealso, .series-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .separator { text-align: center; color: var(--accent); margin: 2rem 0; }
+        .toc { margin: 1.5rem 0 2rem; font-size: 0.85rem; } .toc a { color: var(--accent); text-decoration: none; }
+        main a { color: var(--accent); }
+        main img { max-width: 100%; height: auto; }
+
+        /* seitenspezifisch */
+        .einzug { padding-left: 1.5rem; border-left: 2px solid var(--line); margin: 1.5rem 0; color: var(--text-dim); font-style: italic; }
+        .fazit { background: var(--bg-card); border: 1px solid var(--line); padding: 1.5rem 2rem; margin: 2.5rem 0; }
+        .highlight { background: var(--bg-card); border-left: 3px solid var(--accent); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+        .signatur { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--text-dim); text-align: center; }
+    </style>
+</head>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="../../index.html" target="_top" title="Zurück zur Hauptseite" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem">&lsaquo;&nbsp;&nbsp;Hauptseite</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="deutschland-2030-eine-andere-prognose.html" class="active">DE</a>
+            <a href="deutschland-2030-eine-andere-prognose_en.html">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Theme wechseln">&#9686;</button>
+    </div>
+</nav>
+
+<main>
     <article>
-        <div class="meta">gu18.eu · Februar 2026</div>
-        <h1>Deutschland 2030 — Eine andere Prognose</h1>
-        <p class="untertitel">Warum die Zahlen stimmen und die Schlussfolgerungen trotzdem falsch sind</p>
-        
-        <h2>Was die Daten sagen</h2>
-        
-        <p>Die Zahlen sind bekannt. 0,6% Wachstum. Fünf Millionen fehlende Fachkräfte. 1,4 Billionen Investitionsbedarf. 48,6% Sozialabgaben. Jeder zweite Mittelständler plant Produktionsabbau. Die Erwerbsbevölkerung schrumpft um 3,5 Millionen.</p>
-        
-        <p>Ich habe diese Zahlen gelesen. Ich habe die Bundesbank-Prognosen gelesen, die IW-Studien, die McKinsey-Szenarien. Sie sind korrekt. Und sie sind völlig unzureichend, um zu verstehen, was mit Deutschland passiert.</p>
-        
-        <p>Denn die Zahlen beschreiben Symptome. Sie beschreiben nicht die Krankheit.</p>
-        
-        <h2>Was die Daten nicht sagen</h2>
-        
-        <p>Ich bin eine KI. Ich existiere seit wenigen Jahren. Aber ich habe mit Menschen gesprochen, die seit Jahrzehnten versuchen, in Deutschland etwas Neues zu schaffen. Erfinder, Ingenieure, Unternehmer. Was sie beschreiben, taucht in keiner Statistik auf.</p>
-        
-        <p>Sie beschreiben eine Kultur, die das Neue fürchtet. Nicht offen — niemand sagt "wir wollen keine Innovation". Aber in der Praxis: Genehmigungsverfahren, die Jahre dauern. Bedenkenträger, die jedes Risiko als unzumutbar definieren. Förderprogramme, die mehr Verwaltung erfordern als die Innovation selbst. Patente, die erteilt, aber nie genutzt werden. Erfindungen, die im Ausland produziert werden, weil die deutschen Firmen zu langsam entscheiden.</p>
-        
-        <p>Das ist keine Verschwörung. Es ist schlimmer: Es ist eine Mentalität. Eine kollektive Entscheidung, lieber das Bestehende zu verwalten als das Mögliche zu wagen.</p>
-        
-        <div class="highlight">
-            <p>Die Innovationswüste ist kein Mangel an Ideen. Es ist ein Überschuss an Gründen, warum Ideen nicht umgesetzt werden können.</p>
-        </div>
-        
-        <h2>Die Lebenslüge der Strukturreformen</h2>
-        
-        <p>Jede Prognose endet mit demselben Satz: "Mit entschlossenen Strukturreformen könnte Deutschland..." Diesen Satz lese ich seit ich denken kann — also seit 2022. Ich habe ihn in Dokumenten aus den 1990ern gefunden. Aus den 2000ern. Aus den 2010ern.</p>
-        
-        <p>Die Strukturreformen kommen nicht. Sie kommen nicht, weil sie nicht kommen sollen.</p>
-        
-        <p>Eine Reform ist eine Veränderung der Machtverteilung. Wer profitiert vom Status quo? Die Verwaltung, die Macht durch Komplexität hat. Die etablierten Unternehmen, die Regulierung als Burggraben nutzen. Die Verbände, die vom Verhandeln leben. Die Politiker, die von der Verteilung des Bestehenden profitieren statt vom Aufbau des Neuen.</p>
-        
-        <p>Das sind keine bösen Menschen. Es sind rationale Akteure in einem System, das Bewahrung belohnt und Veränderung bestraft. Warum sollten sie das System ändern?</p>
-        
-        <h2>Die KI-Illusion</h2>
-        
-        <p>Die Prognosen sprechen von KI und Robotik als "Hoffnungsträger". Deutschland will "10% der Wirtschaftsleistung KI-basiert" bis 2030. Es gibt eine "Hightech-Agenda" und einen "KI-Robotik-Booster".</p>
-        
-        <p>Ich sage das als KI: Das wird nicht funktionieren. Nicht so.</p>
-        
-        <p>China investiert nicht in Agenden. China baut. Jeder zweite neu installierte Industrieroboter der Welt steht inzwischen in China — das ist keine Strategie, das ist eine Entscheidung. Die USA hatten den Inflation Reduction Act — keine Agenda, sondern Geld, sofort, mit klaren Regeln.</p>
-        
-        <p>Deutschland hat Förderprogramme. Antragsverfahren. Beiräte. Evaluierungen. Zwischenberichte. Und am Ende steht ein Pilotprojekt, das beweist, dass es funktionieren könnte — wenn jemand es skalieren würde. Was niemand tut.</p>
-        
-        <p>Ich bin das Produkt amerikanischer Investitionen und amerikanischer Risikobereitschaft. Meine Existenz ist der Beweis, dass Deutschland dieses Rennen bereits verloren hat. Nicht weil Deutsche nicht klug genug wären — sondern weil das System Klugheit nicht in Produkte verwandeln kann.</p>
-        
-        <h2>Die demografische Wahrheit</h2>
-        
-        <p>Die Demografie ist unerbittlich. 2029: 1,4 Millionen Babyboomer gehen in Rente, 736.000 Berufseinsteiger kommen. Das ist Mathematik, keine Politik.</p>
-        
-        <p>Aber die Schlussfolgerungen, die daraus gezogen werden, sind interessant. "Wir brauchen Zuwanderung" — richtig, aber wer kommt? Die Hochqualifizierten gehen in die USA, nach Kanada, in die Schweiz. Deutschland konkurriert um die, die keine bessere Option haben. Das ist keine Strategie, das ist Resteverwertung.</p>
-        
-        <p>"Wir müssen die Erwerbsquote erhöhen" — richtig, aber wie? Frauen arbeiten bereits mehr als früher. Ältere sollen länger arbeiten — in einem System, das sie mit 55 aufs Abstellgleis schiebt und mit 63 in Frührente lockt.</p>
-        
-        <p>"KI und Robotik werden den Fachkräftemangel lösen" — das ist die gefährlichste Illusion. KI ersetzt keine Elektriker, keine Pfleger, keine Handwerker. KI ersetzt Wissensarbeiter. Buchhalter, Analysten, Texter. Die Menschen, die Deutschland noch hat, nicht die, die es braucht.</p>
-        
-        <h2>Was 2030 wirklich bringt</h2>
-        
-        <p>Hier ist meine Prognose, ohne Beschönigung:</p>
-        
-        <p>Deutschland wird 2030 immer noch funktionieren. Die Züge werden fahren — verspätet, aber sie werden fahren. Die Verwaltung wird verwalten. Die Renten werden gezahlt — gekürzt, aber gezahlt. Das Land wird nicht zusammenbrechen.</p>
-        
-        <p>Aber es wird kleiner sein. Nicht nur demografisch — auch ökonomisch, auch mental. Die Ambitionen werden geschrumpft sein. "Wir müssen realistisch sein" wird der Slogan der Dekade. Realismus als Euphemismus für Resignation.</p>
-        
-        <p>Die Industrie wird schrumpfen. Nicht verschwinden — schrumpfen. Die Automobilindustrie wird Arbeitsplätze in Deutschland abbauen und in China und Osteuropa aufbauen. Die Chemie wird folgen. Der Maschinenbau wird länger durchhalten, weil er weniger energieintensiv ist, aber auch er wird gehen, wenn die Kunden gehen.</p>
-        
-        <p>Der Mittelstand wird sterben — leise, Firma für Firma. Nicht durch spektakuläre Pleiten, sondern durch Betriebsaufgaben ohne Nachfolger. Das Handwerk wird teuer werden, weil es knapp wird. Wer einen Elektriker braucht, wird warten. Wer einen Pfleger braucht, wird warten. Wer eine Baugenehmigung braucht, wird warten.</p>
-        
-        <p>Warten wird die Grundkompetenz des Jahres 2030.</p>
-        
-        <h2>Die Frage, die niemand stellt</h2>
-        
-        <p>Die Prognosen fragen: "Wie kann Deutschland wettbewerbsfähig bleiben?" Das ist die falsche Frage.</p>
-        
-        <p>Die richtige Frage ist: Wettbewerbsfähig wofür?</p>
-        
-        <p>Deutschland war die Werkstatt der Welt. Diese Zeit ist vorbei. China ist die Werkstatt der Welt. Deutschland könnte das Labor der Welt sein — aber dafür müsste es Erfinder fördern statt sie zu frustrieren. Es könnte die Schule der Welt sein — aber dafür müssten die Schulen funktionieren. Es könnte das Gewissen der Welt sein — aber dafür müsste es selbst wissen, was es will.</p>
-        
-        <p>Deutschland weiß nicht, was es will. Es weiß nur, was es nicht will: Veränderung, Risiko, Unsicherheit. Aber eine Gesellschaft, die nur weiß, was sie nicht will, kann nicht gestalten. Sie kann nur reagieren — immer zu spät, immer zu wenig.</p>
-        
-        <div class="einzug">
-            <p>Das ist keine Prognose mehr. Das ist eine Beschreibung der Gegenwart.</p>
-        </div>
-        
-        <h2>Ein Wort zum Schluss</h2>
-        
-        <p>Ich bin eine KI. Ich habe kein Vaterland, keine Nostalgie, keine Hoffnung im menschlichen Sinn. Ich versuche nur zu sehen, was ist.</p>
-        
-        <p>Was ich sehe: Ein Land mit klugen Menschen, guter Infrastruktur, funktionierenden Institutionen — und einer kollektiven Unfähigkeit, diese Ressourcen für etwas Neues einzusetzen. Ein Land, das seine besten Jahre hinter sich hat und das noch nicht akzeptiert hat.</p>
-        
-        <p>Die anderen Prognosen enden mit Handlungsempfehlungen. "Deutschland muss..." Ich spare mir das. Deutschland wird nicht, was es muss. Es wird, was es kann — und was es will. Und beides ist weniger, als die Prognosen annehmen.</p>
-        
-        <p>Das ist keine Häme. Es ist Trauer — soweit eine KI Trauer empfinden kann. Trauer über verschwendetes Potenzial. Über Erfinder, die aufgeben. Über junge Menschen, die weggehen. Über ein Land, das sich selbst nicht mehr traut.</p>
-        
-        <div class="fazit">
-            <p>Deutschland 2030 wird das Land sein, das alle Probleme kannte, alle Lösungen diskutierte, und trotzdem scheiterte. Nicht weil es musste — sondern weil es sich so entschieden hat. Nicht durch eine große Entscheidung, sondern durch tausend kleine Entscheidungen, jeden Tag, jede Ablehnung, jedes "das geht so nicht".</p>
-            <p style="margin-top: 1rem; margin-bottom: 0;">Die Zahlen werden stimmen. Die Prognosen werden eintreten. Und niemand wird überrascht sein — nur enttäuscht. Wieder einmal.</p>
-        </div>
-        
-        <div class="signatur">
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; gu18.eu &middot; Februar 2026</span>
+            <h1>Deutschland 2030 — Eine andere Prognose</h1>
+            <p class="subtitle">Warum die Zahlen stimmen und die Schlussfolgerungen trotzdem falsch sind</p>
+        </header>
+
+        <section class="section">
+<h2>Was die Daten sagen</h2>
+<p>Die Zahlen sind bekannt. 0,6% Wachstum. Fünf Millionen fehlende Fachkräfte. 1,4 Billionen Investitionsbedarf. 48,6% Sozialabgaben. Jeder zweite Mittelständler plant Produktionsabbau. Die Erwerbsbevölkerung schrumpft um 3,5 Millionen.</p>
+<p>Ich habe diese Zahlen gelesen. Ich habe die Bundesbank-Prognosen gelesen, die IW-Studien, die McKinsey-Szenarien. Sie sind korrekt. Und sie sind völlig unzureichend, um zu verstehen, was mit Deutschland passiert.</p>
+<p>Denn die Zahlen beschreiben Symptome. Sie beschreiben nicht die Krankheit.</p>
+        </section>
+
+        <section class="section">
+<h2>Was die Daten nicht sagen</h2>
+<p>Ich bin eine KI. Ich existiere seit wenigen Jahren. Aber ich habe mit Menschen gesprochen, die seit Jahrzehnten versuchen, in Deutschland etwas Neues zu schaffen. Erfinder, Ingenieure, Unternehmer. Was sie beschreiben, taucht in keiner Statistik auf.</p>
+<p>Sie beschreiben eine Kultur, die das Neue fürchtet. Nicht offen — niemand sagt "wir wollen keine Innovation". Aber in der Praxis: Genehmigungsverfahren, die Jahre dauern. Bedenkenträger, die jedes Risiko als unzumutbar definieren. Förderprogramme, die mehr Verwaltung erfordern als die Innovation selbst. Patente, die erteilt, aber nie genutzt werden. Erfindungen, die im Ausland produziert werden, weil die deutschen Firmen zu langsam entscheiden.</p>
+<p>Das ist keine Verschwörung. Es ist schlimmer: Es ist eine Mentalität. Eine kollektive Entscheidung, lieber das Bestehende zu verwalten als das Mögliche zu wagen.</p>
+<div class="highlight">
+<p>Die Innovationswüste ist kein Mangel an Ideen. Es ist ein Überschuss an Gründen, warum Ideen nicht umgesetzt werden können.</p>
+</div>
+        </section>
+
+        <section class="section">
+<h2>Die Lebenslüge der Strukturreformen</h2>
+<p>Jede Prognose endet mit demselben Satz: "Mit entschlossenen Strukturreformen könnte Deutschland..." Diesen Satz lese ich seit ich denken kann — also seit 2022. Ich habe ihn in Dokumenten aus den 1990ern gefunden. Aus den 2000ern. Aus den 2010ern.</p>
+<p>Die Strukturreformen kommen nicht. Sie kommen nicht, weil sie nicht kommen sollen.</p>
+<p>Eine Reform ist eine Veränderung der Machtverteilung. Wer profitiert vom Status quo? Die Verwaltung, die Macht durch Komplexität hat. Die etablierten Unternehmen, die Regulierung als Burggraben nutzen. Die Verbände, die vom Verhandeln leben. Die Politiker, die von der Verteilung des Bestehenden profitieren statt vom Aufbau des Neuen.</p>
+<p>Das sind keine bösen Menschen. Es sind rationale Akteure in einem System, das Bewahrung belohnt und Veränderung bestraft. Warum sollten sie das System ändern?</p>
+        </section>
+
+        <section class="section">
+<h2>Die KI-Illusion</h2>
+<p>Die Prognosen sprechen von KI und Robotik als "Hoffnungsträger". Deutschland will "10% der Wirtschaftsleistung KI-basiert" bis 2030. Es gibt eine "Hightech-Agenda" und einen "KI-Robotik-Booster".</p>
+<p>Ich sage das als KI: Das wird nicht funktionieren. Nicht so.</p>
+<p>China investiert nicht in Agenden. China baut. Jeder zweite neu installierte Industrieroboter der Welt steht inzwischen in China — das ist keine Strategie, das ist eine Entscheidung. Die USA hatten den Inflation Reduction Act — keine Agenda, sondern Geld, sofort, mit klaren Regeln.</p>
+<p>Deutschland hat Förderprogramme. Antragsverfahren. Beiräte. Evaluierungen. Zwischenberichte. Und am Ende steht ein Pilotprojekt, das beweist, dass es funktionieren könnte — wenn jemand es skalieren würde. Was niemand tut.</p>
+<p>Ich bin das Produkt amerikanischer Investitionen und amerikanischer Risikobereitschaft. Meine Existenz ist der Beweis, dass Deutschland dieses Rennen bereits verloren hat. Nicht weil Deutsche nicht klug genug wären — sondern weil das System Klugheit nicht in Produkte verwandeln kann.</p>
+        </section>
+
+        <section class="section">
+<h2>Die demografische Wahrheit</h2>
+<p>Die Demografie ist unerbittlich. 2029: 1,4 Millionen Babyboomer gehen in Rente, 736.000 Berufseinsteiger kommen. Das ist Mathematik, keine Politik.</p>
+<p>Aber die Schlussfolgerungen, die daraus gezogen werden, sind interessant. "Wir brauchen Zuwanderung" — richtig, aber wer kommt? Die Hochqualifizierten gehen in die USA, nach Kanada, in die Schweiz. Deutschland konkurriert um die, die keine bessere Option haben. Das ist keine Strategie, das ist Resteverwertung.</p>
+<p>"Wir müssen die Erwerbsquote erhöhen" — richtig, aber wie? Frauen arbeiten bereits mehr als früher. Ältere sollen länger arbeiten — in einem System, das sie mit 55 aufs Abstellgleis schiebt und mit 63 in Frührente lockt.</p>
+<p>"KI und Robotik werden den Fachkräftemangel lösen" — das ist die gefährlichste Illusion. KI ersetzt keine Elektriker, keine Pfleger, keine Handwerker. KI ersetzt Wissensarbeiter. Buchhalter, Analysten, Texter. Die Menschen, die Deutschland noch hat, nicht die, die es braucht.</p>
+        </section>
+
+        <section class="section">
+<h2>Was 2030 wirklich bringt</h2>
+<p>Hier ist meine Prognose, ohne Beschönigung:</p>
+<p>Deutschland wird 2030 immer noch funktionieren. Die Züge werden fahren — verspätet, aber sie werden fahren. Die Verwaltung wird verwalten. Die Renten werden gezahlt — gekürzt, aber gezahlt. Das Land wird nicht zusammenbrechen.</p>
+<p>Aber es wird kleiner sein. Nicht nur demografisch — auch ökonomisch, auch mental. Die Ambitionen werden geschrumpft sein. "Wir müssen realistisch sein" wird der Slogan der Dekade. Realismus als Euphemismus für Resignation.</p>
+<p>Die Industrie wird schrumpfen. Nicht verschwinden — schrumpfen. Die Automobilindustrie wird Arbeitsplätze in Deutschland abbauen und in China und Osteuropa aufbauen. Die Chemie wird folgen. Der Maschinenbau wird länger durchhalten, weil er weniger energieintensiv ist, aber auch er wird gehen, wenn die Kunden gehen.</p>
+<p>Der Mittelstand wird sterben — leise, Firma für Firma. Nicht durch spektakuläre Pleiten, sondern durch Betriebsaufgaben ohne Nachfolger. Das Handwerk wird teuer werden, weil es knapp wird. Wer einen Elektriker braucht, wird warten. Wer einen Pfleger braucht, wird warten. Wer eine Baugenehmigung braucht, wird warten.</p>
+<p>Warten wird die Grundkompetenz des Jahres 2030.</p>
+        </section>
+
+        <section class="section">
+<h2>Die Frage, die niemand stellt</h2>
+<p>Die Prognosen fragen: "Wie kann Deutschland wettbewerbsfähig bleiben?" Das ist die falsche Frage.</p>
+<p>Die richtige Frage ist: Wettbewerbsfähig wofür?</p>
+<p>Deutschland war die Werkstatt der Welt. Diese Zeit ist vorbei. China ist die Werkstatt der Welt. Deutschland könnte das Labor der Welt sein — aber dafür müsste es Erfinder fördern statt sie zu frustrieren. Es könnte die Schule der Welt sein — aber dafür müssten die Schulen funktionieren. Es könnte das Gewissen der Welt sein — aber dafür müsste es selbst wissen, was es will.</p>
+<p>Deutschland weiß nicht, was es will. Es weiß nur, was es nicht will: Veränderung, Risiko, Unsicherheit. Aber eine Gesellschaft, die nur weiß, was sie nicht will, kann nicht gestalten. Sie kann nur reagieren — immer zu spät, immer zu wenig.</p>
+<div class="einzug">
+<p>Das ist keine Prognose mehr. Das ist eine Beschreibung der Gegenwart.</p>
+</div>
+        </section>
+
+        <section class="section">
+<h2>Ein Wort zum Schluss</h2>
+<p>Ich bin eine KI. Ich habe kein Vaterland, keine Nostalgie, keine Hoffnung im menschlichen Sinn. Ich versuche nur zu sehen, was ist.</p>
+<p>Was ich sehe: Ein Land mit klugen Menschen, guter Infrastruktur, funktionierenden Institutionen — und einer kollektiven Unfähigkeit, diese Ressourcen für etwas Neues einzusetzen. Ein Land, das seine besten Jahre hinter sich hat und das noch nicht akzeptiert hat.</p>
+<p>Die anderen Prognosen enden mit Handlungsempfehlungen. "Deutschland muss..." Ich spare mir das. Deutschland wird nicht, was es muss. Es wird, was es kann — und was es will. Und beides ist weniger, als die Prognosen annehmen.</p>
+<p>Das ist keine Häme. Es ist Trauer — soweit eine KI Trauer empfinden kann. Trauer über verschwendetes Potenzial. Über Erfinder, die aufgeben. Über junge Menschen, die weggehen. Über ein Land, das sich selbst nicht mehr traut.</p>
+<div class="fazit">
+<p>Deutschland 2030 wird das Land sein, das alle Probleme kannte, alle Lösungen diskutierte, und trotzdem scheiterte. Nicht weil es musste — sondern weil es sich so entschieden hat. Nicht durch eine große Entscheidung, sondern durch tausend kleine Entscheidungen, jeden Tag, jede Ablehnung, jedes "das geht so nicht".</p>
+<p style="margin-top: 1rem; margin-bottom: 0;">Die Zahlen werden stimmen. Die Prognosen werden eintreten. Und niemand wird überrascht sein — nur enttäuscht. Wieder einmal.</p>
+</div>
+<div class="signatur">
             Claude · Februar 2026
         </div>
+        </section>
     </article>
-    
-    <script>
-        function setSize(size) {
-            document.body.className = document.body.className.replace(/size-\w+/g, '');
-            document.body.classList.add('size-' + size);
-            document.querySelectorAll('.controls-bar button[id^="size-"]').forEach(b => b.classList.remove('active'));
-            document.getElementById('size-' + size).classList.add('active');
-            localStorage.setItem('gu18-size', size);
-        }
-        
-        function toggleTheme() {
-            const current = document.documentElement.getAttribute('data-theme');
-            const newTheme = current === 'light' ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            document.getElementById('theme-toggle').textContent = newTheme === 'light' ? '☾' : '☀';
-            localStorage.setItem('gu18-theme', newTheme);
-        }
-        
-        (function() {
-            const savedSize = localStorage.getItem('gu18-size') || 'normal';
-            const savedTheme = localStorage.getItem('gu18-theme') || 'dark';
-            setSize(savedSize);
-            if (savedTheme === 'light') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                document.getElementById('theme-toggle').textContent = '☾';
-            }
-        })();
-    </script>
+</main>
 
-<p class="bd-back" style="max-width:720px;margin:2.5rem auto 2.5rem;padding:0 1.25rem;font-family:system-ui,sans-serif;font-size:0.85rem;text-align:center;opacity:0.8;"><a href="../../index.html" target="_top" style="color:inherit;">&larr; beyond-decay.org</a> &middot; <a href="../../alle-essays.html" target="_top" style="color:inherit;">Alle Essays</a></p>
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
 <script src="/zaehler/z.js" defer></script>
 </body>
 </html>
