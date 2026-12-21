@@ -6,12 +6,14 @@ $k = isset($_GET['k']) ? (string)$_GET['k'] : '';
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 if ($schluessel === '' || !hash_equals($schluessel, $k)) { http_response_code(404); echo 'Not found'; exit; }
+require __DIR__ . '/uebersicht.php';
 
 $tage = isset($_GET['t']) ? (int)$_GET['t'] : 30;          // 0 = alles
 $ab = $tage > 0 ? gmdate('Y-m-d', time() - ($tage - 1) * 86400) : '0000-00-00';
 
 $proTag = array(); $proSeite = array(); $herkunft = array();
 $gelTag = array(); $gelSeite = array(); $quellen = array(); $quellenSeite = array();
+$kurzTag = array(); $kurzSeite = array(); $besucher = array();
 foreach (glob(__DIR__ . '/daten/*.json') as $f) {
   $d = json_decode(file_get_contents($f), true);
   if (!is_array($d)) continue;
@@ -29,6 +31,14 @@ foreach (glob(__DIR__ . '/daten/*.json') as $f) {
       $gelSeite[$p] = (isset($gelSeite[$p]) ? $gelSeite[$p] : 0) + $n;
     }
   }
+  if (isset($d['kurz'])) foreach ($d['kurz'] as $tag => $seiten) {
+    if ($tag < $ab) continue;
+    foreach ($seiten as $p => $n) {
+      $kurzTag[$tag] = (isset($kurzTag[$tag]) ? $kurzTag[$tag] : 0) + $n;
+      $kurzSeite[$p] = (isset($kurzSeite[$p]) ? $kurzSeite[$p] : 0) + $n;
+    }
+  }
+  if (isset($d['besucher'])) foreach ($d['besucher'] as $tag => $z) { if ($tag >= $ab) $besucher[$tag] = $z; }
   // Herkunft und Quellen werden monatsweise gezählt
   $monat = basename($f, '.json');
   if ($tage == 0 || $monat >= substr($ab, 0, 7)) {
@@ -39,9 +49,19 @@ foreach (glob(__DIR__ . '/daten/*.json') as $f) {
     }
   }
 }
+// heutige (und noch nicht zusammengefasste) Tageskennungen
+foreach (glob(__DIR__ . '/daten/besucher-*.json') as $bf) {
+  $btag = substr(basename($bf, '.json'), 9);
+  if ($btag >= $ab) $besucher[$btag] = besucher_zusammenfassen(json_decode(file_get_contents($bf), true));
+}
+krsort($besucher);
 ksort($proTag); arsort($proSeite); arsort($herkunft); arsort($quellen);
 foreach ($quellenSeite as $p => $qs) { arsort($qs); $quellenSeite[$p] = $qs; }
-$summe = array_sum($proTag); $summeGel = array_sum($gelTag);
+$summe = array_sum($proTag); $summeGel = array_sum($gelTag); $summeKurz = array_sum($kurzTag);
+$texte = array(); $uebers = array();
+foreach ($proSeite as $p => $n) { if (ist_uebersicht($p)) $uebers[$p] = $n; else $texte[$p] = $n; }
+$summeTexte = array_sum($texte); $summeUebers = array_sum($uebers);
+$summeBesucher = 0; foreach ($besucher as $z) $summeBesucher += $z['n'];
 function quellenText($qs, $max) { $t = array(); foreach (array_slice($qs, 0, $max, true) as $q => $n) $t[] = $q . ' ' . $n; return implode(', ', $t); }
 
 function titel($p) {
@@ -58,10 +78,12 @@ function titel($p) {
 if (isset($_GET['csv'])) {
   header('Content-Type: text/csv; charset=utf-8');
   header('Content-Disposition: attachment; filename="aufrufe-' . ($tage ?: 'alle') . '-tage.csv"');
-  echo "\xEF\xBB\xBF" . "Aufrufe;Gelesen;Seite;Titel;Quellen\n";
-  foreach ($proSeite as $p => $n) echo $n . ';' . (isset($gelSeite[$p]) ? $gelSeite[$p] : 0) . ';' . $p . ';"' . str_replace('"', '""', titel($p)) . '";"' . (isset($quellenSeite[$p]) ? quellenText($quellenSeite[$p], 50) : '') . "\"\n";
-  echo "\nTag;Aufrufe;Gelesen\n";
-  foreach ($proTag as $t => $n) echo $t . ';' . $n . ';' . (isset($gelTag[$t]) ? $gelTag[$t] : 0) . "\n";
+  echo "\xEF\xBB\xBF" . "Aufrufe;Kurzfassung;Gelesen;Art;Seite;Titel;Quellen\n";
+  foreach ($proSeite as $p => $n) echo $n . ';' . (isset($kurzSeite[$p]) ? $kurzSeite[$p] : 0) . ';' . (isset($gelSeite[$p]) ? $gelSeite[$p] : 0) . ';' . (ist_uebersicht($p) ? 'Übersicht' : 'Text') . ';' . $p . ';"' . str_replace('"', '""', titel($p)) . '";"' . (isset($quellenSeite[$p]) ? quellenText($quellenSeite[$p], 50) : '') . "\"\n";
+  echo "\nTag;Aufrufe;Kurzfassung;Gelesen\n";
+  foreach ($proTag as $t => $n) echo $t . ';' . $n . ';' . (isset($kurzTag[$t]) ? $kurzTag[$t] : 0) . ';' . (isset($gelTag[$t]) ? $gelTag[$t] : 0) . "\n";
+  echo "\nTag;Besucher;nur Übersichten;1 Text;2-3 Texte;4-9 Texte;10+ Texte;mit Kurzfassung;mit ganzem Text\n";
+  foreach ($besucher as $t => $z) echo $t . ';' . $z['n'] . ';' . $z['nur_uebersicht'] . ';' . $z['t1'] . ';' . $z['t2_3'] . ';' . $z['t4_9'] . ';' . $z['t10'] . ';' . $z['mit_kurz'] . ';' . $z['mit_gelesen'] . "\n";
   echo "\nQuelle;Aufrufe\n";
   foreach ($quellen as $q => $n) echo $q . ';' . $n . "\n";
   exit;
@@ -85,18 +107,29 @@ td.n{text-align:right;font-family:monospace;color:#c9a962;width:4em}.bar{backgro
 <div class="nav"><?php foreach (array(1 => 'heute', 7 => '7 Tage', 30 => '30 Tage', 90 => '90 Tage', 0 => 'alles') as $t => $l): ?>
 <a href="<?= $e($link($t)) ?>" class="<?= $t === $tage ? 'on' : '' ?>"><?= $l ?></a><?php endforeach; ?>
 <a href="<?= $e($link($tage) . '&csv=1') ?>">CSV herunterladen</a></div>
-<p><strong><?= $summe ?></strong> Aufrufe · <strong><?= $summeGel ?></strong> zu Ende gelesen · <?= count($proSeite) ?> verschiedene Seiten
-<span class="klein">· ohne eigene Aufrufe und Bots · Zeiten in UTC</span></p>
+<p><strong><?= $summeBesucher ?></strong> Besucher · <strong><?= $summeTexte ?></strong> Aufrufe von Texten · <?= $summeUebers ?> Aufrufe von Übersichtsseiten · <strong><?= $summeKurz ?></strong> Kurzfassungen gelesen · <strong><?= $summeGel ?></strong> Texte zu Ende gelesen
+<span class="klein">· ohne eigene Aufrufe und Bots · Zeiten in UTC · Besucher und Kurzfassungen werden seit 21.12.2026 gezählt</span></p>
+<h2>Besucher pro Tag</h2>
+<p class="klein">Ein Besucher = eine Tageskennung (am nächsten Tag ist derselbe Mensch ein neuer Besucher). Spalten: Besucher · nur Übersichtsseiten · so viele Texte aufgerufen: 1 · 2–3 · 4–9 · 10 und mehr · davon mindestens eine Kurzfassung gelesen · mindestens einen Text zu Ende gelesen</p>
+<table><tr class="klein"><td>Tag</td><td class="n">Besucher</td><td class="n">nur Übers.</td><td class="n">1</td><td class="n">2–3</td><td class="n">4–9</td><td class="n">10+</td><td class="n">Kurzf.</td><td class="n">ganz</td></tr>
+<?php foreach ($besucher as $t => $z): ?>
+<tr><td><?= $e($t) ?></td><td class="n"><?= $z['n'] ?></td><td class="n"><?= $z['nur_uebersicht'] ?></td><td class="n"><?= $z['t1'] ?></td><td class="n"><?= $z['t2_3'] ?></td><td class="n"><?= $z['t4_9'] ?></td><td class="n"><?= $z['t10'] ?></td><td class="n"><?= $z['mit_kurz'] ?></td><td class="n"><?= $z['mit_gelesen'] ?></td></tr>
+<?php endforeach; ?>
+<?php if (!$besucher): ?><tr><td class="klein" colspan="9">noch keine</td></tr><?php endif; ?></table>
 <div class="spalten"><div>
-<h2>Seiten</h2><p class="klein">Spalten: Aufrufe · zu Ende gelesen (drei Viertel der Seite und mindestens 30 Sekunden)</p><table>
-<?php foreach (array_slice($proSeite, 0, 200, true) as $p => $n): ?>
-<tr><td class="n"><?= $n ?></td><td class="n" title="zu Ende gelesen"><?= isset($gelSeite[$p]) ? $gelSeite[$p] : '' ?></td><td><a href="<?= $e($p) ?>"><?= $e(titel($p)) ?></a> <span class="klein"><?= $e($p) ?></span><?php if (isset($quellenSeite[$p])): ?><br><span class="klein">über: <?= $e(quellenText($quellenSeite[$p], 4)) ?></span><?php endif; ?></td></tr>
+<h2>Texte</h2><p class="klein">Spalten: Aufrufe · Kurzfassung gelesen (Ende des Kastens sichtbar, mindestens 20 Sekunden) · zu Ende gelesen (drei Viertel der Seite und mindestens 30 Sekunden)</p><table>
+<?php foreach (array_slice($texte, 0, 200, true) as $p => $n): ?>
+<tr><td class="n"><?= $n ?></td><td class="n" title="Kurzfassung gelesen"><?= isset($kurzSeite[$p]) ? $kurzSeite[$p] : '' ?></td><td class="n" title="zu Ende gelesen"><?= isset($gelSeite[$p]) ? $gelSeite[$p] : '' ?></td><td><a href="<?= $e($p) ?>"><?= $e(titel($p)) ?></a> <span class="klein"><?= $e($p) ?></span><?php if (isset($quellenSeite[$p])): ?><br><span class="klein">über: <?= $e(quellenText($quellenSeite[$p], 4)) ?></span><?php endif; ?></td></tr>
 <?php endforeach; ?></table>
-<?php if (count($proSeite) > 200): ?><p class="klein">… vollständige Liste in der CSV-Datei</p><?php endif; ?>
+<?php if (count($texte) > 200): ?><p class="klein">… vollständige Liste in der CSV-Datei</p><?php endif; ?>
+<h2>Übersichtsseiten</h2><table>
+<?php foreach ($uebers as $p => $n): ?>
+<tr><td class="n"><?= $n ?></td><td><a href="<?= $e($p) ?>"><?= $e(titel($p)) ?></a> <span class="klein"><?= $e($p) ?></span><?php if (isset($quellenSeite[$p])): ?><br><span class="klein">über: <?= $e(quellenText($quellenSeite[$p], 4)) ?></span><?php endif; ?></td></tr>
+<?php endforeach; ?></table>
 </div><div>
 <h2>Pro Tag</h2><table>
 <?php foreach (array_reverse($proTag, true) as $t => $n): ?>
-<tr><td><?= $e($t) ?></td><td class="n"><?= $n ?></td><td class="n" title="zu Ende gelesen"><?= isset($gelTag[$t]) ? $gelTag[$t] : '' ?></td><td><span class="bar" style="width:<?= round(80 * $n / $max) ?>px"></span></td></tr>
+<tr><td><?= $e($t) ?></td><td class="n"><?= $n ?></td><td class="n" title="Kurzfassung gelesen"><?= isset($kurzTag[$t]) ? $kurzTag[$t] : '' ?></td><td class="n" title="zu Ende gelesen"><?= isset($gelTag[$t]) ? $gelTag[$t] : '' ?></td><td><span class="bar" style="width:<?= round(80 * $n / $max) ?>px"></span></td></tr>
 <?php endforeach; ?></table>
 <h2>Woher</h2><table>
 <?php foreach (array_slice($quellen, 0, 40, true) as $q => $n): ?>

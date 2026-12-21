@@ -1,4 +1,4 @@
-/* beyond-decay.org – Seitenzähler: nur Aufrufe, keine IP, keine Cookies */
+/* beyond-decay.org – Seitenzähler: keine Cookies; die Tageskennung bildet der Server, ohne IP-Adressen zu speichern */
 (function () {
   try {
     var K = 'bd_nicht_zaehlen', q = location.search;
@@ -22,6 +22,27 @@
       }
     };
     senden(d);
+    /* "Kurzfassung gelesen": einmal melden, wenn das Ende des Kastens "Kurz gefasst" sichtbar war
+       und mindestens 20 Sekunden vergangen sind */
+    var kasten = document.getElementById('kurz');
+    if (!kasten) {
+      var kand = document.querySelectorAll('p,h2,h3,h4,span,strong');
+      for (var i = 0; i < kand.length; i++) {
+        if (kand[i].children.length === 0 && /^(Kurz gefasst|In brief)$/i.test((kand[i].textContent || '').trim())) { kasten = kand[i].parentElement; break; }
+      }
+    }
+    if (kasten) {
+      var kStart = Date.now(), kGemeldet = false;
+      var kPruefen = function () {
+        if (kGemeldet) return;
+        if (kasten.getBoundingClientRect().bottom <= window.innerHeight && Date.now() - kStart >= 20000) {
+          kGemeldet = true; senden('p=' + encodeURIComponent(location.pathname) + '&e=k');
+          window.removeEventListener('scroll', kPruefen);
+        }
+      };
+      window.addEventListener('scroll', kPruefen, { passive: true });
+      setTimeout(kPruefen, 21000);
+    }
     /* "gelesen": einmal melden, wenn drei Viertel der Seite erreicht sind und mindestens 30 Sekunden vergangen sind */
     var start = Date.now(), gemeldet = false;
     var pruefen = function () {
