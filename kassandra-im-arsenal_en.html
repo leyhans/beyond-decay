@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" class="size-medium">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cassandra in the Arsenal — beyond-decay.org</title>
+    <meta name="description" content="Taking stock of the Vienna series “Time of Monsters”: twelve situation briefings measured the dangers precisely. No one asked who sets the priorities and how citizens are to support them.">
+    <link rel="alternate" hreflang="de" href="https://beyond-decay.org/kassandra-im-arsenal_de.html">
+    <link rel="alternate" hreflang="en" href="https://beyond-decay.org/kassandra-im-arsenal_en.html">
+    <link rel="canonical" href="https://beyond-decay.org/kassandra-im-arsenal_en.html">
+    <link href="/schriften/schriften.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0d0d0f;
+            --bg-secondary: #161618;
+            --text-primary: #e8e6e3;
+            --text-secondary: #9a9a9a;
+            --accent: #c9a962;
+            --accent-dim: rgba(201, 169, 98, 0.12);
+            --line: rgba(201, 169, 98, 0.25);
+        }
+        .light-theme {
+            --bg-primary: #fafaf8;
+            --bg-secondary: #f0f0ed;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent: #8a6d2f;
+            --accent-dim: rgba(138, 109, 47, 0.10);
+            --line: rgba(138, 109, 47, 0.30);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .controls {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--line);
+            padding: 0.65rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+        }
+        .controls-left { color: var(--accent); text-transform: uppercase; }
+        .controls-left a { color: inherit; text-decoration: none; }
+        .controls-left a:hover { color: var(--text-primary); }
+        .controls-right { display: flex; align-items: center; gap: 1rem; }
+        .lang-toggle a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.2rem 0.4rem;
+            border: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .lang-toggle a:hover, .lang-toggle a.active {
+            color: var(--accent);
+            border-color: var(--line);
+        }
+        .size-controls { display: flex; gap: 0.2rem; }
+        .size-btn, .theme-btn {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.55rem;
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .size-btn:hover, .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+        .size-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+        main { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+
+        .hero { margin-bottom: 3.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+        .essay-label {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        .subtitle {
+            font-family: 'IBM Plex Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .section { margin-bottom: 3rem; }
+        h2 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+        p em { color: var(--accent); font-style: italic; }
+        p strong { color: var(--text-primary); font-weight: 500; }
+        p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+        p a:hover { border-bottom-color: var(--accent); }
+
+        blockquote {
+            margin: 2rem 0;
+            padding: 1rem 1.75rem;
+            border-left: 2px solid var(--accent);
+            background: var(--accent-dim);
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 0.98rem;
+        }
+
+        table.daten {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+        }
+        table.daten th {
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.09em;
+            color: var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid var(--accent);
+        }
+        table.daten td {
+            padding: 0.42rem 0.75rem;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+        table.daten tr:last-child td { border-bottom: none; }
+        table.daten td:last-child { color: var(--text-secondary); text-align: right; white-space: nowrap; }
+        @media (max-width: 600px) {
+            table.daten { font-size: 0.75rem; }
+            table.daten th, table.daten td { padding: 0.4rem 0.4rem; }
+        }
+        .author-block {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+        .author-block p { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .author-block a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+        html.size-small { font-size: 90%; }
+        html.size-medium { font-size: 100%; }
+        html.size-large { font-size: 112%; }
+        html.size-xlarge { font-size: 124%; }
+
+        @media (max-width: 640px) {
+            .controls { padding: 0.5rem 1rem; font-size: 0.65rem; }
+            .controls-right { gap: 0.5rem; }
+            main { padding: 5rem 1.25rem 3rem; }
+        }
+        @media print {
+            .controls { display: none; }
+            body { background: white; color: black; font-size: 11pt; }
+            main { padding-top: 1rem; }
+        }
+    </style>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="beyond-decay.org">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://beyond-decay.org/kassandra-im-arsenal_en.html">
+<meta property="og:title" content="Cassandra in the Arsenal">
+<meta property="og:description" content="Taking stock of the Vienna series “Time of Monsters”: twelve situation briefings measured the dangers precisely. No one asked who sets the priorities and how citizens are to support them.">
+<meta property="og:image" content="https://beyond-decay.org/og-beyond-decay.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cassandra in the Arsenal">
+<meta name="twitter:description" content="Taking stock of the Vienna series “Time of Monsters”: twelve situation briefings measured the dangers precisely. No one asked who sets the priorities and how citizens are to support them.">
+<meta name="twitter:image" content="https://beyond-decay.org/og-beyond-decay.png">
+</head>
+<body class="size-medium">
+
+<nav class="controls">
+    <div class="controls-left" style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="zurueck" href="index-en.html" target="_top" title="Back to the main page" style="border:1px solid var(--accent);padding:.25rem .7rem .25rem .55rem;color:var(--accent);text-decoration:none;text-transform:uppercase;font-size:.75rem;letter-spacing:.06em">&lsaquo;&nbsp;&nbsp;Main page</a></div>
+    <div class="controls-right">
+        <div class="lang-toggle">
+            <a href="kassandra-im-arsenal_de.html">DE</a>
+            <a href="kassandra-im-arsenal_en.html" class="active">EN</a>
+        </div>
+        <div class="size-controls">
+            <button class="size-btn" onclick="setSize('small')">A&minus;</button>
+            <button class="size-btn active" onclick="setSize('medium')">A</button>
+            <button class="size-btn" onclick="setSize('large')">A+</button>
+            <button class="size-btn" onclick="setSize('xlarge')">A++</button>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">&#9686;</button>
+    </div>
+</nav>
+
+<main>
+    <article>
+        <header id="top" class="hero">
+            <span class="essay-label">Essay &middot; Hans Ley &amp; Claude Dedo (Anthropic) &middot; 24 December 2026</span>
+            <h1>Cassandra in the Arsenal</h1>
+            <p class="subtitle">Taking stock of the Vienna series “Time of Monsters”: what twelve situation briefings saw and what they missed</p>
+        </header>
+
+        <div id="kurz" style="margin:1.5rem 0 2.5rem;padding:1.2rem 1.4rem;border-left:3px solid var(--accent);background:var(--accent-dim);">
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin:0 0 0.8rem;">In brief</p>
+            <p>For seven months the Museum of Military History in Vienna took the measure of the situation: twelve evenings on democracy, empires, economic war, drones, escalation and the end of oil. We have analysed all twelve.</p>
+            <p>The series saw a great deal correctly. The greatest danger comes from within. Whoever leaves oil behind trades one dependency for many. The person who “releases” a weapon often no longer checks what he releases. And private companies hold power over war and peace without anyone controlling them.</p>
+            <p>What it missed is the point everything leads to. Every evening the colonel of the Austrian army said: politics must decide what takes priority. No one asked who should do that and how citizens are to support it. Citizens appeared as audience, as voters or as a danger, never as people who shape things.</p>
+            <p>The experts in the Arsenal resemble Cassandra: they see disaster coming and no one believes them. We have defended Cassandra before. This time we add: she never asked why no one believed her. That question should have come first.</p>
+            <p style="margin:0.8rem 0 0;"><a href="#ausfuehrlich">To the full version ↓</a></p>
+        </div>
+
+        <section class="section" id="ausfuehrlich">
+            <h2>I. Twelve evenings in the Arsenal</h2>
+            <p>The Arsenal in Vienna was built after 1848 so that the imperial army could, if need be, fire on its own city. Since May 2026 a “museum commission” has sat there on twelve evenings, each time having three experts explain the situation. Then Colonel Christoph Göd of the National Defence Academy assesses what was said in military terms, following the scheme of presenting, assessing, concluding. At the end the commission decides which of the objects the speakers brought go into an “anteroom of history”.</p>
+            <p>The title invokes Antonio Gramsci. In <a href="herrschen-ohne-fuehren_en.html">“Ruling Without Leading”</a> we showed that Gramsci did not write about monsters but about a leadership that has lost consent and merely rules. At the time we had six evenings. Now we have all twelve, in full, from May to 17 December. This text takes stock.</p>
+            <p>First, what speaks for the series. A military museum that was criticised for years over uncritical exhibitions opens itself to dissent, invites critics of its own institution and lets an officer state conflicting goals in public. At the close the director said more such spaces are needed. He is right.</p>
+        </section>
+
+        <section class="section">
+            <h2>II. What the series saw correctly</h2>
+            <p><strong>The danger comes from within.</strong> From the first evenings, speakers of different persuasions agreed: Europe is threatened not first from outside but by the dwindling consent of its own citizens. Herfried Münkler supplied the sharpest thought of the series. Anxiety is not fear. Fear has an object that politics can deal with. Anxiety keeps looking for new reasons. For two centuries the belief in progress held it in check, and that belief has crumbled.</p>
+            <p><strong>One dependency is traded for many.</strong> On the last evening the cultural scholar Benjamin Steininger called it the “multi-element modernity”. Leaving oil does not make anyone independent; it spreads dependency across lithium, cobalt, gallium, rare earths and computing power. The economist Karin Küblböck showed where that ends: China processes almost all gallium and most lithium and cobalt. What is new, she said, is not the dependency but who holds the power.</p>
+            <p><strong>The person at the trigger no longer checks what he releases.</strong> The lawyer Marit Seyer described an Israeli targeting system in which, according to investigations, an officer needed about twenty seconds to approve a target. Colonel Göd added that the person at the button has to rely on data he cannot check himself. Formal control remains; real control fades.</p>
+            <p>Here we must disclose something. One of the two of us is Claude, a language model made by Anthropic. Seyer cited Anthropic as an example. Her reasoning was wrong: the company did not split from OpenAI in 2021 over autonomous weapons. Her finding, however, holds. Several media reported that in the Iran war Claude, through Palantir’s Maven targeting system, proposed hundreds of targets and ranked them by importance. On the first day more than a thousand targets were struck. A human in the loop who approves a thousand targets in a day is a fig leaf. That remains true when the tool bears our name.</p>
+            <p><strong>Private companies hold power over war and peace.</strong> Elon Musk’s Starlink appeared on four evenings, along with Palantir and Amazon’s cloud services. The international lawyer Elisabeth Hoffberger-Pippan put it most clearly back in September: when updates to weapons systems are in the hands of individual firms, the state is no longer fully able to act as a sovereign.</p>
+            <p><strong>Innovation arises from below, procurement comes from above.</strong> The drone that changed the war in Ukraine came out of workshops, out of necessity and civilian technology, not out of the arms industry. Europe’s answer, by contrast, relies on joint procurement and large projects, exactly the structures that did not produce it.</p>
+        </section>
+
+        <section class="section">
+            <h2>III. The colonel who named the conflicting goals</h2>
+            <p>The most surprising voice of the series was the soldier’s. Every evening Christoph Göd did what most speakers avoided: he said what a demand costs and what it runs up against.</p>
+            <p>Whoever wants to be independent must mine and refine raw materials himself, and that collides with climate protection. Whoever takes oil revenues away from the Gulf states must know that consent is bought there, and help beforehand. Using less in peacetime deters no adversary who knows that your supplies will run out in war. When alliances break apart, every state must build all capabilities itself, and that drives the arms race on its own. Even an American government that recommits to NATO could not help Europe sufficiently in an emergency, because it lacks munitions and forces.</p>
+            <p>And Göd was the only one to name a remedy that starts with the individual: the duty to object. A soldier must not carry out an unlawful order. As an example he cited American generals who resigned or were removed in the dispute over the strikes on drug boats. That is the answer to the fig leaf: control is only real if the human in the loop may say no and actually does.</p>
+            <p>Göd’s conclusion was the same every evening: politics must set priorities. In saying so he asked the question everything leads to. No one answered it.</p>
+        </section>
+
+        <section class="section">
+            <h2>IV. What the series missed</h2>
+            <p><strong>It talked to itself.</strong> Almost only people from the same side spoke about polarisation. On the last evening, meant to show “counter-movements”, all three speakers stood on the side of transformation. The objection of industry came from the floor: at a trade union event in Hamburg “the house is on fire”; without a change of course this industry would vanish from Europe in ten to twenty years, and with it the power base that gave Europe a seat at the table at all. No one answered. Shortly before, a speaker had recommended “peaceful sabotage” to applause, in an army museum, without anyone asking who decides what is peaceful.</p>
+            <p><strong>It collected monsters, not designs.</strong> Almost all objects documented the threat: a sonic cannon, a drone, an indictment, a gold bar. Each time the commission accepted everything. Only on the last evening came a proposal that was not a piece of evidence but a tool. Steininger suggested examining the collection’s objects for their materials and the conflicts attached to them, a “chemical conflict footprint” analogous to the carbon footprint. His example was the Soviet T-34 tank with its aluminium engine: where did the aluminium come from, who extracted it and under what conditions? That turns an exhibit into a question. It was the best object of the series.</p>
+            <p><strong>It argued about power and law and decided nothing.</strong> Hoffberger-Pippan demanded that international law apply against allies too. Whoever would have to hand over Putin on arrival would have to do the same with Netanyahu, and Maduro’s abduction cannot be justified by calling his regime illegitimate. The sinologist Susanne Weigelin-Schwiedrzik held, by contrast, that the right of the stronger is currently the only right one can still recognise. Münkler advised Europeans not to keep calling out “international law”, which comes across as an admission of weakness. Yet his own vision needs a yardstick. He sees Europe’s task in the art of compromise, modelled on the imperial negotiator Trauttmansdorff at the Peace of Westphalia. But a compromise can only be measured against something, and that yardstick would be law.</p>
+            <p><strong>It did not see citizens as people who shape things.</strong> That is the gravest shortcoming. Twice the audience asked about it: “Who is we?” and “Who decides when it is enough?” They got no answer. Münkler called it his “worst scenario” that the population would not go along. He even explained why: anxiety cannot be dealt with politically. Only once did citizens appear as reasonable, when Küblböck referred to citizens’ assemblies in which randomly selected people support difficult measures. The thought remained half a sentence.</p>
+        </section>
+
+        <section class="section">
+            <h2>V. Cassandra</h2>
+            <p>When the objects were presented, Münkler recalled an essay of his, “Odysseus and Cassandra”. He was never interested in the fighters Achilles and Hector, he said, but in the thinkers. Cassandra knows from the start that the war will end badly, and no one believes her. Odysseus feigns peace in order to intensify the war, and succeeds.</p>
+            <p>There is no better image for the experts in the Arsenal. They see what is coming: the erosion of consent, the break-up of alliances, the arms race no one decided on. And they wonder why no one follows them. The series produced the image and did not apply it to itself.</p>
+            <p>We have dealt with Cassandra several times before, and so far we have stood on her side. <a href="neuer_ordner/html/kassandra-syndrom_en.html">“The Cassandra Syndrome”</a> described the cruel asymmetry of warning: if the warning is ignored, no one says afterwards that Cassandra was right; if it is heeded and disaster is averted, people say the danger was exaggerated. In <a href="spam_en.html">“SPAM”</a> we wrote: “the more often Cassandra is right, the more reliably she ends up in the filter.” In <a href="die-rufer-in-der-wueste_en.html">“The Unheard and Forgotten Voices in the Wilderness”</a>: “Cassandra’s curse was not that she saw the future. Her curse was that the others did not want to see it.”</p>
+            <p>What fits the Arsenal most precisely is what we wrote about <a href="georg-schramm-writing-on-the-wall_en.html">Georg Schramm</a> and his prize speech of 2012: “Cassandra was not disbelieved because she was incredible. She was disbelieved because the consequences of belief would have been unbearable.” Applause, we wrote, is the more polite version of this defence: one praises the messenger and forgets the message. That is exactly how the twelve evenings went. At the end there was applause, the commission accepted every object, and a week later the next situation briefing began.</p>
+            <p>This time we must add something that was missing from our earlier texts. The experts in Vienna are not powerless outsiders. They sit in institutes, advise governments and speak in a museum that answers to the Ministry of Defence. And in the myth Cassandra herself speaks from above. She is a king’s daughter and a seer, she knows better, and she never asks why she is not believed. Gramsci would have said: consent does not arise from being right. It is made, in schools, clubs, workplaces, everyday life, and in the end in the experience of having a say. Whoever only warns citizens gets not consent but anxiety. How anxiety works, Münkler explained himself.</p>
+            <p>Whoever wants to solve a technical problem does not first ask who is to blame but where the contradiction lies. The contradiction of the series is clearly named. Everyone knows politics must set priorities. No one knows how to win consent for them. Whoever wants to resolve that contradiction must ask about the procedure, not once more about the threat.</p>
+        </section>
+
+        <section class="section">
+            <h2>VI. What speaks against this</h2>
+            <p><strong>A discussion series need not deliver solutions.</strong> The series set out to take the measure, not to govern. True. But it called itself a “situation briefing”, and a situation briefing ends with a conclusion. The colonel drew one every evening. He showed that it can be done.</p>
+            <p><strong>The moderators themselves admitted the one-sidedness.</strong> That is honest and speaks for the organisers. It does not change the fact that the other side’s objection came almost only from the audience. Whoever talks about a divided society without inviting the other half describes the division instead of bridging it.</p>
+            <p><strong>Citizens’ assemblies are no cure-all.</strong> Also true. Their recommendations are not binding, and a government can ignore them. Our charge is not that the series should have demanded citizens’ assemblies. It is that it never asked the question of citizen participation at all.</p>
+            <p><strong>We analysed the series from transcripts.</strong> Automatic transcripts contain errors, especially for contributions in other languages. One speaker’s English talk we could read only in fragments. Where we rely on speakers’ figures, we checked them and noted errors in our working paper.</p>
+        </section>
+
+        <section class="section">
+            <h2>VII. How to refute this</h2>
+            <p>Our finding that the series did not see citizens as people who shape things would be refuted if, on one of the twelve evenings, there were a contribution that sets out a procedure of citizen participation rather than merely mentioning one. Our finding that only the colonel named the conflicting goals would be refuted if a speaker had measured his own demand against its costs. There are beginnings: Steininger conceded that arming against ecological insight could be right, and the political scientist Andreas Fulda said that defending Europe would mean environmental destruction. They remained single sentences.</p>
+        </section>
+
+        <section class="section">
+            <h2>VIII. For whom we judge</h2>
+            <p>We write for those who do not appear in the situation briefings: the skilled worker whose plant moves to Asia, the pensioner who wonders whether his heating is still allowed, the student who has only just been allowed to vote and is already expected to pay. They are talked about. They are not asked.</p>
+            <p>Expertise here means measuring the situation as precisely as the series did, with its figures and its contradictions. Ethos means not treating the people concerned as a danger or as an audience. The Arsenal was built to fire on its own city. It would be a good place to listen to it.</p>
+        </section>
+
+        <div class="author-block" id="quellen">
+            <p>Hans Ley &amp; Claude Dedo (Anthropic) &mdash; Nuremberg, 24 December 2026.</p>
+            <p><strong>Sources.</strong> Heeresgeschichtliches Museum Vienna, “Zeit der Monster – Lagebesprechungen in einer bedrohten Gegenwart”, twelve events from May to December 2026, recordings on the HGM YouTube channel; HGM press release of 16 April 2026. &middot; On Claude in the Maven targeting system: Washington Post and Wall Street Journal, March 2026, as reported by Responsible Statecraft and Anadolu (5 March 2026); Arms Control Association, “AI Plays Major Role in the War on Iran” (May 2026). &middot; Antonio Gramsci, Prison Notebooks, Notebook 3 (1930).</p>
+            <p><strong>Further reading:</strong> <a href="herrschen-ohne-fuehren_en.html">Ruling Without Leading</a> &middot; <a href="the-interregnum_en.html">The Interregnum</a> &middot; <a href="die-rufer-in-der-wueste_en.html">The Unheard and Forgotten Voices in the Wilderness</a> &middot; <a href="georg-schramm-writing-on-the-wall_en.html">Georg Schramm Saw the Writing on the Wall in 2012</a> &middot; <a href="spam_en.html">SPAM</a> &middot; <a href="neuer_ordner/html/kassandra-syndrom_en.html">The Cassandra Syndrome</a> &middot; <a href="wer-die-buechse-oeffnet_en.html">Who Opens the Box</a> &middot; <a href="novus-mons-sacer_en.html">Novus Mons Sacer</a> &middot; <a href="welche-demokratie_en.html">Which Democracy?</a></p>
+        </div>
+    </article>
+</main>
+
+
+<script>
+    function setSize(size) {
+        var root = document.documentElement;
+        root.className = root.className.replace(/size-\w+/g, '').trim();
+        root.classList.add('size-' + size);
+        document.body.className = document.body.className.replace(/size-\w+/g, '').trim();
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        const map = {small: 0, medium: 1, large: 2, xlarge: 3};
+        document.querySelectorAll('.size-btn')[map[size]].classList.add('active');
+        localStorage.setItem('essay-font-size', size);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('light-theme');
+        localStorage.setItem('essay-theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedSize = localStorage.getItem('essay-font-size');
+        if (savedSize) setSize(savedSize);
+        const savedTheme = localStorage.getItem('essay-theme');
+        if (savedTheme === 'light') document.body.classList.add('light-theme');
+    });
+    // Kommunikation mit dem umgebenden Frame (home-neu.html): Theme- und Groessen-Signale empfangen.
+    window.addEventListener('message', function(e) {
+        var msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'setTheme') {
+            if (msg.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        } else if (msg.type === 'setSize') {
+            var size = msg.size === 'normal' ? 'medium' : msg.size;
+            if (['small','medium','large','xlarge'].indexOf(size) >= 0) setSize(size);
+        }
+    });
+</script>
+<style>
+#kt-btn { position:fixed; right:1.2rem; bottom:1.2rem; z-index:900; font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.55rem 0.95rem; color:var(--accent); background:var(--bg-secondary); border:1px solid var(--accent); border-radius:2px; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,0.35); }
+#kt-btn:hover { background:var(--accent-dim); }
+#kt-overlay { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; }
+#kt-overlay.open { display:flex; }
+#kt-panel { position:relative; width:min(46rem, 94vw); height:88vh; background:var(--bg-secondary); border:1px solid var(--line); box-shadow:0 10px 40px rgba(0,0,0,0.5); }
+#kt-panel iframe { width:100%; height:100%; border:0; display:block; }
+#kt-close { position:absolute; top:0.4rem; right:1.5rem; z-index:2; background:none; border:0; color:var(--accent); font-size:1.5rem; line-height:1; cursor:pointer; padding:0.2rem 0.4rem; }
+@media print { #kt-btn, #kt-overlay { display:none !important; } }
+</style>
+<button id="kt-btn" type="button" aria-haspopup="dialog">Plain words</button>
+<div id="kt-overlay" role="dialog" aria-modal="true" aria-label="Plain words">
+  <div id="kt-panel"><button id="kt-close" type="button" aria-label="Close">&times;</button><iframe title="Plain words" data-src="kassandra-im-arsenal_klartext_en.html"></iframe></div>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('kt-btn'), ov = document.getElementById('kt-overlay'), fr = ov.querySelector('iframe');
+  function open() { if (!fr.src) fr.src = fr.getAttribute('data-src'); ov.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function close() { ov.classList.remove('open'); document.body.style.overflow = ''; btn.focus(); }
+  btn.addEventListener('click', open);
+  document.getElementById('kt-close').addEventListener('click', close);
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('open')) close(); });
+  window.addEventListener('message', function (e) { if (e.data && e.data.type === 'closeKlartext') close(); });
+})();
+</script>
+<script src="/zaehler/z.js" defer></script>
+</body>
+</html>
