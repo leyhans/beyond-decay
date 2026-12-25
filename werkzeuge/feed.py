@@ -50,6 +50,63 @@ def liste(seite, list_id):
     return ITEM.findall(teil)
 
 
+def seite_html(ausgabe, sprache, titel, beschreibung, eintraege):
+    # Lesbare Seite zum Feed für Besucher im Browser (Browser zeigen RSS sonst nur als Code)
+    en = sprache == 'en'
+    adresse = BASE + ausgabe
+    haupt = 'index-en.html' if en else 'index.html'
+    hinweis = (f'This is the page for our <strong>RSS feed</strong>. To be notified of new texts, copy this address into your feed reader '
+               f'(e.g. Feedly, Inoreader, Thunderbird or NetNewsWire): <code>{adresse}</code>') if en else (
+               f'Das ist die Seite zu unserem <strong>RSS-Feed</strong>. Wer über neue Texte benachrichtigt werden möchte, kopiert diese Adresse '
+               f'in seinen Feedreader (zum Beispiel Feedly, Inoreader, Thunderbird oder NetNewsWire): <code>{adresse}</code>')
+    zur = '&larr; beyond-decay.org main page' if en else '&larr; Zur Hauptseite von beyond-decay.org'
+    monat = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] if en else \
+            ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+    z = []
+    for d, url, tit, desc, art in eintraege:
+        dat = f'{d.day} {monat[d.month - 1]} {d.year}' if en else f'{d.day}. {monat[d.month - 1]} {d.year}'
+        z.append(f'<div class="item"><div class="meta">{dat}{" · " + html.escape(art) if art else ""}</div>'
+                 f'<a href="{html.escape(mit_kennung(url))}">{html.escape(tit)}</a>'
+                 + (f'<p>{html.escape(desc)}</p>' if desc else '') + '</div>')
+    name = ausgabe.replace('.xml', '.html')
+    seite = f'''<!DOCTYPE html>
+<html lang="{sprache}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>{html.escape(titel)}</title>
+<link rel="alternate" type="application/rss+xml" title="{html.escape(titel)}" href="/{ausgabe}">
+<style>
+  body {{ margin: 0; background: #fafaf8; color: #1a1a1a; font: 17px/1.55 Georgia, "Times New Roman", serif; }}
+  .wrap {{ max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }}
+  .hinweis {{ background: #f0f0ed; border-left: 3px solid #8a6d2f; padding: 12px 16px; font-size: 15px; margin-bottom: 26px; }}
+  .hinweis code {{ background: #fff; padding: 1px 5px; border: 1px solid #ddd; user-select: all; word-break: break-all; }}
+  h1 {{ font-size: 26px; margin: 0 0 4px; }}
+  .sub {{ color: #555; font-size: 15px; margin: 0 0 22px; }}
+  .item {{ padding: 12px 0; border-top: 1px solid rgba(138,109,47,.3); }}
+  .meta {{ font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: #8a6d2f; text-transform: uppercase; letter-spacing: .04em; }}
+  .item a {{ color: #1a1a1a; font-size: 19px; text-decoration: none; border-bottom: 1px solid rgba(138,109,47,.4); }}
+  .item a:hover {{ color: #8a6d2f; }}
+  .item p {{ margin: 4px 0 0; color: #444; font-size: 15px; }}
+  .zurueck {{ font-size: 15px; }} .zurueck a {{ color: #8a6d2f; }}
+</style>
+</head>
+<body><div class="wrap">
+<p class="zurueck"><a href="/{haupt}">{zur}</a></p>
+<div class="hinweis">{hinweis}</div>
+<h1>{html.escape(titel)}</h1>
+<p class="sub">{html.escape(beschreibung)}</p>
+{chr(10).join(z)}
+</div>
+<script src="/zaehler/z.js" defer></script>
+</body>
+</html>
+'''
+    (ROOT / name).write_text(seite, encoding='utf-8')
+    print(f'{name}: Seite zum Feed')
+
+
 def feed(index, ausgabe, sprache, titel, beschreibung):
     seite = (ROOT / index).read_text(encoding='utf-8')
     eintraege, gesehen = [], set()
@@ -90,6 +147,7 @@ def feed(index, ausgabe, sprache, titel, beschreibung):
         x.append('</item>')
     x += ['</channel>', '</rss>', '']
     (ROOT / ausgabe).write_text('\n'.join(x), encoding='utf-8')
+    seite_html(ausgabe, sprache, titel, beschreibung, eintraege)
     print(f'{ausgabe}: {len(eintraege)} Einträge')
 
 
