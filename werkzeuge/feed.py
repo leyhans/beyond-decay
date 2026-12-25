@@ -24,6 +24,13 @@ def text(s):
     return html.unescape(re.sub(r'<[^>]+>', '', s or '')).strip()
 
 
+def mit_kennung(url, von='rss'):
+    # Kennzeichen für den Seitenzähler: ?von=rss vor einem eventuellen #Anker
+    teil, _, anker = url.partition('#')
+    teil += ('&' if '?' in teil else '?') + 'von=' + von
+    return teil + ('#' + anker if anker else '')
+
+
 def datum(s):
     m = re.search(r'(\d{1,2})\.?\s+([A-Za-zÄÖÜäöü]+)\s+(\d{4})', s)
     if not m:
@@ -72,7 +79,7 @@ def feed(index, ausgabe, sprache, titel, beschreibung):
     for d, url, tit, desc, art in eintraege:
         x += ['<item>',
               f'<title>{html.escape(tit)}</title>',
-              f'<link>{html.escape(url)}</link>',
+              f'<link>{html.escape(mit_kennung(url))}</link>',
               f'<guid isPermaLink="true">{html.escape(url)}</guid>',
               f'<pubDate>{format_datetime(d)}</pubDate>',
               '<dc:creator>Hans Ley &amp; Claude Dedo (Anthropic)</dc:creator>']
