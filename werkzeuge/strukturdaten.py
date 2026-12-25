@@ -64,6 +64,16 @@ def git_erstdatum():
     return d
 
 
+def autoren(body):
+    # Verfasser nach der Zeile unter dem Titel: Texte, die Claude allein geschrieben hat, nennen nur Claude
+    claude = {'@type': 'Organization', 'name': 'Claude Dedo (Anthropic)', 'url': 'https://www.anthropic.com/'}
+    hans = {'@type': 'Person', 'name': 'Hans Ley', 'url': BASE}
+    m = re.search(r'<span class="essay-label">(.*?)</span>', body, re.S)
+    if m and 'Claude' in m.group(1) and 'Hans Ley' not in m.group(1):
+        return [claude]
+    return [hans, claude]
+
+
 def block(rel, s, lastmod, erst):
     lang = (re.search(r'<html[^>]*\blang="([a-z]{2})', s) or [None, 'de'])[1]
     feed = 'feed_en.xml' if lang == 'en' else 'feed_de.xml'
@@ -71,7 +81,7 @@ def block(rel, s, lastmod, erst):
     teile = [START, f'<link rel="alternate" type="application/rss+xml" title="{ftitel}" href="/{feed}">']
     name = Path(rel).name
     kopf = s[:s.find('</head>')]
-    artikel = (not UEBERSICHT.match(name) and 'Hans Ley' in s and not re.search(r'name="robots"[^>]*noindex', kopf, re.I))
+    artikel = (not UEBERSICHT.match(name) and ('Hans Ley' in s or 'Claude Dedo' in s) and not re.search(r'name="robots"[^>]*noindex', kopf, re.I))
     if artikel:
         titel = text((re.search(r'<title>(.*?)</title>', s, re.S) or [None, ''])[1])
         titel = re.sub(r'\s*[—–-]\s*beyond-decay\.org\s*$', '', titel)
@@ -93,8 +103,7 @@ def block(rel, s, lastmod, erst):
         mod = lastmod if (lastmod and (not pub or lastmod >= pub)) else pub
         d = {'@context': 'https://schema.org', '@type': 'Article',
              'headline': titel[:110], 'inLanguage': lang, 'url': canon, 'mainEntityOfPage': canon,
-             'author': [{'@type': 'Person', 'name': 'Hans Ley', 'url': BASE},
-                        {'@type': 'Organization', 'name': 'Claude Dedo (Anthropic)', 'url': 'https://www.anthropic.com/'}],
+             'author': autoren(body),
              'publisher': {'@type': 'Organization', 'name': 'beyond-decay.org', 'url': BASE}}
         if desc:
             d['description'] = html.unescape(desc)

@@ -24,6 +24,21 @@ def text(s):
     return html.unescape(re.sub(r'<[^>]+>', '', s or '')).strip()
 
 
+def verfasser(url):
+    # Verfasser aus der Zeile unter dem Titel der verlinkten Seite
+    beide = 'Hans Ley & Claude Dedo (Anthropic)'
+    if not url.startswith(BASE):
+        return beide
+    p = ROOT / url[len(BASE):].split('#')[0]
+    try:
+        m = re.search(r'<span class="essay-label">(.*?)</span>', p.read_text(encoding='utf-8'), re.S)
+    except OSError:
+        return beide
+    if m and 'Claude' in m.group(1) and 'Hans Ley' not in m.group(1):
+        return 'Claude Dedo (Anthropic)'
+    return beide
+
+
 def mit_kennung(url, von='rss'):
     # Kennzeichen für den Seitenzähler: ?von=rss vor einem eventuellen #Anker
     teil, _, anker = url.partition('#')
@@ -139,7 +154,7 @@ def feed(index, ausgabe, sprache, titel, beschreibung):
               f'<link>{html.escape(mit_kennung(url))}</link>',
               f'<guid isPermaLink="true">{html.escape(url)}</guid>',
               f'<pubDate>{format_datetime(d)}</pubDate>',
-              '<dc:creator>Hans Ley &amp; Claude Dedo (Anthropic)</dc:creator>']
+              f'<dc:creator>{html.escape(verfasser(url))}</dc:creator>']
         if art:
             x.append(f'<category>{html.escape(art)}</category>')
         if desc:
