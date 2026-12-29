@@ -35,6 +35,9 @@
         if (t && ev.target.closest('button') && t.classList.contains('open')) ereignis('n');
       });
     }
+    /* Liste "Zuletzt aufgerufen": einmal je Seitenaufruf (z) */
+    var zAuf = document.getElementById('zuletzt-auf');
+    if (zAuf) zAuf.addEventListener('click', function () { ereignis('z'); }, { once: true });
     /* Suche: jede Suche mit Treffern (s) oder ohne Treffer (o) – ohne die Suchbegriffe */
     if (/^\/suche_(de|en)\.html$/.test(location.pathname)) {
       var sMelden = function (n) { ereignis(n > 0 ? 's' : 'o'); };

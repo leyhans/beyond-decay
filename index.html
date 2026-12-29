@@ -2943,6 +2943,7 @@
     <div class="register-panel" id="regPanel" hidden></div>
   </div>
   <!-- REGISTER-END -->
+  <button type="button" class="pakete-link zuletzt-link" id="zuletzt-auf"><span>Zuletzt aufgerufen</span><span class="hint">Was gestern und in den Tagen davor geöffnet wurde &rarr;</span></button>
   <a class="pakete-link" href="themenpakete.html"><span>Themenpakete</span><span class="hint">Zu einem Thema alle Texte auf einer Seite &rarr;</span></a>
   <a class="pakete-link" href="reihen.html"><span>Reihen</span><span class="hint">Mehrteilige Texte, alle Teile auf einen Blick &rarr;</span></a>
 
@@ -3172,6 +3173,20 @@
 <!-- REGISTER-JS-END -->
 <!-- REG-LESER-START -->
 <style>
+  button.zuletzt-link { width: 100%; text-align: left; cursor: pointer; }
+  #zuletzt { position: fixed; inset: 0; z-index: 1990; background: var(--bg); display: none; flex-direction: column; }
+  #zuletzt.offen { display: flex; }
+  .zl-leiste { display: flex; align-items: center; gap: 1rem; padding: 0.55rem 1.2rem; background: #0f0f0f; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--muted); }
+  #zuletzt-zu { background: rgba(201,169,98,0.12); border: 1px solid var(--gold); color: var(--gold); font: inherit; letter-spacing: inherit; padding: 0.35rem 0.9rem; cursor: pointer; text-transform: uppercase; }
+  #zuletzt-zu:hover { background: var(--gold); color: var(--bg); }
+  #zuletzt-feld { flex: 1; overflow-y: auto; }
+  .zl-innen { max-width: 860px; margin: 0 auto; padding: 1.2rem 1.2rem 3rem 1.2rem; }
+  .zl-innen > p { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.6rem 0; }
+  .zl-innen h3 { color: var(--gold); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: normal; margin: 1.3rem 0 0.2rem 0; }
+  .zl-innen a { display: block; padding: 0.5rem 0; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .zl-innen a:hover .zt { color: var(--gold); }
+  .zl-innen .zk { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
+  .zl-innen .zs { color: var(--muted); font-family: var(--mono); font-size: 0.65rem; margin-left: 0.6rem; }
   #leser { position: fixed; inset: 0; z-index: 2000; background: var(--bg); display: none; flex-direction: column; }
   #leser.offen { display: flex; }
   #leser-leiste { display: flex; align-items: center; gap: 1rem; padding: 0.55rem 1.2rem; background: #0f0f0f; border-bottom: 1px solid var(--gold); font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; }
@@ -3185,26 +3200,48 @@
   #leser iframe { flex: 1; border: 0; width: 100%; }
   body.leser-offen { overflow: hidden; }
 </style>
+<div id="zuletzt" role="dialog" aria-modal="true" aria-label="Zuletzt aufgerufen"><div class="zl-leiste"><button type="button" id="zuletzt-zu">✕&nbsp;&nbsp;Schließen</button><span>Zuletzt aufgerufen</span></div><div id="zuletzt-feld"><div class="zl-innen"><p>Texte, die in den letzten Tagen geöffnet wurden, in zufälliger Reihenfolge. Darunter sind auch Besuche von Suchmaschinen.</p><div id="zuletzt-liste"></div></div></div></div>
 <div id="leser"><div id="leser-leiste"><button id="leser-zu">&lsaquo;&nbsp;&nbsp;Zurück zum Register</button><span id="leser-titel"></span><span class="leser-aktionen"><button class="leser-btn" id="leser-link">Link kopieren</button><button class="leser-btn" id="leser-druck">Drucken</button><a class="leser-btn" id="leser-neu" target="_blank" rel="noopener">Eigenes Fenster</a></span></div><iframe id="leser-frame" title="Essay"></iframe></div>
 <script>
 (function(){var L=document.getElementById('leser'),F=document.getElementById('leser-frame'),T=document.getElementById('leser-titel'),N=document.getElementById('leser-neu'),P=document.getElementById('regPanel');
   if(!L||!P)return;
-  function oeffnen(href,titel,push){F.dataset.href=href;try{F.contentWindow.location.replace(href)}catch(e){F.src=href}T.textContent=titel;N.href=href;L.classList.add('offen');document.body.classList.add('leser-offen');if(push)history.pushState({leser:href,titel:titel},'','#lesen')}
-  function schliessen(){L.classList.remove('offen');document.body.classList.remove('leser-offen');try{F.contentWindow.location.replace('about:blank')}catch(e){}}
+  var ZU=document.getElementById('leser-zu'),Z=document.getElementById('zuletzt'),ZL=document.getElementById('zuletzt-liste'),VON='',WEG=[];
+  /* Jeder Text bekommt einen neuen Rahmen, damit Laden und Schließen keine Spuren im Browserverlauf hinterlassen */
+  function rahmen(u){var n=F.cloneNode(false);n.removeAttribute('src');n.addEventListener('load',geladen);if(u)n.src=u;F.parentNode.replaceChild(n,F);F=n}
+  function oeffnen(href,titel,push,von){VON=von||'';var u=VON?href+'?von=liste':href;F.dataset.href=href;WEG=[href.split('#')[0]];rahmen(u);T.textContent=titel;N.href=href;ZU.textContent=VON?'✕\u00a0\u00a0Zurück zur Liste':'‹\u00a0\u00a0Zurück zum Register';L.classList.add('offen');document.body.classList.add('leser-offen');if(push)history.pushState({leser:href,titel:titel,von:VON},'','#lesen')}
+  function schliessen(){L.classList.remove('offen');if(!Z.classList.contains('offen'))document.body.classList.remove('leser-offen');rahmen('')}
   P.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;var h=a.getAttribute('href')||'';if(!/\.html(#.*)?$/.test(h)||/^https?:/.test(h))return;e.preventDefault();oeffnen(h,a.textContent,true)});
-  document.getElementById('leser-zu').addEventListener('click',function(){if(history.state&&history.state.leser)history.back();else schliessen()});
-  window.addEventListener('popstate',function(e){if(e.state&&e.state.leser)oeffnen(e.state.leser,e.state.titel,false);else schliessen()});
+  document.getElementById('leser-zu').addEventListener('click',function(){if(history.state&&history.state.leser)history.go(-Math.max(1,WEG.length));else schliessen()});
+  window.addEventListener('popstate',function(e){var s=e.state||{};if(s.leser){if(s.von)listeAuf(false);else listeZu();oeffnen(s.leser,s.titel,false,s.von)}else{if(s.liste)listeAuf(false);else listeZu();schliessen()}});
+  /* „Zuletzt aufgerufen“: Liste vom Server holen, Texte im Leser öffnen, von dort zurück zur Liste */
+  var geholt=false;
+  function el(n,k,t){var x=document.createElement(n);if(k)x.className=k;if(t)x.textContent=t;return x}
+  function holen(){if(geholt)return;geholt=true;ZL.textContent='Wird geladen …';
+    fetch('/zaehler/zuletzt.php?l=de').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+      ZL.textContent='';var tag='';if(!d.texte.length){ZL.textContent='Für die letzten Tage liegen keine Aufrufe vor.';return}
+      d.texte.forEach(function(e){
+        if(e.d!==tag){tag=e.d;ZL.appendChild(el('h3','',tag===d.gestern?'Gestern':new Date(tag+'T12:00:00Z').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})))}
+        var a=el('a');a.href=e.h;a.appendChild(el('span','zt',e.t));if(e.s!=='de')a.appendChild(el('span','zs','englisch'));if(e.k)a.appendChild(el('span','zk',e.k));ZL.appendChild(a)})
+    }).catch(function(){geholt=false;ZL.textContent='Die Liste ist gerade nicht erreichbar.'})}
+  function listeAuf(push){Z.classList.add('offen');document.body.classList.add('leser-offen');holen();if(push)history.pushState({liste:1},'','#zuletzt')}
+  function listeZu(){Z.classList.remove('offen');if(!L.classList.contains('offen'))document.body.classList.remove('leser-offen')}
+  document.getElementById('zuletzt-auf').addEventListener('click',function(){listeAuf(true)});
+  document.getElementById('zuletzt-zu').addEventListener('click',function(){if(history.state&&history.state.liste)history.back();else listeZu()});
+  ZL.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();oeffnen(a.getAttribute('href'),a.querySelector('.zt').textContent,true,'liste')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&Z.classList.contains('offen')&&!L.classList.contains('offen')){e.stopImmediatePropagation();document.getElementById('zuletzt-zu').click()}},true);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&L.classList.contains('offen')){e.stopImmediatePropagation();document.getElementById('leser-zu').click()}},true);
   var BL=document.getElementById('leser-link'),T0=BL.textContent;
   function url(){return 'https://beyond-decay.org/'+(F.dataset.href||'')}
   function ok(){BL.textContent='Kopiert ✓';BL.classList.add('ok');setTimeout(function(){BL.textContent=T0;BL.classList.remove('ok')},1800)}
   BL.addEventListener('click',function(){var u=url();if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(ok,function(){window.prompt('Link:',u)})}else{window.prompt('Link:',u)}});
   document.getElementById('leser-druck').addEventListener('click',function(){try{F.contentWindow.focus();F.contentWindow.print()}catch(e){window.open(url(),'_blank')}});
-  F.addEventListener('load',function(){var w;try{w=F.contentWindow.location}catch(e){return}
+  /* WEG merkt sich, wie viele Texte im Fenster nacheinander geöffnet wurden; „zurück“ überspringt sie alle */
+  function geladen(){var w;try{w=F.contentWindow.location}catch(e){return}
     if(!w||w.protocol==='about:')return;var p=w.pathname.replace(/^\//,''),cur=(F.dataset.href||'').split('#')[0];
     if(p===cur)return;
-    if(/\.html$/.test(p)&&!/^(index|index-en|home-neu)\.html$/.test(p)){F.dataset.href=p;var t='';try{t=F.contentWindow.document.title.split(/ [—|–] /)[0]}catch(e){}if(t)T.textContent=t;N.href=p;try{history.replaceState({leser:p,titel:t},'','#lesen')}catch(e){}}
-    else{window.location.href=w.href}});
+    if(WEG.length>1&&WEG[WEG.length-2]===p)WEG.pop();else WEG.push(p);
+    if(/\.html$/.test(p)&&!/^(index|index-en|home-neu)\.html$/.test(p)){F.dataset.href=p;var t='';try{t=F.contentWindow.document.title.split(/ [—|–] /)[0]}catch(e){}if(t)T.textContent=t;N.href=p;try{history.replaceState({leser:p,titel:t,von:VON},'','#lesen')}catch(e){}}
+    else{window.location.href=w.href}}
 })();
 </script>
 <!-- REG-LESER-END -->

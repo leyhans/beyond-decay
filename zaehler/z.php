@@ -14,10 +14,10 @@ $p = isset($_POST['p']) ? (string)$_POST['p'] : '';
 $r = isset($_POST['r']) ? strtolower((string)$_POST['r']) : '';
 $v = isset($_POST['v']) ? strtolower((string)$_POST['v']) : '';
 $ereignis = isset($_POST['e']) ? (string)$_POST['e'] : '';      // '' = Aufruf, '1' = zu Ende gelesen, 'k' = Kurzfassung gelesen,
-// 'r' = Register geöffnet, 'n' = Registereintrag aufgeklappt, 's' = Suche mit Treffern, 'o' = Suche ohne Treffer
-if (!in_array($ereignis, array('', '1', 'k', 'r', 'n', 's', 'o'), true)) { http_response_code(204); exit; }
+// 'r' = Register geöffnet, 'n' = Registereintrag aufgeklappt, 's' = Suche mit Treffern, 'o' = Suche ohne Treffer, 'z' = Liste „Zuletzt aufgerufen“ geöffnet
+if (!in_array($ereignis, array('', '1', 'k', 'r', 'n', 's', 'o', 'z'), true)) { http_response_code(204); exit; }
 if ($p === '/' ) $p = '/index.html';
-if (($ereignis === 'r' || $ereignis === 'n') && !preg_match('#^/index(-en)?\.html$#', $p)) { http_response_code(204); exit; }
+if (($ereignis === 'r' || $ereignis === 'n' || $ereignis === 'z') && !preg_match('#^/index(-en)?\.html$#', $p)) { http_response_code(204); exit; }
 if (($ereignis === 's' || $ereignis === 'o') && !preg_match('#^/suche_(de|en)\.html$#', $p)) { http_response_code(204); exit; }
 if (strlen($p) > 200 || !preg_match('#^/[A-Za-z0-9._/\-]*\.html$#', $p) || strpos($p, '..') !== false) { http_response_code(204); exit; }
 if (strlen($r) > 100 || !preg_match('/^[a-z0-9.\-]*$/', $r)) $r = '';
@@ -48,7 +48,7 @@ unset($ip);
 $datei = $dir . '/' . gmdate('Y-m') . '.json';
 $d = is_file($datei) ? json_decode(file_get_contents($datei), true) : null;
 if (!is_array($d)) $d = array();
-foreach (array('tage', 'herkunft', 'gelesen', 'kurz', 'quellen', 'besucher', 'hilfen') as $schl) if (!isset($d[$schl]) || !is_array($d[$schl])) $d[$schl] = array();
+foreach (array('tage', 'herkunft', 'gelesen', 'kurz', 'quellen', 'besucher', 'hilfen', 'liste') as $schl) if (!isset($d[$schl]) || !is_array($d[$schl])) $d[$schl] = array();
 
 // --- Tageskennungen früherer Tage zu Zahlen zusammenfassen und löschen -----------
 foreach (glob($dir . '/besucher-*.json') as $bf) {
@@ -81,6 +81,10 @@ if ($ereignis === '1') {
 } else {
   if (!isset($d['tage'][$tag][$p])) $d['tage'][$tag][$p] = 0;
   $d['tage'][$tag][$p]++;
+  if ($v === 'liste') {                                      // aus „Zuletzt aufgerufen“ angeklickt: getrennt mitzählen, damit die Liste sich nicht selbst füttert
+    if (!isset($d['liste'][$tag][$p])) $d['liste'][$tag][$p] = 0;
+    $d['liste'][$tag][$p]++;
+  }
   if ($q !== 'intern' && $q !== 'direkt') { if (!isset($d['herkunft'][$q])) $d['herkunft'][$q] = 0; $d['herkunft'][$q]++; }
   if (!isset($d['quellen'][$p][$q])) $d['quellen'][$p][$q] = 0;
   $d['quellen'][$p][$q]++;
