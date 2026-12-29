@@ -133,3 +133,18 @@
     }
   } catch (e) {}
 })();
+
+/* beyond-decay.org – Links im Text deutlicher kenntlich machen: Goldton auch bei fetten Links, sichtbarer Unterstrich */
+(function () {
+  try {
+    var v = getComputedStyle(document.body);
+    if (!v.getPropertyValue('--accent').trim() || !document.querySelector('article')) return;
+    var n = ':not([class]):not([style])', w = ['article p a', 'article li a', 'article td a', '.erg-hinweis a', '.author-block a'];
+    var s = function (e) { return w.map(function (x) { return x + n + e; }).join(','); };
+    var st = document.createElement('style');
+    st.textContent = s('') + '{color:var(--accent);border-bottom:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.25em}'
+      + s(' strong') + ',' + s(' em') + '{color:inherit}'
+      + s(':hover') + '{text-decoration-thickness:2px;background:var(--accent-dim,rgba(201,169,98,0.12))}';
+    document.head.appendChild(st);
+  } catch (e) {}
+})();
