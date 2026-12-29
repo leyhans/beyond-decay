@@ -77,7 +77,11 @@ $summe = array_sum($proTag); $summeGel = array_sum($gelTag); $summeKurz = array_
 $texte = array(); $uebers = array();
 foreach ($proSeite as $p => $n) { if (ist_uebersicht($p)) $uebers[$p] = $n; else $texte[$p] = $n; }
 $summeTexte = array_sum($texte); $summeUebers = array_sum($uebers);
-$summeBesucher = 0; foreach ($besucher as $z) $summeBesucher += $z['n'];
+$summeBesucher = 0; $bekannt = 0; $summeFluechtig = 0; $summeLeser = 0;
+foreach ($besucher as $z) {
+  $summeBesucher += $z['n'];
+  if (isset($z['fluechtig'])) { $bekannt += $z['n']; $summeFluechtig += $z['fluechtig']; $summeLeser += $z['leser']; }   // erst ab 29.12.2026 erfasst
+}
 function quellenText($qs, $max) { $t = array(); foreach (array_slice($qs, 0, $max, true) as $q => $n) $t[] = $q . ' ' . $n; return implode(', ', $t); }
 
 function titel($p) {
@@ -98,8 +102,8 @@ if (isset($_GET['csv'])) {
   foreach ($proSeite as $p => $n) echo $n . ';' . (isset($kurzSeite[$p]) ? $kurzSeite[$p] : 0) . ';' . (isset($gelSeite[$p]) ? $gelSeite[$p] : 0) . ';' . (ist_uebersicht($p) ? 'Übersicht' : 'Text') . ';' . $p . ';"' . str_replace('"', '""', titel($p)) . '";"' . (isset($quellenSeite[$p]) ? quellenText($quellenSeite[$p], 50) : '') . "\"\n";
   echo "\nTag;Aufrufe;Kurzfassung;Gelesen\n";
   foreach ($proTag as $t => $n) echo $t . ';' . $n . ';' . (isset($kurzTag[$t]) ? $kurzTag[$t] : 0) . ';' . (isset($gelTag[$t]) ? $gelTag[$t] : 0) . "\n";
-  echo "\nTag;Besucher;nur Übersichten;1 Text;2-3 Texte;4-9 Texte;10+ Texte;mit Kurzfassung;mit ganzem Text\n";
-  foreach ($besucher as $t => $z) echo $t . ';' . $z['n'] . ';' . $z['nur_uebersicht'] . ';' . $z['t1'] . ';' . $z['t2_3'] . ';' . $z['t4_9'] . ';' . $z['t10'] . ';' . $z['mit_kurz'] . ';' . $z['mit_gelesen'] . "\n";
+  echo "\nTag;Besucher;nur Übersichten;1 Text;2-3 Texte;4-9 Texte;10+ Texte;mit Kurzfassung;mit ganzem Text;Leser;flüchtig\n";
+  foreach ($besucher as $t => $z) echo $t . ';' . $z['n'] . ';' . $z['nur_uebersicht'] . ';' . $z['t1'] . ';' . $z['t2_3'] . ';' . $z['t4_9'] . ';' . $z['t10'] . ';' . $z['mit_kurz'] . ';' . $z['mit_gelesen'] . ';' . (isset($z['fluechtig']) ? $z['leser'] . ';' . $z['fluechtig'] : ';') . "\n";
   echo "\nTag;Register geöffnet;Einträge aufgeklappt;Suchseite aufgerufen;Suchen mit Treffern;Suchen ohne Treffer\n";
   foreach ($hilfen as $t => $z) echo $t . ';' . $z['r'] . ';' . $z['n'] . ';' . $z['seite'] . ';' . $z['s'] . ';' . $z['o'] . "\n";
   echo "\nQuelle;Aufrufe\n";
@@ -127,13 +131,15 @@ td.n{text-align:right;font-family:monospace;color:#c9a962;width:4em}.bar{backgro
 <a href="<?= $e($link($tage) . '&csv=1') ?>">CSV herunterladen</a></div>
 <p><strong><?= $summeBesucher ?></strong> Besucher · <strong><?= $summeTexte ?></strong> Aufrufe von Texten · <?= $summeUebers ?> Aufrufe von Übersichtsseiten · <strong><?= $summeKurz ?></strong> Kurzfassungen gelesen · <strong><?= $summeGel ?></strong> Texte zu Ende gelesen
 <span class="klein">· ohne eigene Aufrufe und Bots · Zeiten in UTC · Besucher und Kurzfassungen werden seit 21.12.2026 gezählt</span></p>
+<?php if ($bekannt > 0): ?><p>Von <strong><?= $bekannt ?></strong> Besuchern<?= $bekannt < $summeBesucher ? ' seit dem 29.12.2026' : '' ?>: <strong><?= $summeLeser ?></strong> haben gelesen · <?= $bekannt - $summeLeser - $summeFluechtig ?> haben sich umgesehen · <?= $summeFluechtig ?> waren nur flüchtig da
+<span class="klein">· gelesen = eine Kurzfassung oder einen Text zu Ende gelesen · umgesehen = mehr als ein Aufruf oder Register/Suche benutzt · flüchtig = ein einziger Aufruf, nichts gelesen; darunter sind vermutlich viele Programme, die sich als Browser ausgeben, aber auch Menschen, die gleich wieder gegangen sind</span></p><?php endif; ?>
 <h2>Besucher pro Tag</h2>
-<p class="klein">Ein Besucher = eine Tageskennung (am nächsten Tag ist derselbe Mensch ein neuer Besucher). Spalten: Besucher · nur Übersichtsseiten · so viele Texte aufgerufen: 1 · 2–3 · 4–9 · 10 und mehr · davon mindestens eine Kurzfassung gelesen · mindestens einen Text zu Ende gelesen</p>
-<table><tr class="klein"><td>Tag</td><td class="n">Besucher</td><td class="n">nur Übers.</td><td class="n">1</td><td class="n">2–3</td><td class="n">4–9</td><td class="n">10+</td><td class="n">Kurzf.</td><td class="n">ganz</td></tr>
+<p class="klein">Ein Besucher = eine Tageskennung (am nächsten Tag ist derselbe Mensch ein neuer Besucher). Spalten: Besucher · nur Übersichtsseiten · so viele Texte aufgerufen: 1 · 2–3 · 4–9 · 10 und mehr · davon mindestens eine Kurzfassung gelesen · mindestens einen Text zu Ende gelesen · Leser insgesamt · nur flüchtig da (Tage vor dem 29.12.2026: nicht erfasst, –)</p>
+<table><tr class="klein"><td>Tag</td><td class="n">Besucher</td><td class="n">nur Übers.</td><td class="n">1</td><td class="n">2–3</td><td class="n">4–9</td><td class="n">10+</td><td class="n">Kurzf.</td><td class="n">ganz</td><td class="n">Leser</td><td class="n">flüchtig</td></tr>
 <?php foreach ($besucher as $t => $z): ?>
-<tr><td><?= $e($t) ?></td><td class="n"><?= $z['n'] ?></td><td class="n"><?= $z['nur_uebersicht'] ?></td><td class="n"><?= $z['t1'] ?></td><td class="n"><?= $z['t2_3'] ?></td><td class="n"><?= $z['t4_9'] ?></td><td class="n"><?= $z['t10'] ?></td><td class="n"><?= $z['mit_kurz'] ?></td><td class="n"><?= $z['mit_gelesen'] ?></td></tr>
+<tr><td><?= $e($t) ?></td><td class="n"><?= $z['n'] ?></td><td class="n"><?= $z['nur_uebersicht'] ?></td><td class="n"><?= $z['t1'] ?></td><td class="n"><?= $z['t2_3'] ?></td><td class="n"><?= $z['t4_9'] ?></td><td class="n"><?= $z['t10'] ?></td><td class="n"><?= $z['mit_kurz'] ?></td><td class="n"><?= $z['mit_gelesen'] ?></td><td class="n"><?= isset($z['leser']) ? $z['leser'] : '–' ?></td><td class="n"><?= isset($z['fluechtig']) ? $z['fluechtig'] : '–' ?></td></tr>
 <?php endforeach; ?>
-<?php if (!$besucher): ?><tr><td class="klein" colspan="9">noch keine</td></tr><?php endif; ?></table>
+<?php if (!$besucher): ?><tr><td class="klein" colspan="11">noch keine</td></tr><?php endif; ?></table>
 <h2>Register und Suche</h2>
 <p class="klein">Das Register ist keine eigene Seite, sondern ein Feld auf der Hauptseite. „Geöffnet“ zählt höchstens einmal je Aufruf der Hauptseite. Welche Namen und Suchwörter benutzt werden, wird nicht gespeichert. Register und Suchen werden seit 29.12.2026 gezählt, Aufrufe der Suchseite schon länger.</p>
 <table><tr class="klein"><td>Tag</td><td class="n">Register geöffnet</td><td class="n">Einträge aufgekl.</td><td class="n">Suchseite</td><td class="n">Suchen mit Treffern</td><td class="n">ohne Treffer</td></tr>
@@ -157,13 +163,13 @@ td.n{text-align:right;font-family:monospace;color:#c9a962;width:4em}.bar{backgro
 <?php foreach (array_reverse($proTag, true) as $t => $n): ?>
 <tr><td><?= $e($t) ?></td><td class="n"><?= $n ?></td><td class="n" title="Kurzfassung gelesen"><?= isset($kurzTag[$t]) ? $kurzTag[$t] : '' ?></td><td class="n" title="zu Ende gelesen"><?= isset($gelTag[$t]) ? $gelTag[$t] : '' ?></td><td><span class="bar" style="width:<?= round(80 * $n / $max) ?>px"></span></td></tr>
 <?php endforeach; ?></table>
-<h2>Woher</h2><table>
+<h2>Woher (ganze Monate)</h2><table>
 <?php foreach (array_slice($quellen, 0, 40, true) as $q => $n): ?>
 <tr><td><?= $e($q) ?></td><td class="n"><?= $n ?></td></tr>
 <?php endforeach; ?>
 <?php if (!$quellen): ?><tr><td class="klein">noch keine</td></tr><?php endif; ?></table>
 <p class="klein">direkt = ohne erkennbare Herkunft (Lesezeichen, eingetippt, Mail-Programm) · intern = Klick auf einer unserer Seiten · von:… = Kennzeichen im Link (?von=…), z. B. von:newsletter, von:linkedin · sonst die Website, von der jemand kam. Monatsweise gezählt, ab Dezember 2026.</p>
-<h2>Herkunft</h2><table>
+<h2>Herkunft (ganze Monate)</h2><table>
 <?php foreach (array_slice($herkunft, 0, 40, true) as $h => $n): ?>
 <tr><td><?= $e($h) ?></td><td class="n"><?= $n ?></td></tr>
 <?php endforeach; ?>

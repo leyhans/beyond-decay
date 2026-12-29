@@ -87,8 +87,6 @@ if ($ereignis === '1') {
 }
 file_put_contents($datei, json_encode($d, JSON_UNESCAPED_SLASHES), LOCK_EX);
 
-if ($ereignis !== '' && $ereignis !== '1' && $ereignis !== 'k') { flock($sperre, LOCK_UN); fclose($sperre); http_response_code(204); exit; }
-
 // --- Besucher des heutigen Tages -----------------------------------------------
 $bdatei = $dir . '/besucher-' . $tag . '.json';
 $b = is_file($bdatei) ? json_decode(file_get_contents($bdatei), true) : array();
@@ -96,6 +94,7 @@ if (!is_array($b)) $b = array();
 if (!isset($b[$kennung])) $b[$kennung] = array('a' => 0, 'u' => 0, 'k' => 0, 'g' => 0);
 if ($ereignis === '1') $b[$kennung]['g']++;
 elseif ($ereignis === 'k') $b[$kennung]['k']++;
+elseif ($ereignis !== '') $b[$kennung]['h'] = 1;           // Register oder Suche benutzt
 elseif (ist_uebersicht($p)) $b[$kennung]['u']++;
 else $b[$kennung]['a']++;
 file_put_contents($bdatei, json_encode($b), LOCK_EX);

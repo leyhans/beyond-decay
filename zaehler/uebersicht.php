@@ -9,7 +9,7 @@ function ist_uebersicht($p) {
 
 // Tageskennungen eines Tages zu reinen Zahlen zusammenfassen
 function besucher_zusammenfassen($b) {
-  $z = array('n' => 0, 'nur_uebersicht' => 0, 't1' => 0, 't2_3' => 0, 't4_9' => 0, 't10' => 0, 'mit_kurz' => 0, 'mit_gelesen' => 0);
+  $z = array('n' => 0, 'nur_uebersicht' => 0, 't1' => 0, 't2_3' => 0, 't4_9' => 0, 't10' => 0, 'mit_kurz' => 0, 'mit_gelesen' => 0, 'fluechtig' => 0, 'leser' => 0);
   if (!is_array($b)) return $z;
   foreach ($b as $x) {
     $z['n']++;
@@ -17,6 +17,9 @@ function besucher_zusammenfassen($b) {
     if ($a == 0) $z['nur_uebersicht']++; elseif ($a == 1) $z['t1']++; elseif ($a <= 3) $z['t2_3']++; elseif ($a <= 9) $z['t4_9']++; else $z['t10']++;
     if (!empty($x['k'])) $z['mit_kurz']++;
     if (!empty($x['g'])) $z['mit_gelesen']++;
+    // Leser: Kurzfassung oder Text gelesen; flüchtig: höchstens ein Aufruf, nichts gelesen, weder Register noch Suche benutzt
+    if (!empty($x['k']) || !empty($x['g'])) $z['leser']++;
+    elseif ($a + (isset($x['u']) ? $x['u'] : 0) <= 1 && empty($x['h'])) $z['fluechtig']++;
   }
   return $z;
 }
