@@ -22,6 +22,25 @@
       }
     };
     senden(d);
+    var ereignis = function (e) { senden('p=' + encodeURIComponent(location.pathname) + '&e=' + e); };
+    /* Register auf der Hauptseite: einmal je Seitenaufruf "geöffnet" (r), dazu jeder aufgeklappte Eintrag (n) – ohne den Namen */
+    var rAbc = document.getElementById('regAbc'), rFeld = document.getElementById('regPanel'), rGemeldet = false;
+    if (rAbc && rFeld) {
+      rAbc.addEventListener('click', function (ev) {
+        if (rGemeldet || !ev.target.closest('button')) return;
+        rGemeldet = true; ereignis('r');
+      });
+      rFeld.addEventListener('click', function (ev) {
+        var t = ev.target.closest('.reg-term');
+        if (t && ev.target.closest('button') && t.classList.contains('open')) ereignis('n');
+      });
+    }
+    /* Suche: jede Suche mit Treffern (s) oder ohne Treffer (o) – ohne die Suchbegriffe */
+    if (/^\/suche_(de|en)\.html$/.test(location.pathname)) {
+      var sMelden = function (n) { ereignis(n > 0 ? 's' : 'o'); };
+      (window.bdSuchen || []).forEach(sMelden);
+      window.bdSuchen = { push: sMelden };
+    }
     /* "Kurzfassung gelesen": einmal melden, wenn das Ende des Kastens "Kurz gefasst" sichtbar war
        und mindestens 20 Sekunden vergangen sind */
     var kasten = document.getElementById('kurz');

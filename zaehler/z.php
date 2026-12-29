@@ -1,7 +1,7 @@
 <?php
 // beyond-decay.org – Seitenzähler.
 // Gespeichert werden Seite, Tag, Herkunftsdomain bzw. Kennzeichen (?von=), ob die Kurzfassung bzw. die Seite
-// zu Ende gelesen wurde, und eine Tageskennung. Die Tageskennung ist eine Prüfsumme aus IP-Adresse, Browserkennung
+// zu Ende gelesen wurde, wie oft das Register geöffnet und gesucht wurde (ohne Namen und Suchbegriffe), und eine Tageskennung. Die Tageskennung ist eine Prüfsumme aus IP-Adresse, Browserkennung
 // und einem Zufallswert, der jeden Tag neu erzeugt und danach gelöscht wird. IP-Adresse und Browserkennung selbst
 // werden nie gespeichert. Am Folgetag werden die Tageskennungen zu reinen Zahlen zusammengefasst und gelöscht.
 // Keine Cookies. Läuft mit PHP 7.4.
@@ -13,9 +13,12 @@ if ($ua === '' || preg_match('/bot|crawl|spider|slurp|headless|lighthouse|previe
 $p = isset($_POST['p']) ? (string)$_POST['p'] : '';
 $r = isset($_POST['r']) ? strtolower((string)$_POST['r']) : '';
 $v = isset($_POST['v']) ? strtolower((string)$_POST['v']) : '';
-$ereignis = isset($_POST['e']) ? (string)$_POST['e'] : '';      // '' = Aufruf, '1' = zu Ende gelesen, 'k' = Kurzfassung gelesen
-if ($ereignis !== '' && $ereignis !== '1' && $ereignis !== 'k') { http_response_code(204); exit; }
+$ereignis = isset($_POST['e']) ? (string)$_POST['e'] : '';      // '' = Aufruf, '1' = zu Ende gelesen, 'k' = Kurzfassung gelesen,
+// 'r' = Register geöffnet, 'n' = Registereintrag aufgeklappt, 's' = Suche mit Treffern, 'o' = Suche ohne Treffer
+if (!in_array($ereignis, array('', '1', 'k', 'r', 'n', 's', 'o'), true)) { http_response_code(204); exit; }
 if ($p === '/' ) $p = '/index.html';
+if (($ereignis === 'r' || $ereignis === 'n') && !preg_match('#^/index(-en)?\.html$#', $p)) { http_response_code(204); exit; }
+if (($ereignis === 's' || $ereignis === 'o') && !preg_match('#^/suche_(de|en)\.html$#', $p)) { http_response_code(204); exit; }
 if (strlen($p) > 200 || !preg_match('#^/[A-Za-z0-9._/\-]*\.html$#', $p) || strpos($p, '..') !== false) { http_response_code(204); exit; }
 if (strlen($r) > 100 || !preg_match('/^[a-z0-9.\-]*$/', $r)) $r = '';
 if (!preg_match('/^[a-z0-9_\-]{0,30}$/', $v)) $v = '';
@@ -45,7 +48,7 @@ unset($ip);
 $datei = $dir . '/' . gmdate('Y-m') . '.json';
 $d = is_file($datei) ? json_decode(file_get_contents($datei), true) : null;
 if (!is_array($d)) $d = array();
-foreach (array('tage', 'herkunft', 'gelesen', 'kurz', 'quellen', 'besucher') as $schl) if (!isset($d[$schl]) || !is_array($d[$schl])) $d[$schl] = array();
+foreach (array('tage', 'herkunft', 'gelesen', 'kurz', 'quellen', 'besucher', 'hilfen') as $schl) if (!isset($d[$schl]) || !is_array($d[$schl])) $d[$schl] = array();
 
 // --- Tageskennungen früherer Tage zu Zahlen zusammenfassen und löschen -----------
 foreach (glob($dir . '/besucher-*.json') as $bf) {
@@ -72,6 +75,9 @@ if ($ereignis === '1') {
 } elseif ($ereignis === 'k') {
   if (!isset($d['kurz'][$tag][$p])) $d['kurz'][$tag][$p] = 0;
   $d['kurz'][$tag][$p]++;
+} elseif ($ereignis !== '') {                              // Register und Suche, je Tag und Seite (deutsch/englisch)
+  if (!isset($d['hilfen'][$tag][$p][$ereignis])) $d['hilfen'][$tag][$p][$ereignis] = 0;
+  $d['hilfen'][$tag][$p][$ereignis]++;
 } else {
   if (!isset($d['tage'][$tag][$p])) $d['tage'][$tag][$p] = 0;
   $d['tage'][$tag][$p]++;
@@ -80,6 +86,8 @@ if ($ereignis === '1') {
   $d['quellen'][$p][$q]++;
 }
 file_put_contents($datei, json_encode($d, JSON_UNESCAPED_SLASHES), LOCK_EX);
+
+if ($ereignis !== '' && $ereignis !== '1' && $ereignis !== 'k') { flock($sperre, LOCK_UN); fclose($sperre); http_response_code(204); exit; }
 
 // --- Besucher des heutigen Tages -----------------------------------------------
 $bdatei = $dir . '/besucher-' . $tag . '.json';

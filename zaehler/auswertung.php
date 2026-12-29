@@ -13,10 +13,10 @@ $ab = $tage > 0 ? gmdate('Y-m-d', time() - ($tage - 1) * 86400) : '0000-00-00';
 
 $proTag = array(); $proSeite = array(); $herkunft = array();
 $gelTag = array(); $gelSeite = array(); $quellen = array(); $quellenSeite = array();
-$kurzTag = array(); $kurzSeite = array(); $besucher = array();
+$kurzTag = array(); $kurzSeite = array(); $besucher = array(); $hilfen = array();
 foreach (glob(__DIR__ . '/daten/*.json') as $f) {
   $d = json_decode(file_get_contents($f), true);
-  if (!is_array($d)) continue;
+  if (!is_array($d) || !isset($d['tage']) || !isset($d['herkunft'])) continue;   // Tageskennungen (besucher-*.json) überspringen
   foreach ($d['tage'] as $tag => $seiten) {
     if ($tag < $ab) continue;
     foreach ($seiten as $p => $n) {
@@ -38,6 +38,20 @@ foreach (glob(__DIR__ . '/daten/*.json') as $f) {
       $kurzSeite[$p] = (isset($kurzSeite[$p]) ? $kurzSeite[$p] : 0) + $n;
     }
   }
+  if (isset($d['hilfen'])) foreach ($d['hilfen'] as $tag => $seiten) {
+    if ($tag < $ab) continue;
+    foreach ($seiten as $p => $arten) foreach ($arten as $art => $n) {
+      if (!isset($hilfen[$tag])) $hilfen[$tag] = array('r' => 0, 'n' => 0, 's' => 0, 'o' => 0, 'seite' => 0);
+      if (isset($hilfen[$tag][$art])) $hilfen[$tag][$art] += $n;
+    }
+  }
+  foreach (isset($d['tage']) ? $d['tage'] : array() as $tag => $seiten) {
+    if ($tag < $ab) continue;
+    foreach (array('/suche_de.html', '/suche_en.html') as $p) if (isset($seiten[$p])) {
+      if (!isset($hilfen[$tag])) $hilfen[$tag] = array('r' => 0, 'n' => 0, 's' => 0, 'o' => 0, 'seite' => 0);
+      $hilfen[$tag]['seite'] += $seiten[$p];
+    }
+  }
   if (isset($d['besucher'])) foreach ($d['besucher'] as $tag => $z) { if ($tag >= $ab) $besucher[$tag] = $z; }
   // Herkunft und Quellen werden monatsweise gezählt
   $monat = basename($f, '.json');
@@ -54,7 +68,9 @@ foreach (glob(__DIR__ . '/daten/besucher-*.json') as $bf) {
   $btag = substr(basename($bf, '.json'), 9);
   if ($btag >= $ab) $besucher[$btag] = besucher_zusammenfassen(json_decode(file_get_contents($bf), true));
 }
-krsort($besucher);
+krsort($besucher); krsort($hilfen);
+$hSumme = array('r' => 0, 'n' => 0, 's' => 0, 'o' => 0, 'seite' => 0);
+foreach ($hilfen as $z) foreach ($hSumme as $art => $x) $hSumme[$art] += $z[$art];
 ksort($proTag); arsort($proSeite); arsort($herkunft); arsort($quellen);
 foreach ($quellenSeite as $p => $qs) { arsort($qs); $quellenSeite[$p] = $qs; }
 $summe = array_sum($proTag); $summeGel = array_sum($gelTag); $summeKurz = array_sum($kurzTag);
@@ -84,6 +100,8 @@ if (isset($_GET['csv'])) {
   foreach ($proTag as $t => $n) echo $t . ';' . $n . ';' . (isset($kurzTag[$t]) ? $kurzTag[$t] : 0) . ';' . (isset($gelTag[$t]) ? $gelTag[$t] : 0) . "\n";
   echo "\nTag;Besucher;nur Übersichten;1 Text;2-3 Texte;4-9 Texte;10+ Texte;mit Kurzfassung;mit ganzem Text\n";
   foreach ($besucher as $t => $z) echo $t . ';' . $z['n'] . ';' . $z['nur_uebersicht'] . ';' . $z['t1'] . ';' . $z['t2_3'] . ';' . $z['t4_9'] . ';' . $z['t10'] . ';' . $z['mit_kurz'] . ';' . $z['mit_gelesen'] . "\n";
+  echo "\nTag;Register geöffnet;Einträge aufgeklappt;Suchseite aufgerufen;Suchen mit Treffern;Suchen ohne Treffer\n";
+  foreach ($hilfen as $t => $z) echo $t . ';' . $z['r'] . ';' . $z['n'] . ';' . $z['seite'] . ';' . $z['s'] . ';' . $z['o'] . "\n";
   echo "\nQuelle;Aufrufe\n";
   foreach ($quellen as $q => $n) echo $q . ';' . $n . "\n";
   exit;
@@ -116,6 +134,14 @@ td.n{text-align:right;font-family:monospace;color:#c9a962;width:4em}.bar{backgro
 <tr><td><?= $e($t) ?></td><td class="n"><?= $z['n'] ?></td><td class="n"><?= $z['nur_uebersicht'] ?></td><td class="n"><?= $z['t1'] ?></td><td class="n"><?= $z['t2_3'] ?></td><td class="n"><?= $z['t4_9'] ?></td><td class="n"><?= $z['t10'] ?></td><td class="n"><?= $z['mit_kurz'] ?></td><td class="n"><?= $z['mit_gelesen'] ?></td></tr>
 <?php endforeach; ?>
 <?php if (!$besucher): ?><tr><td class="klein" colspan="9">noch keine</td></tr><?php endif; ?></table>
+<h2>Register und Suche</h2>
+<p class="klein">Das Register ist keine eigene Seite, sondern ein Feld auf der Hauptseite. „Geöffnet“ zählt höchstens einmal je Aufruf der Hauptseite. Welche Namen und Suchwörter benutzt werden, wird nicht gespeichert. Register und Suchen werden seit 29.12.2026 gezählt, Aufrufe der Suchseite schon länger.</p>
+<table><tr class="klein"><td>Tag</td><td class="n">Register geöffnet</td><td class="n">Einträge aufgekl.</td><td class="n">Suchseite</td><td class="n">Suchen mit Treffern</td><td class="n">ohne Treffer</td></tr>
+<?php foreach ($hilfen as $t => $z): ?>
+<tr><td><?= $e($t) ?></td><td class="n"><?= $z['r'] ?></td><td class="n"><?= $z['n'] ?></td><td class="n"><?= $z['seite'] ?></td><td class="n"><?= $z['s'] ?></td><td class="n"><?= $z['o'] ?></td></tr>
+<?php endforeach; ?>
+<?php if (count($hilfen) > 1): ?><tr><td><strong>zusammen</strong></td><td class="n"><?= $hSumme['r'] ?></td><td class="n"><?= $hSumme['n'] ?></td><td class="n"><?= $hSumme['seite'] ?></td><td class="n"><?= $hSumme['s'] ?></td><td class="n"><?= $hSumme['o'] ?></td></tr><?php endif; ?>
+<?php if (!$hilfen): ?><tr><td class="klein" colspan="6">noch keine</td></tr><?php endif; ?></table>
 <div class="spalten"><div>
 <h2>Texte</h2><p class="klein">Spalten: Aufrufe · Kurzfassung gelesen (Ende des Kastens sichtbar, mindestens 20 Sekunden) · zu Ende gelesen (drei Viertel der Seite und mindestens 30 Sekunden)</p><table>
 <?php foreach (array_slice($texte, 0, 200, true) as $p => $n): ?>
